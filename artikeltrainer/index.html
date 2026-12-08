@@ -1,0 +1,1007 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Der Die Das</title>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>
+/* Layout: schmale App-Spalte; oben Navigation, darunter Einstellungen + Karteikarte mit Seitenleiste (stapelt mobil). Genus-Farben nach DaF-Konvention: der blau, die rot, das grün. */
+:root{
+  --bg:#eef1f6; --surface:#ffffff; --sunk:#e4e8ef; --ink:#151c29; --muted:#566175; --line:#d3d9e3;
+  --der:#2153c4; --die:#c42b3b; --das:#13804a; --on-g:#ffffff; --ok:#13804a; --bad:#c42b3b;
+  --f-display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --f-body:"Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+  --r:14px;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#0f131a; --surface:#181f2a; --sunk:#121821; --ink:#e7ecf4; --muted:#9aa5b8; --line:#2a3445;
+  --der:#7aa0ff; --die:#ff7682; --das:#46cf8b; --on-g:#0d1118; --ok:#46cf8b; --bad:#ff7682; color-scheme:dark }}
+:root[data-theme="dark"]{
+  --bg:#0f131a; --surface:#181f2a; --sunk:#121821; --ink:#e7ecf4; --muted:#9aa5b8; --line:#2a3445;
+  --der:#7aa0ff; --die:#ff7682; --das:#46cf8b; --on-g:#0d1118; --ok:#46cf8b; --bad:#ff7682; color-scheme:dark }
+
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0}
+img{max-width:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 48px}
+.wrap{max-width:1040px;margin:0 auto}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.15}
+button,select,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--der);outline-offset:2px}
+.g-m{color:var(--der)} .g-f{color:var(--die)} .g-n{color:var(--das)}
+.lbl{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+
+/* Kopf */
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-block:20px 16px}
+.brand{display:flex;align-items:center;gap:12px}
+.mark{display:grid;grid-template-columns:repeat(3,10px);gap:3px}
+.mark i{height:28px;border-radius:3px;display:block}
+.mark i:nth-child(1){background:var(--der)} .mark i:nth-child(2){background:var(--die)} .mark i:nth-child(3){background:var(--das)}
+.brand h1{font-size:24px;font-weight:800;letter-spacing:-.01em}
+.brand small{display:block;font-size:13px;color:var(--muted);font-family:var(--f-body)}
+nav{display:flex;gap:4px;background:var(--sunk);padding:4px;border-radius:999px;flex-wrap:wrap}
+nav a{padding:7px 14px;border-radius:999px;text-decoration:none;color:var(--muted);font-weight:700;font-size:14px}
+nav a[aria-current="page"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgb(0 0 0 / .12)}
+
+/* Einstellungen */
+.setup{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-end;padding:14px 0 18px;border-bottom:1px solid var(--line);margin-bottom:22px}
+.group{display:flex;flex-direction:column;gap:6px}
+.chips,.seg{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1.5px solid var(--line);background:var(--surface);border-radius:999px;padding:5px 12px;font-size:14px;font-weight:700;color:var(--muted)}
+.chip[aria-pressed="true"]{border-color:var(--ink);color:var(--ink);background:var(--sunk)}
+select{background:var(--surface);border:1.5px solid var(--line);border-radius:10px;padding:6px 10px;font-size:14px}
+
+/* Bühne */
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:22px;align-items:start}
+@media (max-width:820px){.stage{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:26px clamp(18px,4vw,40px) 30px;min-width:0;position:relative;overflow:hidden}
+.card::before{content:"";position:absolute;inset:0 0 auto 0;height:6px;background:var(--line);transition:background .25s}
+.card[data-g="m"]::before{background:var(--der)} .card[data-g="f"]::before{background:var(--die)} .card[data-g="n"]::before{background:var(--das)}
+.progress{height:6px;background:var(--sunk);border-radius:99px;overflow:hidden;margin-top:6px}
+.progress div{height:100%;background:var(--ink);width:0;transition:width .3s}
+.meta{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:14px;color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tag{background:var(--sunk);border-radius:6px;padding:2px 8px;font-weight:700}
+.prompt{min-height:170px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px;padding-block:22px}
+.noun{font-family:var(--f-display);font-weight:800;font-size:clamp(40px,8vw,72px);letter-spacing:-.02em;line-height:1.05;overflow-wrap:anywhere;display:flex;align-items:baseline;justify-content:center;gap:.25em;flex-wrap:wrap}
+.sentence{font-family:var(--f-display);font-weight:700;font-size:clamp(26px,5vw,40px);line-height:1.25;overflow-wrap:anywhere}
+.slot{display:inline-block;min-width:2.6em;border-bottom:4px solid var(--line);color:transparent;text-align:center;transition:color .2s,border-color .2s}
+.slot.filled{color:inherit}
+.slot.g-m{border-color:var(--der)} .slot.g-f{border-color:var(--die)} .slot.g-n{border-color:var(--das)}
+.casehint{font-size:14px;color:var(--muted)}
+.speak{border:1.5px solid var(--line);background:transparent;border-radius:999px;width:38px;height:38px;display:inline-grid;place-items:center;color:var(--muted);vertical-align:middle}
+.speak svg{width:18px;height:18px}
+
+.answers{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:12px}
+.ans{--c:var(--ink);border:2px solid var(--c);color:var(--c);background:transparent;border-radius:var(--r);padding:16px 8px;font-family:var(--f-display);font-weight:800;font-size:26px;position:relative;transition:transform .08s,background .15s}
+.ans:hover:not(:disabled){background:color-mix(in srgb,var(--c) 10%,transparent)}
+.ans:active:not(:disabled){transform:scale(.97)}
+.ans kbd{position:absolute;top:6px;left:9px;font:700 11px var(--f-body);opacity:.55}
+.ans[data-g="m"]{--c:var(--der)} .ans[data-g="f"]{--c:var(--die)} .ans[data-g="n"]{--c:var(--das)}
+.ans.right{background:var(--c);color:var(--on-g)}
+.ans.wrong{opacity:.9;text-decoration:line-through;text-decoration-thickness:3px}
+.ans.dim{opacity:.3}
+.ans:disabled{cursor:default}
+
+.feedback{margin-top:20px;border-top:1px dashed var(--line);padding-top:18px;display:grid;gap:12px}
+.verdict{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.verdict strong{font-family:var(--f-display);font-size:22px}
+.verdict .ok{color:var(--ok)} .verdict .bad{color:var(--bad)}
+.forms{color:var(--muted)} .forms b{color:var(--ink)}
+.rule{display:flex;gap:12px;align-items:flex-start;background:var(--sunk);border-radius:12px;padding:12px 14px}
+.rulechip{flex:none;font-family:var(--f-display);font-weight:700;border-radius:8px;padding:2px 9px;background:var(--surface);border:1.5px solid currentColor;white-space:nowrap}
+.rule p{margin:0;font-size:15px}
+.es{color:var(--muted);font-style:italic}
+td.es{white-space:normal;min-width:160px}
+.badge{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border-radius:5px;padding:1px 6px;background:var(--ink);color:var(--surface);margin-right:6px;vertical-align:1px}
+.primary{background:var(--ink);color:var(--surface);border:0;border-radius:12px;padding:11px 20px;font-weight:700}
+.ghost{background:transparent;border:1.5px solid var(--line);border-radius:12px;padding:10px 16px;font-weight:700}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+
+.side{display:grid;gap:16px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.panel h3{font-size:16px;margin-bottom:10px}
+.stats3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+.stats3 b{display:block;font-family:var(--f-display);font-size:28px;font-variant-numeric:tabular-nums;line-height:1.1}
+.stats3 span{font-size:12px;color:var(--muted)}
+.boxes{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;align-items:end;height:90px}
+.boxes div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.boxes i{display:block;width:100%;background:var(--ink);border-radius:5px 5px 2px 2px;min-height:3px;opacity:.85}
+.hint{font-size:13px;color:var(--muted);margin:8px 0 0}
+kbd.k{font:700 12px var(--f-body);border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:0 5px;background:var(--sunk)}
+
+/* Zusammenfassung */
+.summary{text-align:center;display:grid;gap:16px;justify-items:center;padding-block:10px}
+.big{font-family:var(--f-display);font-weight:800;font-size:64px;line-height:1;font-variant-numeric:tabular-nums}
+.misslist{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:560px}
+.miss{background:var(--sunk);border-radius:8px;padding:4px 10px;font-weight:700}
+
+/* Regeln */
+.intro{max-width:65ch;color:var(--muted);margin:0 0 22px}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+@media (max-width:900px){.cols{grid-template-columns:minmax(0,1fr)}}
+.col h2{font-size:34px;font-weight:800;padding-bottom:8px;border-bottom:4px solid currentColor;margin-bottom:12px}
+.rcard{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px}
+.rcard h3{font-size:18px;margin-bottom:4px}
+.rcard p{margin:0 0 6px;font-size:14px;color:var(--muted)}
+.ex{font-size:14px} .ex span{white-space:nowrap}
+.exc{font-size:13px;margin-top:4px}
+.tipbox{margin-top:8px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;display:grid;gap:6px;max-width:760px}
+
+/* Wörter */
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.tools input[type=search]{flex:1 1 200px;min-width:0;background:var(--surface);border:1.5px solid var(--line);border-radius:10px;padding:8px 12px}
+.tablewrap{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--r)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);background:var(--sunk)}
+tr:last-child td{border-bottom:0}
+td.w b{font-family:var(--f-display);font-size:17px}
+.del{border:0;background:none;color:var(--muted);font-size:18px;line-height:1}
+.import{display:grid;gap:10px;margin-top:22px;max-width:640px}
+textarea{background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;min-height:120px;resize:vertical}
+.msg{font-size:14px;color:var(--muted);min-height:1.5em}
+
+/* Fortschritt */
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.gbar{display:grid;grid-template-columns:48px minmax(0,1fr) 54px;gap:10px;align-items:center;margin-bottom:10px;font-variant-numeric:tabular-nums}
+.gbar .t{height:14px;background:var(--sunk);border-radius:99px;overflow:hidden}
+.gbar .t i{display:block;height:100%;background:currentColor;border-radius:99px}
+.gbar b{font-family:var(--f-display);font-size:18px}
+.confirm{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+
+.lvbar{display:flex;gap:10px;align-items:center;justify-content:flex-end;font-size:13px;color:var(--muted);margin:-8px 0 8px;min-height:20px}
+.lvbar.err{color:var(--bad);font-weight:700}
+.small{padding:4px 10px;font-size:13px;border-radius:8px}
+.banner{background:var(--sunk);border-radius:12px;padding:10px 14px;margin-bottom:16px;font-weight:700}
+.loading{position:fixed;inset:0;background:var(--bg);display:grid;place-items:center;text-align:center;z-index:20;padding:16px}
+td.hardcell{white-space:normal;min-width:200px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <p style="margin:12px 0 0;font-size:15px"><a href="../" style="color:var(--muted)">← Deutsch-Gym</a></p>
+  <header class="top">
+    <div class="brand">
+      <div class="mark" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div><h1>Der Die Das</h1><small>Artikeltrainer für Deutsch als Fremdsprache</small></div>
+    </div>
+    <nav aria-label="Bereiche">
+      <a href="#ueben" role="button" data-v="ueben">Üben</a>
+      <a href="#regeln" role="button" data-v="regeln">Regeln</a>
+      <a href="#woerter" role="button" data-v="woerter">Wörter</a>
+      <a href="#fortschritt" role="button" data-v="fortschritt">Fortschritt</a>
+      <a href="#klasse" role="button" data-v="klasse" hidden>Klasse</a>
+    </nav>
+  </header>
+  <div class="lvbar" id="lvbar" hidden><span id="lvmsg"></span><button class="ghost small" id="lvretry" hidden>Erneut speichern</button></div>
+
+  <main>
+    <!-- ÜBEN -->
+    <section id="v-ueben">
+      <div class="setup">
+        <div class="group"><span class="lbl">Wortschatz</span><div class="chips" id="lvlChips"></div></div>
+        <div class="group"><label class="lbl" for="topicSel">Lektion / Thema</label><select id="topicSel"></select></div>
+        <div class="group"><span class="lbl">Übung</span><div class="seg" id="modeSeg"></div></div>
+      </div>
+      <div class="stage">
+        <div class="card" id="card"></div>
+        <aside class="side">
+          <div class="panel">
+            <h3>Diese Runde</h3>
+            <div class="stats3">
+              <div><b id="sRight" class="g-n">0</b><span>richtig</span></div>
+              <div><b id="sWrong" class="g-f">0</b><span>falsch</span></div>
+              <div><b id="sStreak">0</b><span>Serie</span></div>
+            </div>
+          </div>
+          <div class="panel">
+            <h3>Lernkartei</h3>
+            <div class="boxes" id="boxMini"></div>
+            <p class="hint">Richtig: Karte rückt ein Fach weiter. Falsch: zurück in Fach 1. Wörter aus den vorderen Fächern kommen öfter dran.</p>
+          </div>
+          <p class="hint">Tastatur: <kbd class="k">1</kbd> <kbd class="k">2</kbd> <kbd class="k">3</kbd> antworten, <kbd class="k">Enter</kbd> weiter.</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- REGELN -->
+    <section id="v-regeln" hidden>
+      <p class="intro">Viele Artikel lassen sich an der Endung oder an der Bedeutung erkennen. Die Regeln gelten nicht immer, aber sie helfen bei den meisten Wörtern. Ausnahmen sind markiert.</p>
+      <div class="cols" id="ruleCols"></div>
+      <div class="tipbox" id="compBox"></div>
+    </section>
+
+    <!-- WÖRTER -->
+    <section id="v-woerter" hidden>
+      <div class="tools">
+        <input type="search" id="q" placeholder="Wort suchen (Deutsch oder Spanisch) …" aria-label="Wort suchen">
+        <select id="srcSel" aria-label="Wortschatz"><option value="alle">Alle Wortschätze</option></select>
+        <div class="chips" id="gFilter"></div>
+        <span class="msg" id="count"></span>
+      </div>
+      <div class="tablewrap"><table>
+        <thead><tr><th>Wort</th><th>Plural</th><th>Spanisch</th><th>Wortschatz</th><th>Lektion / Thema</th><th>Regel</th><th>Fach</th><th></th></tr></thead>
+        <tbody id="wbody"></tbody>
+      </table></div>
+      <div class="import">
+        <h2 style="font-size:22px">Eigene Wörter hinzufügen</h2>
+        <p class="intro" style="margin:0">Ein Wort pro Zeile, mit Artikel. Plural optional nach einem Komma. Eigene Wörter erscheinen beim Üben unter dem Wortschatz „Eigene“.</p>
+        <textarea id="imp" placeholder="der Hund, Hunde&#10;die Katze, Katzen&#10;das Pferd"></textarea>
+        <div class="row"><button class="primary" id="impBtn">Wörter hinzufügen</button><span class="msg" id="impMsg"></span></div>
+      </div>
+    </section>
+
+    <!-- FORTSCHRITT -->
+    <section id="v-fortschritt" hidden>
+      <div class="grid2">
+        <div class="panel"><h3>Trefferquote nach Genus</h3><div id="gStats"></div></div>
+        <div class="panel"><h3>Lernkartei</h3><div class="boxes" id="boxBig" style="height:140px"></div><p class="hint" id="boxNote"></p></div>
+        <div class="panel"><h3>Schwierige Wörter</h3><div id="hard"></div></div>
+      </div>
+      <div class="panel" style="margin-top:18px">
+        <h3>Fortschritt zurücksetzen</h3>
+        <p class="hint" style="margin:0 0 10px" id="resetNote">Der Fortschritt wird nur in diesem Browser gespeichert.</p>
+        <div class="confirm" id="resetArea"><button class="ghost" id="resetBtn">Zurücksetzen …</button></div>
+      </div>
+    </section>
+    <!-- KLASSE (LearningView, Lehrpersonenansicht) -->
+    <section id="v-klasse" hidden>
+      <div class="row" style="justify-content:space-between;margin-bottom:14px">
+        <div><h2 style="font-size:26px">Klassenübersicht</h2><p class="hint" style="margin:4px 0 0" id="clsNote">Lade Lernstände …</p></div>
+        <button class="ghost" id="clsRefresh">Aktualisieren</button>
+      </div>
+      <div class="tablewrap"><table>
+        <thead><tr><th>Name</th><th>Antworten</th><th>Treffer</th><th class="g-m">der</th><th class="g-f">die</th><th class="g-n">das</th><th>Wörter geübt</th><th>Fach 5</th><th>Letzte Runde</th><th>Schwierigste Wörter</th></tr></thead>
+        <tbody id="clsBody"></tbody>
+      </table></div>
+      <div class="panel" style="margin-top:18px"><h3>Schwierigste Wörter der Klasse</h3><div id="clsHard"></div></div>
+    </section>
+  </main>
+  <div class="loading" id="loading" hidden><div><h2>Lernstand wird geladen …</h2><p class="hint" id="loadingNote"></p><button class="ghost" id="loadRetry" hidden>Erneut laden</button></div></div>
+</div>
+
+<script>
+/* ---------- Daten ---------- */
+// Genus|Wort|Plural|Niveau|Thema|Regel|Hinweis  (bei Komposita: Hinweis = Grundwort)
+const RAW = `
+m|Tisch|Tische|A1|Wohnen||
+f|Lampe|Lampen|A1|Wohnen|e|
+n|Bett|Betten|A1|Wohnen||
+m|Stuhl|Stühle|A1|Wohnen||
+n|Sofa|Sofas|A1|Wohnen||
+m|Schrank|Schränke|A1|Wohnen||
+f|Küche|Küchen|A1|Wohnen|e|
+n|Fenster|Fenster|A1|Wohnen||
+f|Tür|Türen|A1|Wohnen||
+n|Zimmer|Zimmer|A1|Wohnen||
+f|Wohnung|Wohnungen|A1|Wohnen|ung|
+n|Haus|Häuser|A1|Wohnen||
+n|Schlafzimmer|Schlafzimmer|A1|Wohnen|komp|das Zimmer
+m|Teppich|Teppiche|A2|Wohnen|igich|
+m|Kühlschrank|Kühlschränke|A2|Wohnen|komp|der Schrank
+m|Apfel|Äpfel|A1|Essen||
+f|Banane|Bananen|A1|Essen|e|
+n|Brot|Brote|A1|Essen||
+m|Käse|–|A1|Essen|e|Endet auf -e, ist aber maskulin.
+f|Milch|–|A1|Essen||
+n|Wasser|–|A1|Essen||
+m|Kaffee|–|A1|Essen||
+m|Tee|Tees|A1|Essen||
+f|Tomate|Tomaten|A1|Essen|e|
+n|Ei|Eier|A1|Essen||Einsilbig – die Regel „-ei → die“ gilt hier nicht.
+m|Kuchen|Kuchen|A1|Essen||
+f|Butter|–|A1|Essen||
+n|Brötchen|Brötchen|A1|Essen|chen|
+m|Reis|–|A1|Essen||
+f|Kartoffel|Kartoffeln|A1|Essen||
+n|Gemüse|–|A1|Essen|ge|
+n|Obst|–|A1|Essen||
+f|Suppe|Suppen|A1|Essen|e|
+m|Saft|Säfte|A1|Essen||
+n|Fleisch|–|A1|Essen||
+m|Honig|–|A2|Essen|igich|
+m|Vater|Väter|A1|Menschen||
+f|Mutter|Mütter|A1|Menschen||
+n|Kind|Kinder|A1|Menschen||
+m|Bruder|Brüder|A1|Menschen||
+f|Schwester|Schwestern|A1|Menschen||
+f|Tante|Tanten|A1|Menschen|e|
+m|Onkel|Onkel|A1|Menschen||
+n|Mädchen|Mädchen|A1|Menschen|chen|Eine weibliche Person, aber grammatisch neutral wegen -chen.
+m|Junge|Jungen|A1|Menschen|e|Männliche Personen auf -e sind maskulin.
+f|Familie|Familien|A1|Menschen|ie|
+m|Lehrer|Lehrer|A1|Menschen|er|
+f|Lehrerin|Lehrerinnen|A1|Menschen|in|
+m|Freund|Freunde|A1|Menschen||
+n|Baby|Babys|A1|Menschen||
+m|Name|Namen|A1|Menschen|e|Eine der wenigen maskulinen Ausnahmen auf -e.
+m|Arzt|Ärzte|A1|Menschen||
+f|Ärztin|Ärztinnen|A1|Menschen|in|
+m|Kopf|Köpfe|A1|Körper||
+f|Hand|Hände|A1|Körper||
+n|Bein|Beine|A1|Körper||
+m|Arm|Arme|A1|Körper||
+f|Nase|Nasen|A1|Körper|e|
+n|Ohr|Ohren|A1|Körper||
+m|Mund|Münder|A1|Körper||
+m|Bauch|Bäuche|A1|Körper||
+n|Auge|Augen|A1|Körper|e|Neutral, obwohl es auf -e endet.
+f|Gesundheit|–|A2|Körper|heit|
+f|Krankheit|Krankheiten|A2|Körper|heit|
+m|Bahnhof|Bahnhöfe|A1|Stadt|komp|der Hof
+f|Straße|Straßen|A1|Stadt|e|
+n|Auto|Autos|A1|Stadt||
+m|Bus|Busse|A1|Stadt||
+f|Bank|Banken|A1|Stadt||
+n|Hotel|Hotels|A1|Stadt||
+m|Park|Parks|A1|Stadt||
+f|Apotheke|Apotheken|A1|Stadt|e|
+n|Museum|Museen|A1|Stadt|um|
+m|Supermarkt|Supermärkte|A1|Stadt|komp|der Markt
+n|Restaurant|Restaurants|A1|Stadt||
+f|Haltestelle|Haltestellen|A1|Stadt|komp|die Stelle
+m|Platz|Plätze|A1|Stadt||
+n|Kino|Kinos|A1|Stadt||
+f|Bäckerei|Bäckereien|A1|Stadt|ei|
+n|Fahrrad|Fahrräder|A1|Stadt|komp|das Rad
+f|Bibliothek|Bibliotheken|A2|Stadt||
+n|Gebäude|Gebäude|A2|Stadt|ge|
+m|Flughafen|Flughäfen|A2|Stadt|komp|der Hafen
+m|Montag|Montage|A1|Zeit|zeit|
+m|Januar|Januare|A1|Zeit|zeit|
+m|Sommer|Sommer|A1|Zeit|zeit|
+m|Frühling|Frühlinge|A1|Zeit|ling|
+f|Woche|Wochen|A1|Zeit|e|
+n|Jahr|Jahre|A1|Zeit||
+m|Tag|Tage|A1|Zeit||
+f|Stunde|Stunden|A1|Zeit|e|
+f|Minute|Minuten|A1|Zeit|e|
+m|Morgen|Morgen|A1|Zeit||
+f|Nacht|Nächte|A1|Zeit||
+n|Wochenende|Wochenenden|A1|Zeit|komp|das Ende
+m|Geburtstag|Geburtstage|A1|Zeit|komp|der Tag
+f|Uhr|Uhren|A1|Zeit||
+n|Wetter|–|A1|Natur||
+m|Regen|–|A2|Natur|wetter|
+m|Schnee|–|A2|Natur|wetter|
+m|Wind|Winde|A2|Natur|wetter|
+m|Norden|–|A2|Natur|wetter|
+f|Wolke|Wolken|A2|Natur|e|
+f|Natur|–|A2|Natur|ur|
+m|Baum|Bäume|A2|Natur||
+f|Blume|Blumen|A2|Natur|e|
+n|Meer|Meere|A2|Natur||
+f|Musik|–|A1|Freizeit|ik|
+n|Geschenk|Geschenke|A1|Freizeit|ge|
+n|Instrument|Instrumente|A2|Freizeit|ment|
+n|Schwimmen|–|A2|Freizeit|inf|
+f|Zeitung|Zeitungen|A1|Medien|ung|
+m|Computer|Computer|A1|Medien|er|
+n|Handy|Handys|A1|Medien||
+f|E-Mail|E-Mails|A1|Medien||In Österreich und der Schweiz auch: das E-Mail.
+f|Information|Informationen|A2|Medien|ion|
+f|Hausaufgabe|Hausaufgaben|A1|Lernen|komp|die Aufgabe
+f|Universität|Universitäten|A2|Lernen|taet|
+n|Studium|Studien|A2|Lernen|um|
+n|Lesen|–|A2|Lernen|inf|
+n|Thema|Themen|A2|Lernen||
+f|Wissenschaft|Wissenschaften|B1|Lernen|schaft|
+f|Biologie|–|B1|Lernen|ie|
+f|Kenntnis|Kenntnisse|B1|Lernen|nis|Ausnahme zur Regel „-nis → meist das“.
+n|Problem|Probleme|A2|Arbeit||
+f|Firma|Firmen|A2|Arbeit||
+m|Kollege|Kollegen|A2|Arbeit|e|Männliche Personen auf -e sind maskulin.
+m|Drucker|Drucker|A2|Arbeit|er|
+n|Gespräch|Gespräche|A2|Arbeit|ge|
+f|Erfahrung|Erfahrungen|B1|Arbeit|ung|
+f|Besprechung|Besprechungen|B1|Arbeit|ung|
+n|Dokument|Dokumente|B1|Arbeit|ment|
+n|Ergebnis|Ergebnisse|B1|Arbeit|nis|
+m|Lehrling|Lehrlinge|B1|Arbeit|ling|
+m|Vertrag|Verträge|B1|Arbeit||
+m|Motor|Motoren|B1|Arbeit|or|
+f|Meinung|Meinungen|A2|Gesellschaft|ung|
+f|Kultur|Kulturen|A2|Gesellschaft|ur|
+m|König|Könige|A2|Gesellschaft|igich|
+f|Freiheit|Freiheiten|B1|Gesellschaft|heit|
+f|Möglichkeit|Möglichkeiten|B1|Gesellschaft|heit|
+f|Gesellschaft|Gesellschaften|B1|Gesellschaft|schaft|
+f|Situation|Situationen|B1|Gesellschaft|ion|
+f|Politik|–|B1|Gesellschaft|ik|
+m|Tourismus|–|B1|Gesellschaft|ismus|
+`.trim().split('\n');
+
+const BASE = RAW.map(line => {
+  const [g,w,p,l,t,r,n] = line.split('|');
+  return {id:'b:'+w, g, w, p, l, t, r:r||null, n:n||'', custom:false, src:'basis', es:''};
+});
+
+/* Nomen aus den Glossaren „Die Deutschprofis“ A1, A2 und B1 (Klett), mit spanischer Übersetzung */
+const DP = {"A1":[["m","Vater","Väter","L4 Meine Familie","","","el padre"],["f","Mutter","Mütter","L4 Meine Familie","","","la madre"],["n","Kind","Kinder","L4 Meine Familie","","","el niño / la niña"],["m","Großvater","Großväter","L4 Meine Familie","komp","der Vater","el abuelo"],["f","Großmutter","Großmütter","L4 Meine Familie","komp","die Mutter","la abuela"],["f","Familie","Familien","L4 Meine Familie","ie","","la familia"],["m","Opa","Opas","L4 Meine Familie","","","el abuelo"],["f","Oma","Omas","L4 Meine Familie","","","la abuela"],["m","Sohn","Söhne","L4 Meine Familie","","","el hijo"],["f","Tochter","Töchter","L4 Meine Familie","","","la hija"],["n","Baby","Babys","L4 Meine Familie","","","el / la bebé"],["f","Tante","Tanten","L4 Meine Familie","e","","la tía"],["m","Onkel","Onkel","L4 Meine Familie","","","el tío"],["f","Kuh","Kühe","L4 Meine Familie","","","la vaca"],["n","Pferd","Pferde","L4 Meine Familie","","","el caballo"],["m","Hase","Hasen","L4 Meine Familie","e","","el conejo"],["f","Schwester","Schwestern","L4 Meine Familie","","","la hermana"],["m","Bruder","Brüder","L4 Meine Familie","","","el hermano"],["n","Tier","Tiere","L4 Meine Familie","","","el animal, los animales"],["f","Frau","Frauen","L4 Meine Familie","","","la mujer"],["m","Junge","Jungen","L4 Meine Familie","e","","el joven"],["n","Mädchen","Mädchen","L4 Meine Familie","chen","","la joven"],["m","Hund","Hunde","L4 Meine Familie","","","el perro"],["f","Katze","Katzen","L4 Meine Familie","e","","el gato"],["f","Zahl","Zahlen","L4 Meine Familie","","","el número"],["n","Jahr","Jahre","L4 Meine Familie","","","el año, los años"],["m","Freund","Freunde","L4 Meine Familie","","","el amigo"],["f","Freundin","Freundinnen","L4 Meine Familie","in","","la amiga"],["f","Schweiz","–","L5 Daher komme ich","","","Suiza"],["m","Name","Namen","L5 Daher komme ich","e","","el nombre"],["n","Alter","–","L5 Daher komme ich","","","la edad"],["f","Stadt","Städte","L5 Daher komme ich","","","la ciudad"],["n","Land","Länder","L5 Daher komme ich","","","el país"],["f","Sprache","Sprachen","L5 Daher komme ich","e","","el idioma"],["n","Hobby","Hobbys","L5 Daher komme ich","","","el pasatiempo"],["n","Auto","Autos","L5 Daher komme ich","","","el carro"],["f","Telefonnummer","Telefonnummern","L5 Daher komme ich","","","el número de teléfono"],["m","Fan","Fans","L5 Daher komme ich","","","el aficionado"],["m","Schriftsteller","Schriftsteller","L5 Daher komme ich","er","","el autor"],["f","Schriftstellerin","Schriftstellerinnen","L5 Daher komme ich","in","","la autora"],["m","Komponist","Komponisten","L5 Daher komme ich","","","el compositor"],["f","Komponistin","Komponistinnen","L5 Daher komme ich","in","","la compositora"],["m","Schauspieler","Schauspieler","L5 Daher komme ich","er","","el actor"],["f","Schauspielerin","Schauspielerinnen","L5 Daher komme ich","in","","la actriz"],["m","Weltmeister","Weltmeister","L5 Daher komme ich","komp","der Meister","el campeón mundial"],["f","Weltmeisterin","Weltmeisterinnen","L5 Daher komme ich","komp","die Meisterin","la campeona mundial"],["m","Sportler","Sportler","L5 Daher komme ich","er","","el deportista"],["f","Sportlerin","Sportlerinnen","L5 Daher komme ich","in","","la deportista"],["m","Fußballspieler","Fußballspieler","L5 Daher komme ich","er","","el jugador de fútbol"],["f","Fußballspielerin","Fußballspielerinnen","L5 Daher komme ich","in","","la jugadora de fútbol"],["m","Lieblingsspieler","Lieblingsspieler","L5 Daher komme ich","","","el jugador favorito"],["f","Schokolade","Schokoladen","L5 Daher komme ich","e","","el chocolate"],["m","Pop","–","L5 Daher komme ich","","","el pop (música)"],["m","Comic","Comics","L5 Daher komme ich","","","el cómic, los cómics"],["n","Buch","Bücher","L6 Meine Schulsachen","","","el libro"],["f","Schultasche","Schultaschen","L6 Meine Schulsachen","komp","die Asche","la mochila / la cartera"],["f","Brotdose","Brotdosen","L6 Meine Schulsachen","komp","die Dose","el hermético / el táper"],["f","Trinkflasche","Trinkflaschen","L6 Meine Schulsachen","komp","die Asche","la botella / la cantimplora"],["m","Malkasten","Malkästen","L6 Meine Schulsachen","","","la caja de pinturas"],["n","Mäppchen","Mäppchen","L6 Meine Schulsachen","chen","","la carpeta"],["f","Schere","Scheren","L6 Meine Schulsachen","e","","la tijera"],["n","Heft","Hefte","L6 Meine Schulsachen","","","el cuaderno"],["m","Klebestift","Klebestifte","L6 Meine Schulsachen","","","el pegamento en barra"],["m","Radiergummi","Radiergummis","L6 Meine Schulsachen","","","la goma de borrar / el borrador"],["m","Buntstift","Buntstifte","L6 Meine Schulsachen","","","el lápiz de color"],["m","Füller","Füller","L6 Meine Schulsachen","","","la pluma"],["m","Pinsel","Pinsel","L6 Meine Schulsachen","","","el pincel"],["m","Kuli","Kulis","L6 Meine Schulsachen","","","el bolígrafo"],["m","Block","Blöcke","L6 Meine Schulsachen","","","el bloc de notas"],["m","Bleistift","Bleistifte","L6 Meine Schulsachen","","","el lápiz / el lapicero"],["n","Lineal","Lineale","L6 Meine Schulsachen","","","la regla"],["f","Mappe","Mappen","L6 Meine Schulsachen","e","","la carpeta / el fólder"],["m","Spitzer","Spitzer","L6 Meine Schulsachen","","","el sacapuntas"],["f","Farbe","Farben","L6 Meine Schulsachen","e","","el color"],["n","Dingsda","–","L6 Meine Schulsachen","","","la cosa (de la cuál no se sabe el nombre)"],["n","Handy","Handys","L6 Meine Schulsachen","","","el celular"],["n","Stofftier","Stofftiere","L6 Meine Schulsachen","komp","das Tier","el peluche"],["f","Brille","Brillen","L6 Meine Schulsachen","e","","las gafas / los lentes"],["m","Schlüssel","Schlüssel","L6 Meine Schulsachen","","","la llave"],["m","Fahrradhelm","Fahrradhelme","L6 Meine Schulsachen","","","el casco de bicicleta"],["m","Taschenrechner","Taschenrechner","L6 Meine Schulsachen","","","la calculadora"],["m","Computer","Computer","L6 Meine Schulsachen","","","la computadora"],["m","Ball","Bälle","L6 Meine Schulsachen","","","la pelota"],["n","Foto","Fotos","L6 Meine Schulsachen","","","la fotografía"],["f","Sporttasche","Sporttaschen","L6 Meine Schulsachen","komp","die Asche","la bolsa de deporte"],["n","Haus","Häuser","L7 Mein Haus, meine Stadt","","","la casa"],["m","Garten","Gärten","L7 Mein Haus, meine Stadt","","","el jardín"],["f","Tür","Türen","L7 Mein Haus, meine Stadt","","","la puerta"],["n","Fenster","Fenster","L7 Mein Haus, meine Stadt","","","la ventana"],["n","Zimmer","Zimmer","L7 Mein Haus, meine Stadt","","","el cuarto / la habitación"],["n","Wohnzimmer","Wohnzimmer","L7 Mein Haus, meine Stadt","komp","das Zimmer","la sala"],["n","Schlafzimmer","Schlafzimmer","L7 Mein Haus, meine Stadt","komp","das Zimmer","el dormitorio"],["n","Esszimmer","Esszimmer","L7 Mein Haus, meine Stadt","komp","das Zimmer","el comedor"],["f","Küche","Küchen","L7 Mein Haus, meine Stadt","e","","la cocina"],["n","Bad","Bäder","L7 Mein Haus, meine Stadt","","","el baño"],["m","Balkon","Balkone","L7 Mein Haus, meine Stadt","","","el balcón"],["n","Kinderzimmer","Kinderzimmer","L7 Mein Haus, meine Stadt","komp","das Zimmer","el cuarto de los niños"],["m","Tisch","Tische","L7 Mein Haus, meine Stadt","","","la mesa"],["m","Stuhl","Stühle","L7 Mein Haus, meine Stadt","","","la silla"],["m","Schrank","Schränke","L7 Mein Haus, meine Stadt","","","el armario"],["n","Regal","Regale","L7 Mein Haus, meine Stadt","","","la estantería"],["n","Bett","Betten","L7 Mein Haus, meine Stadt","","","la cama"],["f","Lampe","Lampen","L7 Mein Haus, meine Stadt","e","","la lámpara"],["n","Bild","Bilder","L7 Mein Haus, meine Stadt","","","el cuadro"],["m","Teppich","Teppiche","L7 Mein Haus, meine Stadt","igich","","la alfombra"],["m","Zoo","Zoos","L7 Mein Haus, meine Stadt","","","el zoológico"],["m","Bahnhof","Bahnhöfe","L7 Mein Haus, meine Stadt","komp","der Hof","la estación de tren"],["f","U-Bahn","U-Bahnen","L7 Mein Haus, meine Stadt","","","el metro / el subterráneo"],["m","Bus","Busse","L7 Mein Haus, meine Stadt","","","el bus"],["f","Straße","Straßen","L7 Mein Haus, meine Stadt","e","","la calle"],["m","Platz","Plätze","L7 Mein Haus, meine Stadt","","","la plaza / el lugar"],["m","Park","Parks","L7 Mein Haus, meine Stadt","","","el parque"],["n","Stadion","Stadien","L7 Mein Haus, meine Stadt","ion","","el estadio"],["n","Schwimmbad","Schwimmbäder","L7 Mein Haus, meine Stadt","komp","das Bad","la piscina"],["f","Wohnung","Wohnungen","L7 Mein Haus, meine Stadt","ung","","el apartamento"],["f","Schule","Schulen","L7 Mein Haus, meine Stadt","e","","el colegio / la escuela"],["m","Hof","Höfe","L7 Mein Haus, meine Stadt","","","el patio"],["f","Bibliothek","Bibliotheken","L7 Mein Haus, meine Stadt","","","la biblioteca"],["f","Sporthalle","Sporthallen","L7 Mein Haus, meine Stadt","e","","el gimnasio"],["f","Straßenbahn","Straßenbahnen","L7 Mein Haus, meine Stadt","","","el tranvía"],["n","Wetter","–","L7 Mein Haus, meine Stadt","","","el clima"],["f","Woche","Wochen","L8 Meine Woche","e","","la semana"],["m","Montag","Montage","L8 Meine Woche","zeit","","el lunes"],["m","Dienstag","Dienstage","L8 Meine Woche","zeit","","el martes"],["m","Mittwoch","Mittwoche","L8 Meine Woche","zeit","","el miércoles"],["m","Donnerstag","Donnerstage","L8 Meine Woche","zeit","","el jueves"],["m","Freitag","Freitage","L8 Meine Woche","zeit","","el viernes"],["m","Samstag","Samstage","L8 Meine Woche","zeit","","el sábado"],["m","Sonntag","Sonntage","L8 Meine Woche","zeit","","el domingo"],["m","Test","Tests","L8 Meine Woche","","","la prueba"],["m","Stundenplan","Stundenpläne","L8 Meine Woche","komp","der Plan","el horario"],["n","Fach","Fächer","L8 Meine Woche","","","la materia"],["n","Deutsch","–","L8 Meine Woche","","","el alemán"],["n","Englisch","–","L8 Meine Woche","","","el inglés"],["f","Mathematik","–","L8 Meine Woche","ik","","la matemática"],["f","Religion","Religionen","L8 Meine Woche","ion","","la religión"],["f","Ethik","–","L8 Meine Woche","ik","","la ética"],["f","Musik","–","L8 Meine Woche","ik","","la música"],["f","Kunst","Künste","L8 Meine Woche","","","el arte"],["m","Sport","–","L8 Meine Woche","","","el deporte / la educación física"],["n","Werken","–","L8 Meine Woche","inf","","la manualidad"],["m","Sachunterricht","–","L8 Meine Woche","","","la enseñanza general (ciencias naturales, ciencias sociales, …)"],["f","Hausaufgabe","Hausaufgaben","L8 Meine Woche","komp","die Aufgabe","la tarea"],["f","Stunde","Stunden","L8 Meine Woche","e","","la lección"],["m","Lehrer","Lehrer","L8 Meine Woche","er","","el maestro"],["f","Lehrerin","Lehrerinnen","L8 Meine Woche","in","","la maestra"],["m","Schüler","Schüler","L8 Meine Woche","er","","el alumno"],["f","Schülerin","Schülerinnen","L8 Meine Woche","in","","la alumna"],["n","Klassenzimmer","Klassenzimmer","L8 Meine Woche","komp","das Zimmer","el aula"],["f","Pause","Pausen","L8 Meine Woche","e","","el recreo"],["m","Kiosk","Kioske","L8 Meine Woche","","","el quiosco"],["n","Brot","Brote","L8 Meine Woche","","","el pan"],["m","Käse","–","L8 Meine Woche","e","","el queso"],["m","Apfel","Äpfel","L8 Meine Woche","","","la manzana"],["f","Banane","Bananen","L8 Meine Woche","e","","el banano"],["m","Joghurt","Joghurts","L8 Meine Woche","","","el yogur"],["m","Orangensaft","Orangensäfte","L8 Meine Woche","komp","der Saft","el jugo de naranja"],["m","Müsliriegel","Müsliriegel","L8 Meine Woche","","","la barrita de cereales"],["n","Brötchen","Brötchen","L8 Meine Woche","chen","","el bocadillo"],["m","Apfelsaft","Apfelsäfte","L8 Meine Woche","komp","der Saft","el jugo de manzana"],["m","Kakao","Kakaos","L8 Meine Woche","","","el chocolate (bebida)"],["n","Training","Trainings","L8 Meine Woche","","","el entrenamiento"],["m","Morgen","Morgen","L8 Meine Woche","","","la mañana (madrugada)"],["m","Vormittag","Vormittage","L8 Meine Woche","komp","der Tag","la mañana (7 am – 11 am)"],["m","Nachmittag","Nachmittage","L8 Meine Woche","komp","der Tag","la tarde (2 pm – 5 pm)"],["m","Abend","Abende","L8 Meine Woche","","","la tarde / noche (6 pm – 9 pm)"],["f","Zeit","Zeiten","L9 Meine Zeit","","","el tiempo"],["f","Uhr","Uhren","L9 Meine Zeit","","","el reloj"],["f","Uhrzeit","Uhrzeiten","L9 Meine Zeit","komp","die Zeit","la hora"],["n","Frühstück","Frühstücke","L9 Meine Zeit","","","el desayuno"],["n","Ei","Eier","L9 Meine Zeit","","","el huevo"],["f","Tomate","Tomaten","L9 Meine Zeit","e","","el tomate"],["f","Gurke","Gurken","L9 Meine Zeit","e","","el pepino"],["f","Wurst","Würste","L9 Meine Zeit","","","el embutido"],["m","Honig","–","L9 Meine Zeit","igich","","la miel"],["f","Marmelade","Marmeladen","L9 Meine Zeit","e","","la mermelada"],["n","Müsli","Müslis","L9 Meine Zeit","","","el cereal / el muesli (granola)"],["m","Keks","Kekse","L9 Meine Zeit","","","la galleta"],["m","Kuchen","Kuchen","L9 Meine Zeit","chen","","el queque (magdalena)"],["m","Tee","Tees","L9 Meine Zeit","e","","el té"],["m","Saft","Säfte","L9 Meine Zeit","","","el jugo"],["f","Minute","Minuten","L9 Meine Zeit","e","","el minuto"],["n","Wochenende","Wochenenden","L9 Meine Zeit","e","","el fin de semana"],["f","AG","AGs","L9 Meine Zeit","","","el grupo de trabajo"],["n","Theater","Theater","L9 Meine Zeit","","","el teatro"],["m","Schulgarten","Schulgärten","L9 Meine Zeit","komp","der Garten","el jardín del colegio"],["n","Kino","Kinos","L9 Meine Zeit","","","el cine"],["n","Museum","Museen","L9 Meine Zeit","um","","el museo"],["m","Monat","Monate","L10 Mein Geburtstag","","","el mes"],["m","Januar","Januare","L10 Mein Geburtstag","zeit","","el enero"],["m","Februar","Februare","L10 Mein Geburtstag","zeit","","el febrero"],["m","März","Märze","L10 Mein Geburtstag","zeit","","el marzo"],["m","April","Aprile","L10 Mein Geburtstag","zeit","","el abril"],["m","Mai","Maie","L10 Mein Geburtstag","zeit","","el mayo"],["m","Juni","Junis","L10 Mein Geburtstag","zeit","","el junio"],["m","Juli","Julis","L10 Mein Geburtstag","zeit","","el julio"],["m","August","Auguste","L10 Mein Geburtstag","zeit","","el agosto"],["m","September","September","L10 Mein Geburtstag","zeit","","el septiembre"],["m","Oktober","Oktober","L10 Mein Geburtstag","zeit","","el octubre"],["m","November","November","L10 Mein Geburtstag","zeit","","el noviembre"],["m","Dezember","Dezember","L10 Mein Geburtstag","zeit","","el diciembre"],["m","Geburtstag","Geburtstage","L10 Mein Geburtstag","komp","der Tag","el cumpleaños"],["m","Kalender","Kalender","L10 Mein Geburtstag","","","el calendario"],["n","Geschenk","Geschenke","L10 Mein Geburtstag","ge","","el regalo"],["f","Party","Partys","L10 Mein Geburtstag","","","la fiesta"],["f","Adresse","Adressen","L10 Mein Geburtstag","e","","la dirección"],["f","Einladung","Einladungen","L10 Mein Geburtstag","ung","","la invitación"],["f","DVD","DVDs","L10 Mein Geburtstag","","","el DVD"],["n","Spiel","Spiele","L10 Mein Geburtstag","","","el juego"],["m","Pullover","Pullover","L10 Mein Geburtstag","","","el suéter / jersey"],["n","T-Shirt","T-Shirts","L10 Mein Geburtstag","","","la playera"],["f","Jeans","Jeans","L10 Mein Geburtstag","","","el pantalón de lona"],["m","Schuh","Schuhe","L10 Mein Geburtstag","","","el zapato"],["m","Rucksack","Rucksäcke","L10 Mein Geburtstag","","","la mochila"],["m","Ring","Ringe","L10 Mein Geburtstag","","","el anillo"],["n","Eis","–","L10 Mein Geburtstag","","","el helado"],["f","Cola","Colas","L10 Mein Geburtstag","","","la Coca Cola"],["f","Pizza","Pizzen","L10 Mein Geburtstag","","","la pizza"],["f","Torte","Torten","L10 Mein Geburtstag","e","","el pastel"],["m","Film","Filme","L10 Mein Geburtstag","","","la película"],["f","Überraschung","Überraschungen","L10 Mein Geburtstag","ung","","la sorpresa"],["f","Blume","Blumen","L10 Mein Geburtstag","e","","la flor"],["n","Fest","Feste","L10 Mein Geburtstag","","","la fiesta"],["m","Kontinent","Kontinente","L11 Meine Lieblingstiere","","","el continente"],["m","Wolf","Wölfe","L11 Meine Lieblingstiere","","","el lobo"],["m","Bär","Bären","L11 Meine Lieblingstiere","","","el oso"],["f","Schlange","Schlangen","L11 Meine Lieblingstiere","e","","la serpiente"],["n","Känguru","Kängurus","L11 Meine Lieblingstiere","","","el canguro"],["n","Zebra","Zebras","L11 Meine Lieblingstiere","","","la cebra"],["m","Löwe","Löwen","L11 Meine Lieblingstiere","e","","el león"],["f","Giraffe","Giraffen","L11 Meine Lieblingstiere","e","","la jirafa"],["m","Pinguin","Pinguine","L11 Meine Lieblingstiere","","","el pingüino"],["n","Lexikon","Lexika","L11 Meine Lieblingstiere","","","la enciclopedia / el lexicón (glosario)"],["m","Papagei","Papageien","L11 Meine Lieblingstiere","ei","","el loro"],["f","Robbe","Robben","L11 Meine Lieblingstiere","e","","la foca"],["m","Affe","Affen","L11 Meine Lieblingstiere","e","","el mono"],["m","Elefant","Elefanten","L11 Meine Lieblingstiere","","","el elefante"],["n","Krokodil","Krokodile","L11 Meine Lieblingstiere","","","el cocodrilo"],["m","Tiger","Tiger","L11 Meine Lieblingstiere","","","el tigre"],["n","Futter","–","L11 Meine Lieblingstiere","","","la comida (específico para animales)"],["f","Pflanze","Pflanzen","L11 Meine Lieblingstiere","e","","la planta"],["n","Fleisch","–","L11 Meine Lieblingstiere","","","la carne"],["m","Fisch","Fische","L11 Meine Lieblingstiere","","","el pescado / el pez"],["n","Gewicht","Gewichte","L11 Meine Lieblingstiere","ge","","el peso"],["n","Kilogramm","Kilogramm","L11 Meine Lieblingstiere","","","el kilogramo"],["f","Länge","Längen","L11 Meine Lieblingstiere","e","","la longitud"],["f","Größe","Größen","L11 Meine Lieblingstiere","e","","el tamaño"],["m","Zentimeter","Zentimeter","L11 Meine Lieblingstiere","","","el centímetro"],["m","Hamster","Hamster","L11 Meine Lieblingstiere","","","el hámster"],["f","Maus","Mäuse","L11 Meine Lieblingstiere","","","el ratón"],["f","Spinne","Spinnen","L11 Meine Lieblingstiere","e","","la araña"],["f","Schildkröte","Schildkröten","L11 Meine Lieblingstiere","e","","la tortuga"],["f","Aufgabe","Aufgaben","L11 Meine Lieblingstiere","e","","el ejercicio / la tarea"],["m","Käfig","Käfige","L11 Meine Lieblingstiere","igich","","la jaula"],["n","Plakat","Plakate","L11 Meine Lieblingstiere","","","el cartel"],["n","Meerschweinchen","Meerschweinchen","L11 Meine Lieblingstiere","chen","","el cuy"],["m","Kopf","Köpfe","L11 Meine Lieblingstiere","","","la cabeza"],["f","Nase","Nasen","L11 Meine Lieblingstiere","e","","la nariz"],["n","Ohr","Ohren","L11 Meine Lieblingstiere","","","la oreja"],["n","Bein","Beine","L11 Meine Lieblingstiere","","","la pierna"],["m","Bauch","Bäuche","L11 Meine Lieblingstiere","","","la barriga"],["m","Rücken","Rücken","L11 Meine Lieblingstiere","","","la espalda"],["n","Haustier","Haustiere","L11 Meine Lieblingstiere","komp","das Tier","la mascota"],["n","Problem","Probleme","L11 Meine Lieblingstiere","","","el problema"],["f","Frage","Fragen","L11 Meine Lieblingstiere","e","","la pregunta"],["m","Tipp","Tipps","L11 Meine Lieblingstiere","","","el consejo"],["n","Geschäft","Geschäfte","L11 Meine Lieblingstiere","ge","","el negocio"],["f","Information","Informationen","L11 Meine Lieblingstiere","ion","","la información"],["m","Plan","Pläne","L11 Meine Lieblingstiere","","","el plan"],["m","Beruf","Berufe","L11 Meine Lieblingstiere","","","la profesión"],["m","Tierarzt","Tierärzte","L11 Meine Lieblingstiere","komp","der Arzt","el veterinario"],["f","Tierärztin","Tierärztinnen","L11 Meine Lieblingstiere","komp","die Ärztin","la veterinaria"],["f","Jahreszeit","Jahreszeiten","L12 Mein Jahr","komp","die Zeit","la estación"],["m","Winter","Winter","L12 Mein Jahr","zeit","","el invierno"],["m","Frühling","Frühlinge","L12 Mein Jahr","zeit","","la primavera"],["m","Sommer","Sommer","L12 Mein Jahr","zeit","","el verano"],["m","Herbst","Herbste","L12 Mein Jahr","zeit","","el otoño"],["m","Schnee","–","L12 Mein Jahr","wetter","","la nieve"],["m","Regen","–","L12 Mein Jahr","wetter","","la lluvia"],["f","Wolke","Wolken","L12 Mein Jahr","e","","la nube"],["m","Wind","Winde","L12 Mein Jahr","wetter","","el viento"],["m","Baum","Bäume","L12 Mein Jahr","","","el árbol"],["f","Sonne","Sonnen","L12 Mein Jahr","e","","el sol"],["n","Gras","Gräser","L12 Mein Jahr","","","el césped"],["m","Schneemann","Schneemänner","L12 Mein Jahr","","","el muñeco de nieve"],["m","Schneeball","Schneebälle","L12 Mein Jahr","komp","der Ball","la bola de nieve"],["n","Picknick","Picknicke","L12 Mein Jahr","","","el picnic"],["m","Drachen","Drachen","L12 Mein Jahr","chen","","el dragón / el barrilete"],["f","Kastanie","Kastanien","L12 Mein Jahr","ie","","la castaña"],["f","Natur","–","L12 Mein Jahr","ur","","la naturaleza"],["n","Weihnachten","–","L12 Mein Jahr","","","la Navidad"],["n","Lied","Lieder","L12 Mein Jahr","","","la canción"],["n","Feuerwerk","Feuerwerke","L12 Mein Jahr","","","los fuegos artificiales"],["m","Mensch","Menschen","L12 Mein Jahr","","","el humano"],["m","Fasching","–","L12 Mein Jahr","","","el carnaval"],["n","Kostüm","Kostüme","L12 Mein Jahr","","","el disfraz"],["n","Ostern","–","L12 Mein Jahr","","","Semana Santa / Pascua de Resurrección"],["f","Kirche","Kirchen","L12 Mein Jahr","e","","la iglesia"],["f","Süßigkeit","Süßigkeiten","L12 Mein Jahr","heit","","el dulce"],["m","Berg","Berge","L12 Mein Jahr","","","la montaña"],["n","Meer","Meere","L12 Mein Jahr","","","el mar"],["m","See","Seen","L12 Mein Jahr","e","","el lago"],["f","Insel","Inseln","L12 Mein Jahr","","","la isla"],["n","Schiff","Schiffe","L12 Mein Jahr","","","el barco"],["m","Zug","Züge","L12 Mein Jahr","","","el tren"],["m","Mond","Monde","L12 Mein Jahr","","","la luna"],["n","Zelt","Zelte","L12 Mein Jahr","","","la carpa"],["n","Snowboard","Snowboards","L12 Mein Jahr","","","el snowboard"],["m","Delfin","Delfine","L12 Mein Jahr","","","el delfín"],["f","Jacke","Jacken","L12 Mein Jahr","e","","la chaqueta"],["f","Hose","Hosen","L12 Mein Jahr","e","","el pantalón"],["f","Badehose","Badehosen","L12 Mein Jahr","komp","die Hose","la pantaloneta de baño"],["m","Badeanzug","Badeanzüge","L12 Mein Jahr","komp","der Anzug","el traje de baño"],["m","Schlafsack","Schlafsäcke","L12 Mein Jahr","","","la bolsa de dormir"],["m","Schlafanzug","Schlafanzüge","L12 Mein Jahr","komp","der Anzug","el pijama"],["m","Bauernhof","Bauernhöfe","L12 Mein Jahr","komp","der Hof","la finca / granja"],["n","Hotel","Hotels","L12 Mein Jahr","","","el hotel"]],"A2":[["n","Erlebnis","Erlebnisse","L1 Meine Erlebnisse","nis","","la experiencia"],["n","Souvenir","Souvenirs","L1 Meine Erlebnisse","","","el recuerdo"],["f","Trommel","Trommeln","L1 Meine Erlebnisse","","","el tambor"],["f","Muschel","Muscheln","L1 Meine Erlebnisse","","","la concha"],["n","Taschenmesser","Taschenmesser","L1 Meine Erlebnisse","","","la navaja"],["f","Puppe","Puppen","L1 Meine Erlebnisse","e","","la muñeca"],["n","Freundschaftsbändchen","Freundschaftsbändchen","L1 Meine Erlebnisse","chen","","la cinta / el lazo de amistad"],["f","Mütze","Mützen","L1 Meine Erlebnisse","e","","el gorro"],["m","Schlüsselanhänger","Schlüsselanhänger","L1 Meine Erlebnisse","","","el llavero"],["f","Tasse","Tassen","L1 Meine Erlebnisse","e","","la taza"],["f","Türkei","–","L1 Meine Erlebnisse","ei","","Turquía"],["f","Stadtrundfahrt","Stadtrundfahrten","L1 Meine Erlebnisse","komp","die Fahrt","el recorrido por la ciudad"],["m","Laden","Läden","L1 Meine Erlebnisse","","","la tienda"],["n","Taschengeld","Taschengelder","L1 Meine Erlebnisse","","","la semanada, la mesada"],["m","Strand","Strände","L1 Meine Erlebnisse","","","la playa"],["n","Nest","Nester","L1 Meine Erlebnisse","","","el nido"],["f","Schifffahrt","Schifffahrten","L1 Meine Erlebnisse","komp","die Fahrt","el viaje en barco"],["n","Holz","–","L1 Meine Erlebnisse","","","la madera"],["n","Projekt","Projekte","L1 Meine Erlebnisse","","","el proyecto"],["f","Werkstatt","Werkstätten","L1 Meine Erlebnisse","","","el taller"],["m","Tanz","Tänze","L1 Meine Erlebnisse","","","el baile"],["m","Engel","Engel","L1 Meine Erlebnisse","","","el ángel"],["m","Stein","Steine","L1 Meine Erlebnisse","","","la piedra"],["m","See","Seen","L1 Meine Erlebnisse","e","","el lago"],["n","Restaurant","Restaurants","L1 Meine Erlebnisse","","","el restaurante"],["m","Wald","Wälder","L1 Meine Erlebnisse","","","el bosque"],["f","Wanderung","Wanderungen","L1 Meine Erlebnisse","ung","","la caminata"],["m","Pilz","Pilze","L1 Meine Erlebnisse","","","el hongo"],["n","Lagerfeuer","Lagerfeuer","L1 Meine Erlebnisse","","","la fogata / la hoguera"],["n","Haar","Haare","L2 Meine Freunde","","","el pelo / el cabello"],["n","Interesse","Interessen","L2 Meine Freunde","e","","el interés"],["f","Freundschaft","Freundschaften","L2 Meine Freunde","schaft","","la amistad"],["m","Streit","–","L2 Meine Freunde","","","la pelea"],["f","Meinung","Meinungen","L2 Meine Freunde","ung","","la opinión"],["f","Situation","Situationen","L2 Meine Freunde","ion","","la situación"],["f","Note","Noten","L2 Meine Freunde","e","","la nota"],["n","Abenteuer","Abenteuer","L2 Meine Freunde","","","la aventura"],["m","Traumberuf","Traumberufe","L2 Meine Freunde","komp","der Beruf","la profesión de los sueños"],["f","Erfahrung","Erfahrungen","L2 Meine Freunde","ung","","la experiencia"],["n","Team","Teams","L2 Meine Freunde","","","el equipo"],["m","Turm","Türme","L3 Das kann ich am besten","","","la torre"],["m","Wunsch","Wünsche","L3 Das kann ich am besten","","","el deseo"],["m","Trick","Tricks","L3 Das kann ich am besten","","","el truco"],["f","Piste","Pisten","L3 Das kann ich am besten","e","","la pista"],["f","Reise","Reisen","L3 Das kann ich am besten","e","","el viaje"],["m","Fehler","Fehler","L3 Das kann ich am besten","","","el error"],["m","Zwilling","Zwillinge","L3 Das kann ich am besten","ling","","el gemelo, los mellizos"],["m","Fuß","Füße","L3 Das kann ich am besten","","","el pie"],["m","Rekord","Rekorde","L3 Das kann ich am besten","","","el récord"],["n","Rätsel","Rätsel","L3 Das kann ich am besten","","","la adivinanza"],["n","Gedicht","Gedichte","L3 Das kann ich am besten","ge","","la poesía, el poema"],["f","Erde","–","L3 Das kann ich am besten","e","","la tierra"],["f","Antarktis","–","L3 Das kann ich am besten","","","la Antártida"],["m","Ozean","Ozeane","L3 Das kann ich am besten","","","el océano"],["m","Stern","Sterne","L3 Das kann ich am besten","","","la estrella"],["m","Himmel","–","L3 Das kann ich am besten","","","el cielo / el firmamento"],["m","Luftballon","Luftballons","L3 Das kann ich am besten","","","el globo"],["m","Rapper","Rapper","L3 Das kann ich am besten","","","el rapero"],["m","Cousin","Cousins","L3 Das kann ich am besten","","","el primo"],["m","Song","Songs","L3 Das kann ich am besten","","","la canción"],["f","E-Mail","E-Mails","L3 Das kann ich am besten","","","el correo electrónico"],["m","Fan","Fans","L3 Das kann ich am besten","","","el fan"],["f","CD","CDs","L3 Das kann ich am besten","","","el CD"],["m","Körperteil","Körperteile","L4 Wie geht’s denn so?","komp","der Teil","la parte del cuerpo"],["m","Mund","Münder","L4 Wie geht’s denn so?","","","la boca"],["m","Arm","Arme","L4 Wie geht’s denn so?","","","el brazo"],["m","Finger","Finger","L4 Wie geht’s denn so?","","","el dedo"],["m","Hals","Hälse","L4 Wie geht’s denn so?","","","el cuello"],["f","Schulter","Schultern","L4 Wie geht’s denn so?","","","el hombro"],["f","Brust","Brüste","L4 Wie geht’s denn so?","","","el pecho"],["m","Schmerz","Schmerzen","L4 Wie geht’s denn so?","","","el dolor"],["m","Husten","–","L4 Wie geht’s denn so?","","","la tos"],["m","Schnupfen","–","L4 Wie geht’s denn so?","","","el catarro / el constipado"],["f","Erkältung","Erkältungen","L4 Wie geht’s denn so?","ung","","el resfriado"],["m","Körper","Körper","L4 Wie geht’s denn so?","","","el cuerpo"],["f","Ruhe","–","L4 Wie geht’s denn so?","e","","silencio"],["m","Schlaf","–","L4 Wie geht’s denn so?","","","el sueño"],["f","Medizin","–","L4 Wie geht’s denn so?","","","la medicina"],["f","Temperatur","Temperaturen","L4 Wie geht’s denn so?","ur","","la temperatura"],["m","Grad","–","L4 Wie geht’s denn so?","","","el grado"],["n","Thermometer","Thermometer","L4 Wie geht’s denn so?","","","el termometro"],["n","Fieber","–","L4 Wie geht’s denn so?","","","la fiebre"],["m","Tropfen","Tropfen","L4 Wie geht’s denn so?","","","la gota"],["m","Arzt","Ärzte","L4 Wie geht’s denn so?","","","el médico"],["f","Energie","–","L4 Wie geht’s denn so?","ie","","la energía"],["m","Zahn","Zähne","L4 Wie geht’s denn so?","","","el diente"],["f","Spritze","Spritzen","L4 Wie geht’s denn so?","e","","la jeringa (la inyección)"],["n","Krankenhaus","Krankenhäuser","L4 Wie geht’s denn so?","komp","das Haus","el hospital"],["f","Salbe","Salben","L4 Wie geht’s denn so?","e","","la pomada"],["f","Tablette","Tabletten","L4 Wie geht’s denn so?","e","","la pastilla"],["m","Verband","Verbände","L4 Wie geht’s denn so?","","","el vendaje"],["m","Unfall","Unfälle","L4 Wie geht’s denn so?","","","el accidente"],["f","Schutzausrüstung","Schutzausrüstungen","L4 Wie geht’s denn so?","ung","","el equipamiento protector"],["m","Kurs","Kurse","L4 Wie geht’s denn so?","","","el curso"],["m","Fußgänger","Fußgänger","L4 Wie geht’s denn so?","","","el peatón"],["m","Sturz","Stürze","L4 Wie geht’s denn so?","","","la caída"],["f","Verletzung","Verletzungen","L4 Wie geht’s denn so?","ung","","la lesión"],["n","Springseil","Springseile","L5 Früher und jetzt","","","la cuerda de saltar (a la comba)"],["m","Zauberwürfel","Zauberwürfel","L5 Früher und jetzt","","","el cubo de Rubik"],["f","Spielkonsole","Spielkonsolen","L5 Früher und jetzt","e","","la videoconsola"],["f","Modelleisenbahn","Modelleisenbahnen","L5 Früher und jetzt","","","el modelo de tren"],["n","Brettspiel","Brettspiele","L5 Früher und jetzt","komp","das Spiel","el juego de mesa"],["n","Jo-Jo","Jo-Jos","L5 Früher und jetzt","","","el yo-yó"],["n","Leben","Leben","L5 Früher und jetzt","","","la vida"],["f","Geschichte","Geschichten","L5 Früher und jetzt","e","","la historia (cuento)"],["n","Spielzeug","Spielzeuge","L5 Früher und jetzt","","","el juguete"],["f","Freizeit","–","L5 Früher und jetzt","komp","die Zeit","el tiempo libre"],["n","Gerät","Geräte","L5 Früher und jetzt","ge","","el aparato"],["m","Fernseher","Fernseher","L5 Früher und jetzt","","","el televisor"],["n","Telefon","Telefone","L5 Früher und jetzt","","","el teléfono"],["n","Radio","Radios","L5 Früher und jetzt","","","la radio"],["f","Waschmaschine","Waschmaschinen","L5 Früher und jetzt","komp","die Maschine","la lavadora"],["m","Kühlschrank","Kühlschränke","L5 Früher und jetzt","komp","der Schrank","la refrigeradora"],["m","Laptop","Laptops","L5 Früher und jetzt","","","la laptop"],["n","Tablet","Tablets","L5 Früher und jetzt","","","la tablet"],["m","MP3-Player","MP3-Player","L5 Früher und jetzt","","","el MP3-Player"],["m","Nachbar","Nachbarn","L5 Früher und jetzt","","","el vecino"],["f","Toilette","Toiletten","L5 Früher und jetzt","e","","el baño"],["f","Schüssel","Schüsseln","L5 Früher und jetzt","","","la palangana"],["m","Herd","Herde","L5 Früher und jetzt","","","la cocina"],["m","Rock","Röcke","L5 Früher und jetzt","","","la falda"],["n","Kleid","Kleider","L5 Früher und jetzt","","","el vestido"],["f","Möhre","Möhren","L5 Früher und jetzt","e","","la zanahoria"],["f","Kartoffel","Kartoffeln","L5 Früher und jetzt","","","la papa"],["f","Arbeit","Arbeiten","L5 Früher und jetzt","","","el trabajo"],["m","Markt","Märkte","L5 Früher und jetzt","","","el mercado"],["n","Kalb","Kälber","L5 Früher und jetzt","","","la ternera"],["m","Eimer","Eimer","L5 Früher und jetzt","","","la cubeta"],["n","Heu","–","L5 Früher und jetzt","","","el heno"],["m","Apotheker","Apotheker","L5 Früher und jetzt","er","","el farmaceútico"],["f","Apothekerin","Apothekerinnen","L5 Früher und jetzt","in","","la farmaceútica"],["n","Rathaus","Rathäuser","L6 Auf Klassenfahrt","komp","das Haus","la municipalidad / los ayuntamientos"],["m","Dom","Dome","L6 Auf Klassenfahrt","","","la catedral"],["m","Fluss","Flüsse","L6 Auf Klassenfahrt","","","el río"],["f","Brücke","Brücken","L6 Auf Klassenfahrt","e","","el puente"],["f","Burg","Burgen","L6 Auf Klassenfahrt","","","el castillo"],["f","Festung","Festungen","L6 Auf Klassenfahrt","ung","","la fortaleza"],["n","Geburtshaus","–","L6 Auf Klassenfahrt","komp","das Haus","la casa natal"],["f","Gasse","Gassen","L6 Auf Klassenfahrt","e","","el callejón"],["m","Brunnen","Brunnen","L6 Auf Klassenfahrt","","","la fuente"],["n","Schloss","Schlösser","L6 Auf Klassenfahrt","","","el palacio"],["f","Klassenfahrt","Klassenfahrten","L6 Auf Klassenfahrt","komp","die Fahrt","la excursión del colegio"],["n","Tagebuch","Tagebücher","L6 Auf Klassenfahrt","komp","das Buch","el diario"],["f","Fahrt","Fahrten","L6 Auf Klassenfahrt","","","el viaje"],["m","Ausflug","Ausflüge","L6 Auf Klassenfahrt","","","la excursión"],["f","Rallye","Rallyes","L6 Auf Klassenfahrt","e","","el rally"],["n","Stadtzentrum","Stadtzentren","L6 Auf Klassenfahrt","um","","el centro histórico"],["f","Richtung","Richtungen","L6 Auf Klassenfahrt","ung","","la dirección"],["m","Prinz","Prinzen","L6 Auf Klassenfahrt","","","el príncipe"],["f","Prinzessin","Prinzessinnen","L6 Auf Klassenfahrt","","","la princesa"],["n","Würstchen","Würstchen","L6 Auf Klassenfahrt","chen","","la salchicha"],["f","Oper","Opern","L6 Auf Klassenfahrt","","","la ópera"],["m","Stadtplan","Stadtpläne","L6 Auf Klassenfahrt","komp","der Plan","el mapa de la ciudad"],["m","Pilot","Piloten","L6 Auf Klassenfahrt","","","el piloto"],["n","Denkmal","Denkmäler","L6 Auf Klassenfahrt","","","el monumento"],["f","Bank","Bänke","L6 Auf Klassenfahrt","","","el banco"],["f","Sehenswürdigkeit","Sehenswürdigkeiten","L6 Auf Klassenfahrt","heit","","la curiosidad turística / los puntos de interés"],["n","Café","Cafés","L6 Auf Klassenfahrt","","","el café / la cafetería"],["m","Marktplatz","Marktplätze","L6 Auf Klassenfahrt","komp","der Platz","la plaza del mercado"],["n","Aquarium","Aquarien","L6 Auf Klassenfahrt","um","","el acuario"],["n","Becken","Becken","L6 Auf Klassenfahrt","","","la piscina"],["m","Liter","Liter","L6 Auf Klassenfahrt","","","el litro"],["m","Weltraum","–","L6 Auf Klassenfahrt","","","el espacio / el universo"],["n","Reptil","Reptilien","L6 Auf Klassenfahrt","","","el reptil"],["m","Alligator","Alligatoren","L6 Auf Klassenfahrt","or","","el aligator (caimán)"],["f","Fütterung","Fütterungen","L6 Auf Klassenfahrt","ung","","la alimentación / las horas de dar de comer a los animales"],["m","Museumsführer","Museumsführer","L6 Auf Klassenfahrt","","","el guía del museo"],["n","Ticket","Tickets","L6 Auf Klassenfahrt","","","el ticket"],["n","Hochhaus","Hochhäuser","L7 So leben wir","komp","das Haus","el edificio alto"],["n","Reihenhaus","Reihenhäuser","L7 So leben wir","komp","das Haus","la casa adosada"],["n","Fachwerkhaus","Fachwerkhäuser","L7 So leben wir","komp","das Haus","la casa de paredes entramadas"],["n","Einfamilienhaus","Einfamilienhäuser","L7 So leben wir","komp","das Haus","la casa unifamiliar"],["n","Mehrfamilienhaus","Mehrfamilienhäuser","L7 So leben wir","komp","das Haus","la casa plurifamiliar"],["n","Erdgeschoss","Erdgeschosse","L7 So leben wir","","","el primer nivel"],["m","Stock","Stockwerke","L7 So leben wir","","","la planta"],["m","Straßenrand","Straßenränder","L7 So leben wir","","","el arcén / la orilla"],["f","Tischtennisplatte","Tischtennisplatten","L7 So leben wir","e","","la mesa de ping-pong"],["m","Kindergarten","Kindergärten","L7 So leben wir","komp","der Garten","la guardería, el Kinder"],["f","Bäckerei","Bäckereien","L7 So leben wir","ei","","la panadería"],["f","Schaukel","Schaukeln","L7 So leben wir","","","el columpio"],["f","Aussicht","Aussichten","L7 So leben wir","","","la vista"],["f","Halbinsel","Halbinseln","L7 So leben wir","komp","die Insel","la península"],["f","Nordsee","–","L7 So leben wir","e","","el Mar del Norte"],["m","Neffe","Neffen","L7 So leben wir","e","","el sobrino"],["n","Ufer","Ufer","L7 So leben wir","","","la orilla"],["m","Hafen","Häfen","L7 So leben wir","","","el puerto"],["n","Boot","Boote","L7 So leben wir","","","el barco (pequeño)"],["n","Schaf","Schafe","L7 So leben wir","","","la oveja"],["f","Weide","Weiden","L7 So leben wir","e","","el pasto"],["f","Flut","Fluten","L7 So leben wir","","","la marea alta / las olas"],["f","Unordnung","–","L7 So leben wir","ung","","el desorden"],["f","Ordnung","–","L7 So leben wir","ung","","el orden"],["f","Klamotten","–","L7 So leben wir","","","los trapos / la ropa (coloquial)"],["f","Kleidung","–","L7 So leben wir","ung","","la ropa"],["f","Lösung","Lösungen","L7 So leben wir","ung","","la solución"],["f","Kiste","Kisten","L7 So leben wir","e","","la caja"],["m","Müll","–","L7 So leben wir","","","la basura"],["f","Vase","Vasen","L7 So leben wir","e","","el jarrón (florero)"],["m","Teddy","Teddys","L7 So leben wir","","","el osito"],["f","Kommode","Kommoden","L7 So leben wir","e","","el mueble de la cómoda"],["n","Sofa","Sofas","L7 So leben wir","","","el sofá"],["n","Kissen","Kissen","L7 So leben wir","","","el cojín (la almohada)"],["f","Ampel","Ampeln","L8 Unterwegs in der Stadt","","","el semáforo"],["m","Zebrastreifen","Zebrastreifen","L8 Unterwegs in der Stadt","","","el paso de cebra"],["f","Bushaltestelle","Bushaltestellen","L8 Unterwegs in der Stadt","komp","die Haltestelle","la parada de autobús"],["m","Polizeiwagen","Polizeiwagen","L8 Unterwegs in der Stadt","","","el carro de policía"],["m","Polizist","Polizisten","L8 Unterwegs in der Stadt","","","el policía"],["f","Polizistin","Polizistinnen","L8 Unterwegs in der Stadt","in","","la policía"],["m","Rollstuhlfahrer","Rollstuhlfahrer","L8 Unterwegs in der Stadt","er","","un hombre en silla de ruedas"],["f","Rollstuhlfahrerin","Rollstuhlfahrerinnen","L8 Unterwegs in der Stadt","in","","una mujer en silla de ruedas"],["m","Verkäufer","Verkäufer","L8 Unterwegs in der Stadt","er","","el vendedor"],["f","Verkäuferin","Verkäuferinnen","L8 Unterwegs in der Stadt","in","","la vendedora"],["m","Taxifahrer","Taxifahrer","L8 Unterwegs in der Stadt","er","","el taxista"],["f","Taxifahrerin","Taxifahrerinnen","L8 Unterwegs in der Stadt","in","","la taxista"],["m","Motorradfahrer","Motorradfahrer","L8 Unterwegs in der Stadt","er","","el motorista"],["f","Motorradfahrerin","Motorradfahrerinnen","L8 Unterwegs in der Stadt","in","","la motorista"],["m","Koffer","Koffer","L8 Unterwegs in der Stadt","","","la maleta"],["n","Fahrzeug","Fahrzeuge","L8 Unterwegs in der Stadt","","","el vehículo"],["m","Verkehr","–","L8 Unterwegs in der Stadt","","","el tráfico"],["n","Schild","Schilder","L8 Unterwegs in der Stadt","","","la señal"],["f","Einfahrt","Einfahrten","L8 Unterwegs in der Stadt","komp","die Fahrt","la entrada"],["n","Kaufhaus","Kaufhäuser","L8 Unterwegs in der Stadt","komp","das Haus","el centro comercial"],["m","Pass","Pässe","L8 Unterwegs in der Stadt","","","aquí: carnet (el pasaporte)"],["f","Spielregel","Spielregeln","L8 Unterwegs in der Stadt","","","la regla de juego"],["m","Job","Jobs","L8 Unterwegs in der Stadt","","","el empleo"],["f","Gärtnerei","Gärtnereien","L8 Unterwegs in der Stadt","ei","","el vivero"],["f","Post","–","L8 Unterwegs in der Stadt","","","el correo"],["m","Brief","Briefe","L8 Unterwegs in der Stadt","","","la carta"],["f","Zeitung","Zeitungen","L8 Unterwegs in der Stadt","ung","","el periódico"],["f","Fabrik","Fabriken","L8 Unterwegs in der Stadt","ik","","la fábrica"],["f","Mode","–","L8 Unterwegs in der Stadt","e","","la moda"],["f","Eisdiele","Eisdielen","L8 Unterwegs in der Stadt","e","","la heladería"],["n","Eiscafé","Eiscafés","L8 Unterwegs in der Stadt","komp","das Café","la heladería"],["f","Waffel","Waffeln","L8 Unterwegs in der Stadt","","","el barquillo (cono)"],["f","Vanille","–","L8 Unterwegs in der Stadt","e","","la vainilla"],["f","Mango","Mangos","L8 Unterwegs in der Stadt","","","el mango"],["f","Zitrone","Zitronen","L8 Unterwegs in der Stadt","e","","el limón"],["f","Ananas","Ananas","L8 Unterwegs in der Stadt","","","la piña"],["f","Erdbeere","Erdbeeren","L8 Unterwegs in der Stadt","e","","la fresa"],["f","Himbeere","Himbeeren","L8 Unterwegs in der Stadt","e","","la frambuesa"],["f","Sauce","Saucen","L8 Unterwegs in der Stadt","e","","la salsa"],["f","Sahne","–","L8 Unterwegs in der Stadt","e","","la crema (nata)"],["m","Eisbecher","Eisbecher","L8 Unterwegs in der Stadt","","","la copa de helado"],["m","Kaffee","Kaffees","L8 Unterwegs in der Stadt","e","","el café"],["m","Toast","Toasts","L8 Unterwegs in der Stadt","","","el pan tostado"],["f","Suppe","Suppen","L8 Unterwegs in der Stadt","e","","la sopa"],["n","Getränk","Getränke","L8 Unterwegs in der Stadt","ge","","la bebida"],["n","Mineralwasser","–","L8 Unterwegs in der Stadt","komp","das Wasser","el agua mineral"],["m","Milchshake","Milchshakes","L8 Unterwegs in der Stadt","e","","el batido de leche"],["f","Sorte","Sorten","L8 Unterwegs in der Stadt","e","","la clase / el tipo de…"],["f","Speisekarte","Speisekarten","L8 Unterwegs in der Stadt","e","","la carta del menú / los menús"],["n","Glas","Gläser","L8 Unterwegs in der Stadt","","","el vasos / la copa"],["m","Norden","–","L9 Komm mit in die Schweiz","wetter","","el norte"],["m","Osten","–","L9 Komm mit in die Schweiz","wetter","","el oriente / el este"],["m","Süden","–","L9 Komm mit in die Schweiz","wetter","","el sur"],["m","Westen","–","L9 Komm mit in die Schweiz","wetter","","el occidente / el oeste"],["f","Fläche","Flächen","L9 Komm mit in die Schweiz","e","","la superficie"],["m","Quadratkilometer","Quadratkilometer","L9 Komm mit in die Schweiz","","","el kilómetro cuadrado"],["f","Million","Millionen","L9 Komm mit in die Schweiz","ion","","el millón"],["m","Einwohner","Einwohner","L9 Komm mit in die Schweiz","","","el habitante"],["m","Kanton","Kantone","L9 Komm mit in die Schweiz","","","el cantón (departamento)"],["f","Hauptstadt","Hauptstädte","L9 Komm mit in die Schweiz","komp","die Stadt","la capital"],["n","Quiz","Quiz","L9 Komm mit in die Schweiz","","","el concurso de preguntas"],["n","Symbol","Symbole","L9 Komm mit in die Schweiz","","","el símbolo"],["f","Herstellung","–","L9 Komm mit in die Schweiz","ung","","la producción"],["n","Loch","Löcher","L9 Komm mit in die Schweiz","","","el hoyo / el agujero"],["n","Gericht","Gerichte","L9 Komm mit in die Schweiz","ge","","el plato (de comida)"],["f","Frucht","Früchte","L9 Komm mit in die Schweiz","","","la fruta"],["f","Limonade","Limonaden","L9 Komm mit in die Schweiz","e","","la gaseosa"],["f","Lawine","Lawinen","L9 Komm mit in die Schweiz","e","","la avalancha"],["m","Held","Helden","L9 Komm mit in die Schweiz","","","el héroe"],["m","Mönch","Mönche","L9 Komm mit in die Schweiz","","","el fraile"],["m","Tod","Tode","L9 Komm mit in die Schweiz","","","la muerte"],["f","Ausstellung","Ausstellungen","L9 Komm mit in die Schweiz","ung","","la exposición"],["m","Beschützer","Beschützer","L9 Komm mit in die Schweiz","","","el protector"],["f","Rettung","Rettungen","L9 Komm mit in die Schweiz","ung","","la salvación (el rescate)"],["m","Pfeffer","–","L9 Komm mit in die Schweiz","","","la pimienta"],["n","Jahrhundert","Jahrhunderte","L9 Komm mit in die Schweiz","","","el siglo"],["m","Seefahrer","Seefahrer","L9 Komm mit in die Schweiz","","","el marinero, los marineros"],["f","Kakaobohne","Kakaobohnen","L9 Komm mit in die Schweiz","e","","el grano de cacao"],["n","Rezept","Rezepte","L9 Komm mit in die Schweiz","","","la receta"],["m","Zucker","–","L9 Komm mit in die Schweiz","","","el azúcar"],["f","Erfindung","Erfindungen","L9 Komm mit in die Schweiz","ung","","el invento"],["f","Maschine","Maschinen","L9 Komm mit in die Schweiz","e","","la máquina"],["f","Manufaktur","Manufakturen","L9 Komm mit in die Schweiz","ur","","la manufactura"],["f","Sachertorte","Sachertorten","L9 Komm mit in die Schweiz","komp","die Torte","la tarta Sacher"],["m","Lolli","Lollis","L9 Komm mit in die Schweiz","","","la paleta de azúcar"],["m","Kaugummi","Kaugummis","L9 Komm mit in die Schweiz","","","el chicle"],["n","Gummibärchen","Gummibärchen","L9 Komm mit in die Schweiz","chen","","el osito de goma / la gominola"],["m","Tourist","Touristen","L9 Komm mit in die Schweiz","","","el turista"],["f","Zunge","Zungen","L9 Komm mit in die Schweiz","e","","la lengua"],["m","Ritter","Ritter","L10 Aus alten Zeiten","","","el caballero"],["m","König","Könige","L10 Aus alten Zeiten","igich","","el rey"],["f","Königin","Königinnen","L10 Aus alten Zeiten","in","","la reina"],["m","Wächter","Wächter","L10 Aus alten Zeiten","","","el guardián"],["f","Kutsche","Kutschen","L10 Aus alten Zeiten","e","","el carruaje"],["f","Krone","Kronen","L10 Aus alten Zeiten","e","","la corona"],["n","Wappen","Wappen","L10 Aus alten Zeiten","","","el escudo"],["f","Lanze","Lanzen","L10 Aus alten Zeiten","e","","la lanza"],["n","Mittelalter","–","L10 Aus alten Zeiten","komp","das Alter","la Edad Media"],["f","Universität","Universitäten","L10 Aus alten Zeiten","taet","","la universidad (la U)"],["f","Rüstung","Rüstungen","L10 Aus alten Zeiten","ung","","la armadura"],["f","Kerze","Kerzen","L10 Aus alten Zeiten","e","","la candela"],["n","Licht","–","L10 Aus alten Zeiten","","","la luz"],["m","Festsaal","Festsäle","L10 Aus alten Zeiten","","","el salón de festejos"],["m","Wein","Weine","L10 Aus alten Zeiten","","","el vino"],["n","Bier","Biere","L10 Aus alten Zeiten","","","la cerveza"],["n","Obst","–","L10 Aus alten Zeiten","","","la fruta"],["n","Gemüse","–","L10 Aus alten Zeiten","e","","la verdura"],["n","Gewürz","Gewürze","L10 Aus alten Zeiten","ge","","el condimento / las especias"],["n","Salz","–","L10 Aus alten Zeiten","","","la sal"],["n","Hemd","Hemden","L10 Aus alten Zeiten","","","la camisa"],["m","Handschuh","Handschuhe","L10 Aus alten Zeiten","komp","der Schuh","el guante"],["n","Schwert","Schwerter","L10 Aus alten Zeiten","","","la espada"],["m","Pfeil","Pfeile","L10 Aus alten Zeiten","","","la flecha"],["n","Märchen","Märchen","L10 Aus alten Zeiten","chen","","el cuento (de hadas)"],["n","Grab","Gräber","L10 Aus alten Zeiten","","","la tumba"],["f","Träne","Tränen","L10 Aus alten Zeiten","e","","la lágrima"],["f","Stiefmutter","Stiefmütter","L10 Aus alten Zeiten","komp","die Mutter","la madrasta"],["f","Asche","–","L10 Aus alten Zeiten","e","","la ceniza"],["f","Braut","Bräute","L10 Aus alten Zeiten","","","la novia"],["n","Gold","–","L10 Aus alten Zeiten","","","el oro"],["n","Silber","–","L10 Aus alten Zeiten","","","la plata"],["m","Bote","Boten","L10 Aus alten Zeiten","e","","el mensajero"],["f","Hochzeit","Hochzeiten","L10 Aus alten Zeiten","komp","die Zeit","la boda"],["n","Volk","Völker","L10 Aus alten Zeiten","","","el pueblo"],["f","Theatergruppe","Theatergruppen","L10 Aus alten Zeiten","e","","el grupo de teatro"],["f","Vorstellung","Vorstellungen","L10 Aus alten Zeiten","ung","","la presentación"],["n","Theaterstück","Theaterstücke","L10 Aus alten Zeiten","","","la obra de teatro"],["f","Rolle","Rollen","L10 Aus alten Zeiten","e","","el rol"],["n","Publikum","–","L10 Aus alten Zeiten","um","","el público"],["f","Bühne","Bühnen","L10 Aus alten Zeiten","e","","el escenario"],["f","Stimme","Stimmen","L10 Aus alten Zeiten","e","","la voz"],["n","Lampenfieber","–","L10 Aus alten Zeiten","komp","das Fieber","el miedo escénico"],["n","Gefühl","Gefühle","L10 Aus alten Zeiten","ge","","la sensación (el sentimiento)"],["f","Hexe","Hexen","L10 Aus alten Zeiten","e","","la bruja"],["m","Fuchs","Füchse","L10 Aus alten Zeiten","","","el zorro"],["m","Zauberer","Zauberer","L10 Aus alten Zeiten","","","el mago"],["n","Gespenst","Gespenster","L10 Aus alten Zeiten","ge","","el fantasma"],["f","Fee","Feen","L10 Aus alten Zeiten","e","","el hada"],["f","Zeitschrift","Zeitschriften","L11 Das finde ich spannend","","","la revista"],["f","Kurznachricht","Kurznachrichten","L11 Das finde ich spannend","","","el mensaje corto"],["f","Serie","Serien","L11 Das finde ich spannend","ie","","la serie"],["m","Sender","Sender","L11 Das finde ich spannend","","","la emisora"],["f","Sendung","Sendungen","L11 Das finde ich spannend","ung","","el programa"],["f","App","Apps","L11 Das finde ich spannend","","","la aplicación"],["n","Smartphone","Smartphones","L11 Das finde ich spannend","e","","el celular inteligente"],["f","Welt","Welten","L11 Das finde ich spannend","","","el mundo"],["m","Bericht","Berichte","L11 Das finde ich spannend","","","el informe (documental)"],["f","Meldung","Meldungen","L11 Das finde ich spannend","ung","","la noticia"],["n","Thema","Themen","L11 Das finde ich spannend","","","el tema"],["f","Wissenschaft","Wissenschaften","L11 Das finde ich spannend","schaft","","la ciencia"],["f","Umwelt","–","L11 Das finde ich spannend","","","el medio ambiente"],["m","Mix","Mixe","L11 Das finde ich spannend","","","la mezcla"],["n","Ereignis","Ereignisse","L11 Das finde ich spannend","nis","","el suceso"],["n","Magazin","Magazine","L11 Das finde ich spannend","","","el programa informativo"],["m","Moderator","Moderatoren","L11 Das finde ich spannend","or","","el presentador"],["f","Moderatorin","Moderatorinnen","L11 Das finde ich spannend","","","la presentadora"],["n","Internat","Internate","L11 Das finde ich spannend","","","el internado"],["f","Technik","–","L11 Das finde ich spannend","ik","","la técnica"],["f","Filmfigur","Filmfiguren","L11 Das finde ich spannend","ur","","la figura de una película (protagonista)"],["m","Humor","–","L11 Das finde ich spannend","or","","el humor"],["f","Show","Shows","L11 Das finde ich spannend","","","el show"],["f","Langeweile","–","L11 Das finde ich spannend","e","","el aburrimiento"],["m","Alkohol","–","L11 Das finde ich spannend","","","el alcohol"],["f","Zigarette","Zigaretten","L11 Das finde ich spannend","e","","el cigarrillo"],["m","Bildschirm","Bildschirme","L11 Das finde ich spannend","","","la pantalla"],["f","Liste","Listen","L11 Das finde ich spannend","e","","la lista"],["m","Zahnarzt","Zahnärzte","L11 Das finde ich spannend","komp","der Arzt","el dentista"],["n","Mittagessen","Mittagessen","L11 Das finde ich spannend","","","el almuerzo"],["f","Uniform","Uniformen","L12 So ist Schule bei uns","","","el uniforme"],["n","Zeugnis","Zeugnisse","L12 So ist Schule bei uns","nis","","el boletín de notas"],["m","Chor","Chöre","L12 So ist Schule bei uns","or","","el coro"],["f","Tafel","Tafeln","L12 So ist Schule bei uns","","","el pizarrón"],["m","Buchstabe","Buchstaben","L12 So ist Schule bei uns","e","","la letra"],["f","Grundschule","Grundschulen","L12 So ist Schule bei uns","komp","die Schule","la Primaria / las escuelas de Primaria"],["f","Prüfung","Prüfungen","L12 So ist Schule bei uns","ung","","el examen"],["m","Stress","–","L12 So ist Schule bei uns","","","el estrés"],["m","Punkt","Punkte","L12 So ist Schule bei uns","","","el punto"],["n","Klingelzeichen","Klingelzeichen","L12 So ist Schule bei uns","komp","das Zeichen","el sonido del timbre"],["f","Information","Informationen","L12 So ist Schule bei uns","ion","","la información"],["m","Teil","Teile","L12 So ist Schule bei uns","","","la parte"],["f","Datei","Dateien","L12 So ist Schule bei uns","ei","","el fichero / el archivo"],["f","Theorie","–","L12 So ist Schule bei uns","ie","","la teoría"],["f","Praxis","–","L12 So ist Schule bei uns","","","la práctica"],["f","Sicherheit","–","L12 So ist Schule bei uns","heit","","la seguridad"],["f","Wiederholung","Wiederholungen","L12 So ist Schule bei uns","ung","","la repetición"],["n","Gespräch","Gespräche","L12 So ist Schule bei uns","ge","","la conversación"],["f","Biologie","–","L12 So ist Schule bei uns","ie","","la biología"],["m","Treffpunkt","Treffpunkte","L12 So ist Schule bei uns","komp","der Punkt","el punto de encuentro"]],"B1":[["f","Sportart","Sportarten","L1 Lust auf Sport?","","","la disciplina deportiva"],["n","Klettern","–","L1 Lust auf Sport?","inf","","la escalada"],["n","Turnen","–","L1 Lust auf Sport?","inf","","la gimnasia"],["n","Slacklining","–","L1 Lust auf Sport?","","","el slackline"],["n","Kajakfahren","–","L1 Lust auf Sport?","inf","","el kayak"],["n","Judo","–","L1 Lust auf Sport?","","","el judo"],["f","Mannschaft","Mannschaften","L1 Lust auf Sport?","schaft","","el equipo"],["f","Kraft","Kräfte","L1 Lust auf Sport?","","","la fuerza"],["m","Verein","Vereine","L1 Lust auf Sport?","","","el club / la asociación"],["m","Wurf","Würfe","L1 Lust auf Sport?","","","el tiro / el lanzamiento"],["m","Schläger","Schläger","L1 Lust auf Sport?","","","la raqueta"],["m","Wettkampf","Wettkämpfe","L1 Lust auf Sport?","","","la competición"],["n","Selbstbewusstsein","–","L1 Lust auf Sport?","","","seguridad en sí mismo (autoconfianza)"],["f","Disziplin","–","L1 Lust auf Sport?","","","la disciplina"],["f","Fitness","–","L1 Lust auf Sport?","","","la condición física; buena forma"],["n","Ziel","Ziele","L1 Lust auf Sport?","","","el objetivo (meta)"],["m","Lauf","Läufe","L1 Lust auf Sport?","","","la carrera"],["m","Betrag","Beträge","L1 Lust auf Sport?","","","la cantidad de dinero"],["f","Spende","Spenden","L1 Lust auf Sport?","e","","la donación"],["f","Strecke","Strecken","L1 Lust auf Sport?","e","","el trayecto / el tramo / la ruta"],["m","Läufer","Läufer","L1 Lust auf Sport?","er","","el corredor"],["f","Läuferin","Läuferinnen","L1 Lust auf Sport?","in","","la corredora"],["f","Runde","Runden","L1 Lust auf Sport?","e","","la vuelta"],["f","Bewegung","Bewegungen","L1 Lust auf Sport?","ung","","el movimiento"],["f","Ernährung","–","L1 Lust auf Sport?","ung","","la alimentación"],["f","Meisterschaft","Meisterschaften","L1 Lust auf Sport?","schaft","","el campeonato"],["m","Meister","Meister","L1 Lust auf Sport?","er","","el campeón"],["f","Meisterin","Meisterinnen","L1 Lust auf Sport?","in","","la campeona"],["m","Pokal","Pokale","L1 Lust auf Sport?","","","la copa"],["f","Medaille","Medaillen","L1 Lust auf Sport?","e","","la medalla"],["f","Sekunde","Sekunden","L1 Lust auf Sport?","e","","el segundo"],["m","Erfolg","Erfolge","L1 Lust auf Sport?","","","el éxito"],["f","Karriere","Karrieren","L1 Lust auf Sport?","e","","la carrera profesional"],["n","Instrument","Instrumente","L2 Pop Rock oder Klassik?","ment","","el instrumento"],["m","Kontrabass","Kontrabässe","L2 Pop Rock oder Klassik?","","","el contrabajo"],["n","Schlagzeug","Schlagzeuge","L2 Pop Rock oder Klassik?","","","la batería"],["f","Harfe","Harfen","L2 Pop Rock oder Klassik?","e","","el arpa"],["n","Fagott","Fagotte","L2 Pop Rock oder Klassik?","","","el fagot"],["f","Geige","Geigen","L2 Pop Rock oder Klassik?","e","","el violín"],["f","Trompete","Trompeten","L2 Pop Rock oder Klassik?","e","","la trompeta"],["n","Akkordeon","Akkordeons","L2 Pop Rock oder Klassik?","","","el acordeón"],["n","Keyboard","Keyboards","L2 Pop Rock oder Klassik?","","","el teclado"],["m","Rhythmus","Rhythmen","L2 Pop Rock oder Klassik?","","","el ritmo"],["n","Streichinstrument","Streichinstrumente","L2 Pop Rock oder Klassik?","komp","das Instrument","el instrumento de cuerda"],["n","Blasinstrument","Blasinstrumente","L2 Pop Rock oder Klassik?","komp","das Instrument","el instrumento de viento"],["n","Tasteninstrument","Tasteninstrumente","L2 Pop Rock oder Klassik?","komp","das Instrument","el instrumento de teclado"],["f","Taste","Tasten","L2 Pop Rock oder Klassik?","e","","la tecla"],["f","Saite","Saiten","L2 Pop Rock oder Klassik?","e","","la cuerda"],["m","Rahmen","Rahmen","L2 Pop Rock oder Klassik?","","","la caja armónica"],["n","Pedal","Pedale","L2 Pop Rock oder Klassik?","","","el pedal"],["n","Orchester","Orchester","L2 Pop Rock oder Klassik?","","","la orquesta"],["n","Konzert","Konzerte","L2 Pop Rock oder Klassik?","","","el concierto"],["f","Klarinette","Klarinetten","L2 Pop Rock oder Klassik?","e","","el clarinete"],["m","Ton","Töne","L2 Pop Rock oder Klassik?","","","el sonido"],["m","Anfänger","Anfänger","L2 Pop Rock oder Klassik?","er","","el principiante"],["f","Anfängerin","Anfängerinnen","L2 Pop Rock oder Klassik?","in","","la principiante"],["f","Kusine","Kusinen","L2 Pop Rock oder Klassik?","e","","la prima"],["m","Musiker","Musiker","L2 Pop Rock oder Klassik?","er","","el músico"],["f","Musikerin","Musikerinnen","L2 Pop Rock oder Klassik?","in","","la música"],["f","Band","Bands","L2 Pop Rock oder Klassik?","","","el grupo musical"],["m","Pop","–","L2 Pop Rock oder Klassik?","","","la música pop"],["m","Rock","–","L2 Pop Rock oder Klassik?","","","la música rock"],["f","Elektromusik","–","L2 Pop Rock oder Klassik?","komp","die Musik","la música electrónica"],["m","Hip-Hop","–","L2 Pop Rock oder Klassik?","","","el hip-hop"],["m","Jazz","–","L2 Pop Rock oder Klassik?","","","el jazz"],["m","Techno","–","L2 Pop Rock oder Klassik?","","","la música tecno"],["m","Reporter","Reporter","L2 Pop Rock oder Klassik?","er","","el periodista"],["f","Reporterin","Reporterinnen","L2 Pop Rock oder Klassik?","in","","la periodista"],["m","Star","Stars","L2 Pop Rock oder Klassik?","","","la estrella"],["n","Volkslied","Volkslieder","L2 Pop Rock oder Klassik?","komp","das Lied","la canción folclórica"],["f","Strophe","Strophen","L2 Pop Rock oder Klassik?","e","","la estrofa"],["m","Text","Texte","L2 Pop Rock oder Klassik?","","","la letra"],["m","Hit","Hits","L2 Pop Rock oder Klassik?","","","el éxito"],["f","Münze","Münzen","L2 Pop Rock oder Klassik?","e","","la moneda"],["f","Klassik","–","L2 Pop Rock oder Klassik?","ik","","la música clásica"],["m","Reggae","–","L2 Pop Rock oder Klassik?","e","","la música reggae"],["m","Sound","Sounds","L2 Pop Rock oder Klassik?","","","el sonido"],["f","Stimmung","Stimmungen","L2 Pop Rock oder Klassik?","ung","","el estado de ánimo"],["f","Kritik","Kritiken","L2 Pop Rock oder Klassik?","ik","","la crítica"],["f","Volksmusik","–","L2 Pop Rock oder Klassik?","komp","die Musik","la música folclórica"],["m","Mensch","Menschen","L3 Mensch, Natur, Technik","","","el hombre; personas"],["f","Landschaft","Landschaften","L3 Mensch, Natur, Technik","schaft","","el paisaje"],["n","Gebirge","Gebirge","L3 Mensch, Natur, Technik","e","","la sierra"],["m","Hügel","Hügel","L3 Mensch, Natur, Technik","","","la colina / el cerro"],["n","Bundesland","Bundesländer","L3 Mensch, Natur, Technik","komp","das Land","el departamento"],["n","Gebiet","Gebiete","L3 Mensch, Natur, Technik","ge","","la región / el área"],["m","Nadelwald","Nadelwälder","L3 Mensch, Natur, Technik","komp","der Wald","el pinar"],["f","Tanne","Tannen","L3 Mensch, Natur, Technik","e","","el abeto"],["f","Fichte","Fichten","L3 Mensch, Natur, Technik","e","","tipo de abeto"],["n","Reh","Rehe","L3 Mensch, Natur, Technik","","","el corzo"],["n","Wildschwein","Wildschweine","L3 Mensch, Natur, Technik","","","el jabalí / el coche de monte"],["m","Dachs","Dachse","L3 Mensch, Natur, Technik","","","el tejón"],["f","Möglichkeit","Möglichkeiten","L3 Mensch, Natur, Technik","heit","","la posibilidad / la opción"],["f","Spezialität","Spezialitäten","L3 Mensch, Natur, Technik","taet","","la especialidad"],["f","Tradition","Traditionen","L3 Mensch, Natur, Technik","ion","","la tradición"],["f","Schicht","Schichten","L3 Mensch, Natur, Technik","","","la capa, el nivel"],["m","Strauch","Sträucher","L3 Mensch, Natur, Technik","","","el arbusto"],["m","Boden","Böden","L3 Mensch, Natur, Technik","","","el suelo"],["f","Wurzel","Wurzeln","L3 Mensch, Natur, Technik","","","la raíz"],["m","Lebensraum","Lebensräume","L3 Mensch, Natur, Technik","","","el habitat"],["m","Igel","Igel","L3 Mensch, Natur, Technik","","","el erizo"],["m","Regenwurm","Regenwürmer","L3 Mensch, Natur, Technik","","","la lombriz de tierra"],["n","Eichhörnchen","Eichhörnchen","L3 Mensch, Natur, Technik","chen","","la ardilla"],["m","Schmetterling","Schmetterlinge","L3 Mensch, Natur, Technik","ling","","la mariposa"],["n","Insekt","Insekten","L3 Mensch, Natur, Technik","","","el insecto"],["f","Etage","Etagen","L3 Mensch, Natur, Technik","e","","segundo nivel"],["n","Dachgeschoss","Dachgeschosse","L3 Mensch, Natur, Technik","","","el ático"],["m","Ort","Orte","L3 Mensch, Natur, Technik","","","el lugar"],["n","Vorbild","Vorbilder","L3 Mensch, Natur, Technik","komp","das Bild","el ídolo / el ejemplo"],["n","Design","Designs","L3 Mensch, Natur, Technik","","","el diseño"],["m","Stoff","Stoffe","L3 Mensch, Natur, Technik","","","la tela"],["m","Ingenieur","Ingenieure","L3 Mensch, Natur, Technik","","","el ingeniero"],["f","Ingenieurin","Ingenieurinnen","L3 Mensch, Natur, Technik","","","la ingeniera"],["m","Druck","–","L3 Mensch, Natur, Technik","","","la presión"],["m","Forscher","Forscher","L3 Mensch, Natur, Technik","er","","el investigador"],["f","Forscherin","Forscherinnen","L3 Mensch, Natur, Technik","in","","la investigadora"],["n","Blatt","Blätter","L3 Mensch, Natur, Technik","","","la hoja"],["m","Staub","–","L3 Mensch, Natur, Technik","","","el polvo"],["m","Schmutz","–","L3 Mensch, Natur, Technik","","","la suciedad"],["m","Biologe","Biologen","L3 Mensch, Natur, Technik","e","","el biólogo"],["f","Biologin","Biologinnen","L3 Mensch, Natur, Technik","in","","la bióloga"],["n","Mikroskop","Mikroskope","L3 Mensch, Natur, Technik","","","el microscopio"],["m","Techniker","Techniker","L3 Mensch, Natur, Technik","er","","el técnico"],["f","Technikerin","Technikerinnen","L3 Mensch, Natur, Technik","in","","la técnica"],["n","Modell","Modelle","L3 Mensch, Natur, Technik","","","el modelo"],["f","Oberfläche","Oberflächen","L3 Mensch, Natur, Technik","komp","die Fläche","la superficie"],["m","Kompass","Kompasse","L3 Mensch, Natur, Technik","komp","der Pass","la brújula"],["m","Fotoapparat","Fotoapparate","L3 Mensch, Natur, Technik","","","la cámara fotográfica"],["f","Batterie","Batterien","L3 Mensch, Natur, Technik","ie","","la batería / la pila"],["f","Elektrizität","–","L3 Mensch, Natur, Technik","taet","","la electricidad"],["f","Entfernung","Entfernungen","L3 Mensch, Natur, Technik","ung","","la distancia"],["f","Jugend","–","L3 Mensch, Natur, Technik","","","la juventud"],["f","Informatik","–","L3 Mensch, Natur, Technik","ik","","la informática"],["f","Literatur","–","L3 Mensch, Natur, Technik","ur","","la literatura"],["f","Chemie","–","L3 Mensch, Natur, Technik","ie","","la química"],["f","Physik","–","L3 Mensch, Natur, Technik","ik","","la física"],["f","Funktion","Funktionen","L3 Mensch, Natur, Technik","ion","","la función"],["m","Roboter","Roboter","L3 Mensch, Natur, Technik","","","el robot"],["m","Knopf","Knöpfe","L3 Mensch, Natur, Technik","","","el botón"],["n","Rad","Räder","L3 Mensch, Natur, Technik","","","la rueda"],["m","Hebel","Hebel","L3 Mensch, Natur, Technik","","","la palanca"],["m","Gegenstand","Gegenstände","L3 Mensch, Natur, Technik","komp","der Stand","el objeto"],["f","Statistik","Statistiken","L4 Das wünsche ich mir","ik","","la estadística"],["n","Prozent","Prozente","L4 Das wünsche ich mir","","","el porcentaje"],["m","Haushalt","Haushalte","L4 Das wünsche ich mir","","","el hogar"],["m","Ferienjob","Ferienjobs","L4 Das wünsche ich mir","komp","der Job","el trabajo de vacaciones"],["m","Flohmarkt","Flohmärkte","L4 Das wünsche ich mir","komp","der Markt","mercadillo (de segunda mano)"],["m","Stand","Stände","L4 Das wünsche ich mir","","","el puesto (de venta)"],["m","Schmuck","–","L4 Das wünsche ich mir","","","las joyas"],["f","Kette","Ketten","L4 Das wünsche ich mir","e","","el collar / la cadena"],["m","Zustand","Zustände","L4 Das wünsche ich mir","","","el estado"],["m","Preis","Preise","L4 Das wünsche ich mir","","","el precio"],["f","Größe","Größen","L4 Das wünsche ich mir","e","","el tamaño"],["f","Werbung","Werbungen","L4 Das wünsche ich mir","ung","","la publicidad"],["n","Produkt","Produkte","L4 Das wünsche ich mir","","","el producto"],["m","Moment","Momente","L4 Das wünsche ich mir","ment","","el momento"],["m","Autor","Autoren","L4 Das wünsche ich mir","or","","el autor"],["f","Autorin","Autorinnen","L4 Das wünsche ich mir","","","la autora"],["m","Hut","Hüte","L4 Das wünsche ich mir","","","el sombrero"],["f","Nationalität","Nationalitäten","L5 Die Welt ist bunt","taet","","la nacionalidad"],["m","Klassenkamerad","Klassenkameraden","L5 Die Welt ist bunt","","","el compañero de clase"],["f","Klassenkameradin","Klassenkameradinnen","L5 Die Welt ist bunt","","",""],["f","Biografie","Biografien","L5 Die Welt ist bunt","ie","","la biografía"],["f","Muttersprache","Muttersprachen","L5 Die Welt ist bunt","komp","die Sprache","la lengua materna"],["f","Fremdsprache","Fremdsprachen","L5 Die Welt ist bunt","komp","die Sprache","la lengua extranjera"],["f","Vielfalt","–","L5 Die Welt ist bunt","","","la diversidad / la variedad"],["m","Respekt","–","L5 Die Welt ist bunt","","","el respeto"],["f","Toleranz","–","L5 Die Welt ist bunt","","","la tolerancia"],["f","Schwierigkeit","Schwierigkeiten","L5 Die Welt ist bunt","heit","","la dificultad"],["n","Verständnis","–","L5 Die Welt ist bunt","nis","","la comprensión"],["f","Kultur","Kulturen","L5 Die Welt ist bunt","ur","","la cultura"],["f","Gemeinschaft","Gemeinschaften","L5 Die Welt ist bunt","schaft","","la comunidad / la unión"],["n","Heimatland","Heimatländer","L5 Die Welt ist bunt","komp","das Land","la patria"],["f","Ehrlichkeit","–","L5 Die Welt ist bunt","heit","","la sinceridad / la honestidad"],["f","Höflichkeit","–","L5 Die Welt ist bunt","heit","","la cortesía / la educación"],["m","Mut","–","L5 Die Welt ist bunt","","","el valor / el ánimo"],["m","Fleiß","–","L5 Die Welt ist bunt","","","la dedicación / el empeño / la diligencia"],["f","Hilfsbereitschaft","–","L5 Die Welt ist bunt","schaft","","la solidaridad / la buena disposición para ayudar"],["f","Sorgfalt","–","L5 Die Welt ist bunt","","","el esmero / el cuidado"],["f","Verantwortung","Verantwortungen","L5 Die Welt ist bunt","ung","","la responsabilidad"],["f","Pünktlichkeit","–","L5 Die Welt ist bunt","heit","","la puntualidad"],["f","Wahrheit","Wahrheiten","L5 Die Welt ist bunt","heit","","la verdad"],["m","Vegetarier","Vegetarier","L5 Die Welt ist bunt","er","","el vegetariano"],["f","Vegetarierin","Vegetarierinnen","L5 Die Welt ist bunt","in","","la vegetariana"],["f","Soße","Soßen","L5 Die Welt ist bunt","e","","la salsa"],["f","Süßspeise","Süßspeisen","L5 Die Welt ist bunt","e","","el plato dulce"],["n","Mehl","–","L5 Die Welt ist bunt","","","la harina (de trigo)"],["m","Zimt","–","L5 Die Welt ist bunt","","","la canela"],["m","Ketchup","Ketchups","L5 Die Welt ist bunt","","","el kétchup"],["f","Zwiebel","Zwiebeln","L5 Die Welt ist bunt","","","la cebolla"],["n","Rindfleisch","–","L5 Die Welt ist bunt","komp","das Fleisch","la carne de res"],["n","Hackfleisch","–","L5 Die Welt ist bunt","komp","das Fleisch","la carne molida"],["n","Fladenbrot","Fladenbrote","L5 Die Welt ist bunt","komp","das Brot","pan pita (pan típico plano)"],["m","Reis","–","L5 Die Welt ist bunt","","","el arroz"],["f","Dose","Dosen","L5 Die Welt ist bunt","e","","la lata"],["n","Vitamin","Vitamine","L5 Die Welt ist bunt","","","la vitamina"],["f","Mensa","Mensen","L5 Die Welt ist bunt","","","el comedor"],["m","Pfannkuchen","Pfannkuchen","L5 Die Welt ist bunt","chen","","el panqueque"],["f","Zutat","Zutaten","L5 Die Welt ist bunt","","","los ingredientes"],["m","Löffel","Löffel","L5 Die Welt ist bunt","","","la cuchara"],["m","Teig","Teige","L5 Die Welt ist bunt","igich","","la masa"],["f","Pfanne","Pfannen","L5 Die Welt ist bunt","e","","la sartén"],["n","Segelschiff","Segelschiffe","L6 Lernen mit Kopf, Herz und Hand","komp","das Schiff","el velero"],["m","Atlantik","–","L6 Lernen mit Kopf, Herz und Hand","ik","","el Atlántico"],["f","Besatzung","Besatzungen","L6 Lernen mit Kopf, Herz und Hand","ung","","la tripulación"],["n","Segel","Segel","L6 Lernen mit Kopf, Herz und Hand","","","la vela"],["m","Kapitän","Kapitäne","L6 Lernen mit Kopf, Herz und Hand","","","el capitán"],["n","Stipendium","Stipendien","L6 Lernen mit Kopf, Herz und Hand","um","","la beca"],["f","Region","Regionen","L6 Lernen mit Kopf, Herz und Hand","ion","","la región"],["m","Bauer","Bauern","L6 Lernen mit Kopf, Herz und Hand","","","el agricultor (el granjero / campesino)"],["f","Bäuerin","Bäuerinnen","L6 Lernen mit Kopf, Herz und Hand","in","","la agricultora (la granjera / campesina)"],["f","Ausdauer","–","L6 Lernen mit Kopf, Herz und Hand","","","la resistencia"],["n","Knie","Knie","L6 Lernen mit Kopf, Herz und Hand","ie","","la rodilla"],["m","Mast","Masten","L6 Lernen mit Kopf, Herz und Hand","","","el mástil / el palo"],["m","Sturm","Stürme","L6 Lernen mit Kopf, Herz und Hand","wetter","","la tormenta"],["n","Heimweh","–","L6 Lernen mit Kopf, Herz und Hand","","","la nostalgia por la patria"],["n","Chemielabor","Chemielabors","L6 Lernen mit Kopf, Herz und Hand","or","","el laboratorio químico"],["f","Aktivität","Aktivitäten","L6 Lernen mit Kopf, Herz und Hand","taet","","la actividad"],["m","Wert","Werte","L6 Lernen mit Kopf, Herz und Hand","","","el valor"],["f","Präsentation","Präsentationen","L6 Lernen mit Kopf, Herz und Hand","ion","","la presentación"],["f","Vokabel","Vokabeln","L6 Lernen mit Kopf, Herz und Hand","","","el vocabulario"],["f","Hälfte","Hälften","L6 Lernen mit Kopf, Herz und Hand","e","","la mitad"],["m","Spaziergang","Spaziergänge","L6 Lernen mit Kopf, Herz und Hand","","","el paseo"],["m","Lerntyp","Lerntypen","L6 Lernen mit Kopf, Herz und Hand","","","el tipo de alumno (aprendizaje)"],["n","Ferienlager","Ferienlager","L6 Lernen mit Kopf, Herz und Hand","","","el campamento de verano"],["f","Abschlussprüfung","Abschlussprüfungen","L6 Lernen mit Kopf, Herz und Hand","ung","","el examen final"],["f","Nachhilfe","Nachhilfen","L6 Lernen mit Kopf, Herz und Hand","e","","la tutoría / la clase particular"],["f","Berufschance","Berufschancen","L6 Lernen mit Kopf, Herz und Hand","e","","la oportunidad profesional"],["m","Vorteil","Vorteile","L6 Lernen mit Kopf, Herz und Hand","komp","der Teil","la ventaja"],["m","Nachteil","Nachteile","L6 Lernen mit Kopf, Herz und Hand","komp","der Teil","la desventaja"],["m","Schutz","–","L7 Umwelt braucht Schutz","","","la protección"],["n","Lebensmittel","Lebensmittel","L7 Umwelt braucht Schutz","","","los alimentos"],["n","Klima","Klimas","L7 Umwelt braucht Schutz","","","el clima"],["f","Bedeutung","Bedeutungen","L7 Umwelt braucht Schutz","ung","","la importancia"],["f","Zukunft","–","L7 Umwelt braucht Schutz","","","el futuro"],["m","Planet","Planeten","L7 Umwelt braucht Schutz","","","el planeta"],["n","Drittel","Drittel","L7 Umwelt braucht Schutz","","","el tercio"],["f","Erwärmung","Erwärmungen","L7 Umwelt braucht Schutz","ung","","el calentamiento"],["f","Selbstverständlichkeit","Selbstverständlichkeiten","L7 Umwelt braucht Schutz","heit","","la obviedad, la naturalidad"],["f","Organisation","Organisationen","L7 Umwelt braucht Schutz","ion","","la organisación"],["m","Strom","–","L7 Umwelt braucht Schutz","","","la electricidad"],["f","Quelle","Quellen","L7 Umwelt braucht Schutz","e","","la fuente"],["f","Küste","Küsten","L7 Umwelt braucht Schutz","e","","la costa"],["f","Reinigung","Reinigungen","L7 Umwelt braucht Schutz","ung","","la limpieza"],["f","Zerstörung","Zerstörungen","L7 Umwelt braucht Schutz","ung","","la destrucción"],["f","Verschwendung","Verschwendungen","L7 Umwelt braucht Schutz","ung","","el despilfarro"],["f","Verschmutzung","Verschmutzungen","L7 Umwelt braucht Schutz","ung","","la contaminación"],["f","Wiederverwertung","Wiederverwertungen","L7 Umwelt braucht Schutz","ung","","el reciclaje"],["m","Detektiv","Detektive","L7 Umwelt braucht Schutz","","","el detetive"],["f","Spur","Spuren","L7 Umwelt braucht Schutz","ur","","la huella"],["m","Mülleimer","Mülleimer","L7 Umwelt braucht Schutz","komp","der Eimer","el contenedor de basura"],["f","Mülltrennung","–","L7 Umwelt braucht Schutz","ung","","la clasificación de la basura"],["f","Müllvermeidung","–","L7 Umwelt braucht Schutz","ung","","la prevención de basura (evitar)"],["m","Biomüll","–","L7 Umwelt braucht Schutz","komp","der Müll","la basura orgánica"],["m","Restmüll","–","L7 Umwelt braucht Schutz","komp","der Müll","la basura no reciclable"],["f","Tonne","Tonnen","L7 Umwelt braucht Schutz","e","","el tonel / el contenedor"],["m","Künstler","Künstler","L7 Umwelt braucht Schutz","er","","el artista"],["f","Künstlerin","Künstlerinnen","L7 Umwelt braucht Schutz","in","","la artista"],["m","Aktivist","Aktivisten","L7 Umwelt braucht Schutz","","","el activista"],["f","Aktivistin","Aktivistinnen","L7 Umwelt braucht Schutz","in","","la activista"],["f","Tüte","Tüten","L7 Umwelt braucht Schutz","e","","la bolsa"],["f","Heizung","Heizungen","L7 Umwelt braucht Schutz","ung","","la calefacción"],["f","Verpackung","Verpackungen","L7 Umwelt braucht Schutz","ung","","el embalaje / envoltorio"],["f","Wiese","Wiesen","L7 Umwelt braucht Schutz","e","","la pradera / el prado"],["m","Roman","Romane","L7 Umwelt braucht Schutz","","","la novela"],["m","Teich","Teiche","L7 Umwelt braucht Schutz","","","el estanque / la laguna"],["m","Bach","Bäche","L7 Umwelt braucht Schutz","","","el arroyo"],["f","Lage","Lagen","L7 Umwelt braucht Schutz","e","","la situación"],["m","Gedanke","Gedanken","L7 Umwelt braucht Schutz","e","","el pensamiento"],["m","Vorschlag","Vorschläge","L7 Umwelt braucht Schutz","","","la propuesta"],["n","Naturschutzgebiet","Naturschutzgebiete","L7 Umwelt braucht Schutz","komp","das Gebiet","el parque natural / la reserva ecológica"],["m","Berufswunsch","Berufswünsche","L8 Zukunftspläne","komp","der Wunsch","aspiración (objetivo) profesional"],["m","Erzieher","Erzieher","L8 Zukunftspläne","er","","el educador / el pedagogo"],["f","Erzieherin","Erzieherinnen","L8 Zukunftspläne","in","","la educadora / la pedagoga"],["m","Mediengestalter","Mediengestalter","L8 Zukunftspläne","er","","el infografista"],["f","Mediengestalterin","Mediengestalterinnen","L8 Zukunftspläne","in","","la infografista"],["m","Designer","Designer","L8 Zukunftspläne","er","","el diseñador"],["f","Designerin","Designerinnen","L8 Zukunftspläne","in","","la diseñadora"],["m","Flugbegleiter","Flugbegleiter","L8 Zukunftspläne","er","","el personal de vuelo / tripulante de cabina"],["f","Flugbegleiterin","Flugbegleiterinnen","L8 Zukunftspläne","in","","(azafata)"],["m","Anwalt","Anwälte","L8 Zukunftspläne","","","el abogado"],["f","Anwältin","Anwältinnen","L8 Zukunftspläne","in","","la abogada"],["m","Jurist","Juristen","L8 Zukunftspläne","","","el jurista"],["f","Juristin","Juristinnen","L8 Zukunftspläne","in","","la jurista"],["m","Bürokaufmann","Bürokaufmänner","L8 Zukunftspläne","","","el administrativo"],["f","Bürokauffrau","Bürokauffrauen","L8 Zukunftspläne","komp","die Frau","la administrativa"],["m","Kfz-Mechatroniker","Kfz-Mechatroniker","L8 Zukunftspläne","er","","el especialista en mecatrónica de carros"],["f","Kfz-Mechatronikerin","Kfz-Mechatronikerinnen","L8 Zukunftspläne","in","","la especialista en mecatrónica de carros"],["m","Informatiker","Informatiker","L8 Zukunftspläne","er","","el informático"],["f","Informatikerin","Informatikerinnen","L8 Zukunftspläne","in","","la informática"],["m","Journalist","Journalisten","L8 Zukunftspläne","","","el periodista"],["f","Journalistin","Journalistinnen","L8 Zukunftspläne","in","","la periodista"],["m","Soldat","Soldaten","L8 Zukunftspläne","","","el soldado"],["f","Soldatin","Soldatinnen","L8 Zukunftspläne","in","","la soldado"],["m","Bankkaufmann","Bankkaufmänner","L8 Zukunftspläne","","","el banquero / el empleado de banco"],["f","Bankkauffrau","Bankkauffrauen","L8 Zukunftspläne","komp","die Frau","la empleado de banco"],["m","Bereich","Bereiche","L8 Zukunftspläne","","","el ámbito / el sector"],["m","Frisör","Frisöre","L8 Zukunftspläne","","","el peluquero"],["f","Frisörin","Frisörinnen","L8 Zukunftspläne","","","la peluquera"],["n","Praktikum","Praktika","L8 Zukunftspläne","um","","las prácticas"],["n","Büro","Büros","L8 Zukunftspläne","","","la oficina"],["m","Assistent","Assistenten","L8 Zukunftspläne","","","el asistente"],["f","Assistentin","Assistentinnen","L8 Zukunftspläne","in","","la asistenta"],["m","Architekt","Architekten","L8 Zukunftspläne","","","el arquitecto"],["f","Architektin","Architektinnen","L8 Zukunftspläne","in","","la arquitecta"],["f","Baustelle","Baustellen","L8 Zukunftspläne","e","","las obras de construcción"],["m","Handwerker","Handwerker","L8 Zukunftspläne","","","el trabajador manual"],["m","Dachdecker","Dachdecker","L8 Zukunftspläne","","","el tejador / el techador"],["f","Tätigkeit","Tätigkeiten","L8 Zukunftspläne","heit","","la actividad"],["m","Rat","–","L8 Zukunftspläne","","","el consejo"],["m","Termin","Termine","L8 Zukunftspläne","","","la cita / el plazo / la fecha"],["f","Arbeitszeit","Arbeitszeiten","L8 Zukunftspläne","komp","die Zeit","la jornada laboral"],["m","Arbeitsplatz","Arbeitsplätze","L8 Zukunftspläne","komp","der Platz","el lugar de trabajo"],["m","Fotograf","Fotografen","L8 Zukunftspläne","","","el fotógrafo"],["f","Fotografin","Fotografinnen","L8 Zukunftspläne","","","la fotógrafa"],["m","Fotoreporter","Fotoreporter","L8 Zukunftspläne","komp","der Reporter","el reportero fotográfico"],["f","Fotoreporterin","Fotoreporterinnen","L8 Zukunftspläne","komp","die Reporterin","la reportera fotográfico"],["m","Astronaut","Astronauten","L8 Zukunftspläne","","","el astronauto"],["f","Astronautin","Astronautinnen","L8 Zukunftspläne","in","","la astronauta"],["f","Ausbildung","Ausbildungen","L8 Zukunftspläne","ung","","la formación profesional"],["f","Kreativität","–","L8 Zukunftspläne","taet","","la creatividad"],["f","Geduld","–","L8 Zukunftspläne","ge","","la paciencia"],["m","Goldschmied","Goldschmiede","L8 Zukunftspläne","","","el orfebre"],["f","Goldschmiedin","Goldschmiedinnen","L8 Zukunftspläne","","","la orfebre"],["f","Lehre","Lehren","L8 Zukunftspläne","e","","la formación profesional (oficio)"],["f","Eigenschaft","Eigenschaften","L8 Zukunftspläne","schaft","","la calidad / la característica"],["f","Konzentration","–","L8 Zukunftspläne","ion","","la concentración"],["n","Metall","Metalle","L8 Zukunftspläne","","","el metal"],["f","Firma","Firmen","L8 Zukunftspläne","","","la empresa"],["f","Gesellschaft","Gesellschaften","L8 Zukunftspläne","schaft","","la sociedad"],["n","Model","Models","L8 Zukunftspläne","","","el/la modelo"],["n","Dach","Dächer","L8 Zukunftspläne","","","el techo / el tejado"],["f","Hitze","–","L8 Zukunftspläne","e","","el calor"],["f","Kälte","–","L8 Zukunftspläne","e","","el frío"],["m","Chip","Chips","L8 Zukunftspläne","","","el chip"],["n","All","–","L8 Zukunftspläne","","","el universo"],["f","Fernbedienung","Fernbedienungen","L8 Zukunftspläne","ung","","el mando a distancia"],["m","Magnet","Magnete","L8 Zukunftspläne","","","el imán"],["m","Widerstand","Widerstände","L8 Zukunftspläne","komp","der Stand","la resistencia"],["f","Krankheit","Krankheiten","L8 Zukunftspläne","heit","","la enfermedad"],["n","Interview","Interviews","L9 Wir machen Medien","","","la entrevista"],["f","Szene","Szenen","L9 Wir machen Medien","e","","la escena"],["m","Artikel","Artikel","L9 Wir machen Medien","","","el artículo"],["n","Drehbuch","Drehbücher","L9 Wir machen Medien","komp","das Buch","el guión"],["m","Trickfilm","Trickfilme","L9 Wir machen Medien","komp","der Film","la película de animación"],["n","Konzept","Konzepte","L9 Wir machen Medien","","","el concepto"],["m","Zeichner","Zeichner","L9 Wir machen Medien","er","","el dibujante"],["f","Zeichnerin","Zeichnerinnen","L9 Wir machen Medien","in","","la dibujante"],["f","Zeichnung","Zeichnungen","L9 Wir machen Medien","ung","","el dibujo"],["f","Skizze","Skizzen","L9 Wir machen Medien","e","","el esbozo"],["m","Hintergrund","Hintergründe","L9 Wir machen Medien","komp","der Grund","el fondo"],["m","Regisseur","Regisseure","L9 Wir machen Medien","","","el director"],["f","Regisseurin","Regisseurinnen","L9 Wir machen Medien","","","la directora"],["m","Dialog","Dialoge","L9 Wir machen Medien","","","el diálogo"],["n","Studio","Studios","L9 Wir machen Medien","","","el estudio"],["f","Aufnahme","Aufnahmen","L9 Wir machen Medien","e","","la grabación"],["m","Prozess","Prozesse","L9 Wir machen Medien","","","el proceso"],["n","Computerprogramm","Computerprogramme","L9 Wir machen Medien","","","el programa informático"],["n","Element","Elemente","L9 Wir machen Medien","ment","","el elemento"],["n","Detail","Details","L9 Wir machen Medien","","","el detalle"],["m","Effekt","Effekte","L9 Wir machen Medien","","","el efecto"],["f","Premiere","Premieren","L9 Wir machen Medien","e","","el estreno"],["m","Kritiker","Kritiker","L9 Wir machen Medien","er","","el crítico"],["f","Kritikerin","Kritikerinnen","L9 Wir machen Medien","in","","la crítica"],["n","Material","Materialien","L9 Wir machen Medien","","","el material"],["f","Kommunikation","–","L9 Wir machen Medien","ion","","la comunicación"],["f","Umfrage","Umfragen","L9 Wir machen Medien","e","","la encuesta"],["m","Umschlag","Umschläge","L9 Wir machen Medien","","","la funda / la portada"],["n","Inhaltsverzeichnis","Inhaltsverzeichnisse","L9 Wir machen Medien","nis","","la tabla de contenido"],["f","Ausgabe","Ausgaben","L9 Wir machen Medien","e","","la edición"],["f","Redaktion","Redaktionen","L9 Wir machen Medien","ion","","la redacción"],["f","SMS","SMS","L9 Wir machen Medien","","","el SMS"],["n","Zeichen","Zeichen","L9 Wir machen Medien","","","la señal"],["f","Milliarde","Milliarden","L9 Wir machen Medien","e","","mil millones"],["m","Clip","Clips","L9 Wir machen Medien","","","el videoclip"],["f","Erinnerung","Erinnerungen","L9 Wir machen Medien","ung","","el recuerdo"],["f","Empfehlung","Empfehlungen","L9 Wir machen Medien","ung","","la recomendación"],["f","Umgebung","Umgebungen","L9 Wir machen Medien","ung","","el entorno"],["n","Geräusch","Geräusche","L9 Wir machen Medien","ge","","el ruido"],["m","Aushang","Aushänge","L9 Wir machen Medien","","","el aviso (colgar, pegar un a.)"],["n","Fundbüro","Fundbüros","L9 Wir machen Medien","komp","das Büro","la oficina de objetos perdidos"],["f","Feuerwehr","Feuerwehren","L10 Du wirst gebraucht","","","los bomberos"],["m","Wasserschlauch","Wasserschläuche","L10 Du wirst gebraucht","","","la manguera"],["n","Tierheim","Tierheime","L10 Du wirst gebraucht","","","el asilo de animales"],["n","Mitglied","Mitglieder","L10 Du wirst gebraucht","","","el miembro / el socio"],["n","Treffen","Treffen","L10 Du wirst gebraucht","inf","","el encuentro / la reunión"],["n","Recht","Rechte","L10 Du wirst gebraucht","","","el derecho"],["f","Unterstützung","Unterstützungen","L10 Du wirst gebraucht","ung","","el apoyo"],["n","Ergebnis","Ergebnisse","L10 Du wirst gebraucht","nis","","el resultado"],["m","Rassismus","–","L10 Du wirst gebraucht","ismus","","el rasismo"],["f","Demonstration","Demonstrationen","L10 Du wirst gebraucht","ion","","la manifestación"],["n","Konto","Konten","L10 Du wirst gebraucht","","","la cuenta bancaria"],["f","Berufserfahrung","Berufserfahrungen","L10 Du wirst gebraucht","ung","","experiencia profesional"],["f","Glühlampe","Glühlampen","L10 Du wirst gebraucht","komp","die Lampe","la bombilla"],["m","Bundespräsident","Bundespräsidenten","L10 Du wirst gebraucht","","","el Presidente Federal"],["f","Bundespräsidentin","Bundespräsidentinnen","L10 Du wirst gebraucht","in","","la Presidenta Federal"],["f","Arbeitsvereinbarung","Arbeitsvereinbarungen","L10 Du wirst gebraucht","ung","","el convenio laboral"],["m","Lohn","Löhne","L10 Du wirst gebraucht","","","el salario / el sueldo"],["m","Supermarkt","Supermärkte","L10 Du wirst gebraucht","komp","der Markt","el supermercado"],["f","Hauptsache","Hauptsachen","L10 Du wirst gebraucht","e","","lo más importante es / el punto principal"],["f","Freude","Freuden","L10 Du wirst gebraucht","e","","la alegría"],["m","Fakt","Fakten","L10 Du wirst gebraucht","","","el hecho"],["m","Grund","Gründe","L10 Du wirst gebraucht","","","la razón / el motivo"],["f","Länge","Längen","L11 Den Rhein entlang","e","","la distancia (la duración)"],["n","Hochwasser","Hochwasser","L11 Den Rhein entlang","komp","das Wasser","la inundación / la riada / la crecida"],["m","Anruf","Anrufe","L11 Den Rhein entlang","","","la llamada"],["m","Schiffer","Schiffer","L11 Den Rhein entlang","","","el navegante"],["m","Politiker","Politiker","L11 Den Rhein entlang","er","","el político"],["f","Politikerin","Politikerinnen","L11 Den Rhein entlang","in","","la política"],["f","Presse","–","L11 Den Rhein entlang","e","","la prensa"],["m","Umweltschützer","Umweltschützer","L11 Den Rhein entlang","er","","los defensores del medio ambiente /"],["f","Umweltschützerin","Umweltschützerinnen","L11 Den Rhein entlang","in","","los ecologistas"],["f","Tiefe","Tiefen","L11 Den Rhein entlang","e","","la profundidad"],["f","Chemikalie","Chemikalien","L11 Den Rhein entlang","ie","","la sustancia química"],["f","Breite","Breiten","L11 Den Rhein entlang","e","","la anchura"],["f","Besichtigung","Besichtigungen","L11 Den Rhein entlang","ung","","la visita"],["f","Rückfahrt","Rückfahrten","L11 Den Rhein entlang","komp","die Fahrt","el regreso / la vuelta"],["f","Jugendherberge","Jugendherbergen","L11 Den Rhein entlang","e","","el albergue juvenil"],["m","Urlaub","Urlaube","L11 Den Rhein entlang","","","el viaje de vacaciones"],["f","Übernachtung","Übernachtungen","L11 Den Rhein entlang","ung","","la estancia por la noche / la pernoctación"],["f","Ferienwohnung","Ferienwohnungen","L11 Den Rhein entlang","ung","","el apartamento para las vacaciones"],["f","Treppe","Treppen","L11 Den Rhein entlang","e","","las gradas / la escalera"],["f","Höhe","Höhen","L11 Den Rhein entlang","e","","la altura"],["f","Tour","Touren","L11 Den Rhein entlang","ur","","la vuelta / el tour"],["m","Bungalow","Bungalows","L11 Den Rhein entlang","","","el bungalow"],["m","Campingplatz","Campingplätze","L11 Den Rhein entlang","komp","der Platz","el camping"],["m","Blick","Blicke","L11 Den Rhein entlang","","","la vista"],["n","Gewitter","Gewitter","L11 Den Rhein entlang","ge","","la tormenta"],["f","Pfütze","Pfützen","L11 Den Rhein entlang","e","","el charco"],["n","Pech","–","L11 Den Rhein entlang","","","mala suerte"],["n","Zusammenleben","–","L12 Zusammenleben","inf","","la conviviencia"],["f","Clique","Cliquen","L12 Zusammenleben","e","","el grupo de amigos / la pandilla"],["m","Unterschied","Unterschiede","L12 Zusammenleben","","","la diferencia"],["f","Haarfarbe","Haarfarben","L12 Zusammenleben","komp","die Farbe","el color de pelo"],["n","Lächeln","–","L12 Zusammenleben","inf","","la sonrisa"],["f","Kapuzenjacke","Kapuzenjacken","L12 Zusammenleben","komp","die Jacke","la chaqueta con capucha"],["n","Outfit","Outfits","L12 Zusammenleben","","","la imagen"],["m","Anzug","Anzüge","L12 Zusammenleben","","","el traje"],["f","Frisur","Frisuren","L12 Zusammenleben","ur","","el peinado"],["f","Krawatte","Krawatten","L12 Zusammenleben","e","","la corbata"],["m","Bart","Bärte","L12 Zusammenleben","","","la barba"],["m","Stil","Stile","L12 Zusammenleben","","","el estilo"],["n","Top","Tops","L12 Zusammenleben","","","el top"],["n","Kennzeichen","Kennzeichen","L12 Zusammenleben","komp","das Zeichen","el rasgo / la característica"],["n","Geheimnis","Geheimnisse","L12 Zusammenleben","ge","","el secreto"],["f","Streitschlichtung","Streitschlichtungen","L12 Zusammenleben","ung","","la solución del conflicto / la mediación"],["m","Konflikt","Konflikte","L12 Zusammenleben","","","el conflicto"],["f","Vereinbarung","Vereinbarungen","L12 Zusammenleben","ung","","el acuerdo / el pacto / el trato"],["m","Abschluss","Abschlüsse","L12 Zusammenleben","","","el término / el cierre (conclusión)"],["m","Blödsinn","–","L12 Zusammenleben","","","la tontería"],["m","Streber","Streber","L12 Zusammenleben","","","un nerd"],["m","Austauschschüler","Austauschschüler","L12 Zusammenleben","komp","der Schüler","el alumno de intercambio"],["f","Austauschschülerin","Austauschschülerinnen","L12 Zusammenleben","komp","die Schülerin","la alumna de intercambio"],["f","Heimat","Heimaten","L12 Zusammenleben","","","la patria"],["n","Schulsystem","Schulsysteme","L12 Zusammenleben","","","el sistema escolar"],["m","Beginn","Beginne","L12 Zusammenleben","","","el inicio"],["n","Ausland","–","L12 Zusammenleben","komp","das Land","el país extranjero"]]};
+const DPW = Object.entries(DP).flatMap(([L,rows]) => rows.map(([g,w,p,t,r,n,es]) =>
+  ({id:L.toLowerCase()+':'+w, g, w, p, l:L, t, r:r||null, n:n||'', es, custom:false, src:'dp'+L})));
+const SOURCES = [['dpA1','Deutschprofis A1'],['dpA2','Deutschprofis A2'],['dpB1','Deutschprofis B1'],['basis','Basiswortschatz'],['eigene','Eigene']];
+const SRC_NAME = Object.fromEntries(SOURCES);
+
+const RULES = {
+  ung:{g:'f',t:'-ung',d:'Nomen auf -ung sind immer feminin.'},
+  heit:{g:'f',t:'-heit / -keit',d:'Immer feminin.'},
+  schaft:{g:'f',t:'-schaft',d:'Immer feminin.'},
+  ion:{g:'f',t:'-ion',d:'Fast immer feminin.'},
+  taet:{g:'f',t:'-tät',d:'Immer feminin.'},
+  ei:{g:'f',t:'-ei',d:'Mehrsilbige Nomen auf -ei sind feminin.'},
+  ie:{g:'f',t:'-ie',d:'Meist feminin, oft Fremdwörter.'},
+  ik:{g:'f',t:'-ik',d:'Meist feminin.'},
+  ur:{g:'f',t:'-ur',d:'Meist feminin.'},
+  in:{g:'f',t:'-in',d:'Weibliche Personen auf -in sind feminin.'},
+  e:{g:'f',t:'-e',d:'Rund 90 % der Nomen auf -e sind feminin. Ausnahmen: männliche Personen und Tiere (der Junge) und einige andere Wörter.'},
+  chen:{g:'n',t:'-chen / -lein',d:'Verkleinerungsformen sind immer neutral, auch bei Personen.'},
+  um:{g:'n',t:'-um',d:'Meist neutral.'},
+  ment:{g:'n',t:'-ment',d:'Meist neutral.'},
+  ge:{g:'n',t:'Ge-',d:'Viele Sammelbegriffe und Nomen mit Ge- sind neutral.'},
+  inf:{g:'n',t:'Infinitiv',d:'Verben als Nomen (nominalisierte Infinitive) sind immer neutral.'},
+  nis:{g:'n',t:'-nis',d:'Meist neutral.'},
+  er:{g:'m',t:'-er (Person, Gerät)',d:'Personen und Geräte auf -er sind meist maskulin.'},
+  ling:{g:'m',t:'-ling',d:'Immer maskulin.'},
+  ismus:{g:'m',t:'-ismus',d:'Immer maskulin.'},
+  or:{g:'m',t:'-or',d:'Meist maskulin.'},
+  igich:{g:'m',t:'-ig / -ich',d:'Meist maskulin.'},
+  zeit:{g:'m',t:'Tage · Monate · Jahreszeiten',d:'Immer maskulin.'},
+  wetter:{g:'m',t:'Wetter · Himmelsrichtungen',d:'Meist maskulin.'},
+  komp:{g:null,t:'Kompositum',d:'Das letzte Wort (Grundwort) bestimmt den Artikel.'}
+};
+
+const ART = {m:'der',f:'die',n:'das'};
+const CASES = {
+  nom:{label:'Nominativ',opts:['der','die','das'],art:{m:'der',f:'die',n:'das'}},
+  akk:{label:'Akkusativ',opts:['den','die','das'],art:{m:'den',f:'die',n:'das'}},
+  dat:{label:'Dativ',opts:['dem','der'],art:{m:'dem',f:'der',n:'dem'}}
+};
+const OPT_G = {der:'m',den:'m',dem:'m',die:'f',das:'n'};
+// n-Deklination: Akkusativ/Dativ bekommen -n
+/* ---------- Bedeutungsgruppen für passende Beispielsätze ---------- */
+// P Person · T Tier · O Gegenstand · F Essen · D Getränk · L Ort/Gebäude · V Fahrzeug · sonst: abstrakt (A)
+const SEM_RAW = {
+P:`Vater Mutter Kind Bruder Schwester Tante Onkel Mädchen Junge Lehrer Freund Arzt Ärztin Kollege Lehrling König Großvater Großmutter Opa Oma Sohn Tochter Frau Fan Schriftsteller Komponist Schauspieler Weltmeister Sportler Fußballspieler Lieblingsspieler Schüler Tierarzt Tierärztin Mensch Zwilling Rapper Cousin Kusine Nachbar Apotheker Prinz Prinzessin Pilot Museumsführer Neffe Polizist Rollstuhlfahrer Verkäufer Taxifahrer Motorradfahrer Einwohner Held Mönch Beschützer Seefahrer Tourist Ritter Wächter Stiefmutter Braut Bote Hexe Zauberer Fee Moderator Zahnarzt Läufer Meister Anfänger Musiker Reporter Star Ingenieur Forscher Biologe Biologin Techniker Autor Klassenkamerad Vegetarier Kapitän Bauer Bäuerin Detektiv Künstler Aktivist Erzieher Mediengestalter Designer Flugbegleiter Anwalt Anwältin Jurist Bürokaufmann Bürokauffrau Kfz-Mechatroniker Informatiker Journalist Soldat Bankkaufmann Bankkauffrau Frisör Assistent Architekt Handwerker Dachdecker Fotograf Fotoreporter Astronaut Goldschmied Model Zeichner Regisseur Kritiker Bundespräsident Schiffer Politiker Umweltschützer Streber Austauschschüler Fußgänger`,
+T:`Kuh Pferd Hase Tier Hund Katze Wolf Bär Schlange Känguru Zebra Löwe Giraffe Pinguin Papagei Robbe Affe Elefant Krokodil Tiger Fisch Hamster Maus Spinne Schildkröte Meerschweinchen Haustier Delfin Kalb Alligator Schaf Fuchs Reh Wildschwein Dachs Igel Regenwurm Eichhörnchen Schmetterling Insekt Reptil Baby`,
+O:`Lampe Stuhl Teppich Geschenk Instrument Zeitung Computer Handy Dokument Buch Schultasche Brotdose Trinkflasche Malkasten Mäppchen Schere Heft Klebestift Radiergummi Buntstift Füller Pinsel Kuli Block Bleistift Lineal Mappe Spitzer Stofftier Brille Schlüssel Fahrradhelm Taschenrechner Ball Foto Sporttasche Bild Kalender Einladung DVD Spiel Pullover T-Shirt Jeans Schuh Rucksack Ring Lexikon Plakat Kostüm Zelt Snowboard Jacke Hose Badehose Badeanzug Schlafsack Schlafanzug Souvenir Trommel Muschel Taschenmesser Puppe Freundschaftsbändchen Mütze Schlüsselanhänger Tasse Luftballon CD Thermometer Salbe Tablette Springseil Zauberwürfel Spielkonsole Modelleisenbahn Brettspiel Jo-Jo Spielzeug Radio Laptop Tablet MP3-Player Schüssel Rock Kleid Eimer Tagebuch Stadtplan Ticket Kiste Vase Teddy Kissen Koffer Pass Brief Krone Kerze Hemd Handschuh Schwert Zeitschrift Smartphone Magazin Zeugnis Liste Fahrrad Uhr Kontrabass Schlagzeug Harfe Fagott Geige Trompete Akkordeon Keyboard Klarinette Pokal Medaille Schläger Münze Mikroskop Modell Kompass Fotoapparat Batterie Roboter Kette Hut Dose Löffel Pfanne Roman Tüte Fernbedienung Magnet Drehbuch Zeichnung Skizze Glühlampe Kapuzenjacke Anzug Krawatte Outfit Drucker Telefon Comic Blume Speisekarte Comic Lexikon`,
+F:`Apfel Banane Brot Käse Tomate Ei Kuchen Butter Brötchen Reis Kartoffel Gemüse Obst Suppe Fleisch Honig Schokolade Joghurt Müsliriegel Frühstück Gurke Wurst Marmelade Müsli Keks Eis Pizza Torte Würstchen Möhre Waffel Mango Zitrone Ananas Erdbeere Himbeere Sauce Sahne Eisbecher Toast Zucker Sachertorte Lolli Kaugummi Gummibärchen Salz Süßigkeit Mittagessen Soße Süßspeise Ketchup Zwiebel Rindfleisch Hackfleisch Fladenbrot Pfannkuchen Frucht Pfeffer`,
+D:`Milch Wasser Kaffee Tee Saft Orangensaft Apfelsaft Kakao Cola Getränk Mineralwasser Milchshake Limonade`,
+L:`Küche Zimmer Wohnung Haus Schlafzimmer Bahnhof Straße Hotel Park Apotheke Museum Supermarkt Restaurant Haltestelle Platz Kino Bäckerei Bibliothek Gebäude Flughafen Universität Firma Stadt Garten Wohnzimmer Esszimmer Balkon Kinderzimmer Zoo Stadion Schwimmbad Schule Sporthalle Klassenzimmer Kiosk Theater Schulgarten Kirche Berg See Insel Bauernhof Laden Strand Werkstatt Wald Turm Krankenhaus Markt Rathaus Dom Fluss Brücke Burg Festung Geburtshaus Gasse Brunnen Schloss Stadtzentrum Oper Denkmal Café Marktplatz Aquarium Hochhaus Reihenhaus Fachwerkhaus Einfamilienhaus Mehrfamilienhaus Kindergarten Kaufhaus Gärtnerei Post Fabrik Eisdiele Eiscafé Hauptstadt Festsaal Internat Grundschule Mensa Chemielabor Ferienlager Büro Baustelle Studio Fundbüro Tierheim Jugendherberge Ferienwohnung Campingplatz Teich Wiese Flohmarkt Meer`,
+V:`Auto Bus Zug Schiff Boot Segelschiff Straßenbahn U-Bahn Polizeiwagen Kutsche`
+};
+const SEM = {};
+Object.entries(SEM_RAW).forEach(([k,v])=>v.split(/\s+/).forEach(w=>SEM[w]=k));
+function semOf(w){
+  if(SEM[w.w]) return SEM[w.w];
+  if(/in$/.test(w.w) && SEM[w.w.slice(0,-2)]==='P') return 'P';   // Lehrerin, Polizistin …
+  return 'A';
+}
+// n-Deklination (schwache Maskulina): Akkusativ/Dativ = Pluralform (der Junge → den Jungen)
+const WEAK_EXTRA = new Set(['Planet','Herr']);
+function isWeak(w){
+  if(w.g!=='m' || !w.p || w.p==='–') return false;
+  if(WEAK_EXTRA.has(w.w)) return true;
+  if(w.w==='Papagei') return false;
+  const s = semOf(w);
+  if((s==='P'||s==='T') && (w.p===w.w+'n'||w.p===w.w+'en') && !/or$/.test(w.w)) return true;
+  return /[^e]e$/.test(w.w) && w.p===w.w+'n';
+}
+
+/* Satzvorlagen: [Satz, Hinweis zur Valenz]. Verben aus den Listen „Verben mit Akkusativ“ und „Verben mit Dativ + Akkusativ“. */
+const DA = v => `${v} + Dativ (wem?) + Akkusativ (was?)`;
+const AK = v => `${v} + Akkusativ (wen? was?)`;
+const TPL = {
+  nom:{
+    P:[['___ {w} kommt heute.','Subjekt (wer?)'],['___ {w} wohnt hier.','Subjekt (wer?)'],['___ {w} ist sehr nett.','Subjekt (wer?)']],
+    T:[['___ {w} schläft.','Subjekt (wer?)'],['___ {w} frisst gerade.','Subjekt (wer?)']],
+    O:[['Wo ist ___ {w}?','Subjekt (was?)'],['___ {w} ist neu.','Subjekt (was?)']],
+    F:[['___ {w} schmeckt gut.','Subjekt (was?)'],['___ {w} ist lecker.','Subjekt (was?)']],
+    D:[['___ {w} ist kalt.','Subjekt (was?)'],['___ {w} schmeckt gut.','Subjekt (was?)']],
+    L:[['___ {w} ist ganz in der Nähe.','Subjekt (was?)'],['Wo ist ___ {w}?','Subjekt (was?)']],
+    V:[['___ {w} kommt gleich.','Subjekt (was?)'],['___ {w} ist schnell.','Subjekt (was?)']],
+    A:[['___ {w} ist wichtig.','Subjekt (was?)'],['___ {w} ist interessant.','Subjekt (was?)']]
+  },
+  akk:{
+    P:[['Ich besuche ___ {w}.',AK('besuchen')],['Ich rufe ___ {w} an.',AK('anrufen')],['Wir treffen ___ {w} morgen.',AK('treffen')],
+       ['Ich frage ___ {w}.',AK('fragen')],['Kennst du ___ {w}?',AK('kennen')],['Ich hole ___ {w} ab.',AK('abholen')],['Ich verstehe ___ {w} nicht.',AK('verstehen')]],
+    T:[['Ich beobachte ___ {w}.',AK('beobachten')],['Siehst du ___ {w}?',AK('sehen')],['Ich male ___ {w}.',AK('malen')],
+       ['Ich suche ___ {w}.',AK('suchen')],['Ich liebe ___ {w}.',AK('lieben')]],
+    O:[['Ich brauche ___ {w}.',AK('brauchen')],['Ich suche ___ {w}.',AK('suchen')],['Ich finde ___ {w} nicht.',AK('finden')],
+       ['Ich vergesse ___ {w} oft.',AK('vergessen')],['Ich packe ___ {w} ein.',AK('einpacken')],['Ich bekomme ___ {w}.',AK('bekommen')],
+       ['Ich schenke meiner Schwester ___ {w}.',DA('schenken')],['Kannst du mir ___ {w} leihen?',DA('leihen')],
+       ['Zeig mir bitte ___ {w}!',DA('zeigen')],['Bringst du mir ___ {w}?',DA('bringen')],['Ich kaufe meinem Bruder ___ {w}.',DA('kaufen')]],
+    F:[['Ich esse ___ {w} gern.',AK('essen')],['Wir brauchen ___ {w}.',AK('brauchen')],['Ich mag ___ {w}.',AK('mögen')],
+       ['Ich bezahle ___ {w}.',AK('bezahlen')],['Bringst du mir ___ {w}?',DA('bringen')],['Ich kaufe meiner Oma ___ {w}.',DA('kaufen')]],
+    D:[['Ich trinke ___ {w}.',AK('trinken')],['Ich mag ___ {w}.',AK('mögen')],['Ich bezahle ___ {w}.',AK('bezahlen')],
+       ['Bringst du mir ___ {w}?',DA('bringen')],['Ich gebe dem Gast ___ {w}.',DA('geben')]],
+    L:[['Ich besuche ___ {w}.',AK('besuchen')],['Ich suche ___ {w}.',AK('suchen')],['Siehst du ___ {w}?',AK('sehen')],
+       ['Ich kenne ___ {w}.',AK('kennen')],['Ich zeige meinem Freund ___ {w}.',DA('zeigen')],['Ich finde ___ {w} schön.',AK('finden')]],
+    V:[['Siehst du ___ {w}?',AK('sehen')],['Ich beobachte ___ {w}.',AK('beobachten')],['Ich finde ___ {w} toll.',AK('finden')],['Ich male ___ {w}.',AK('malen')]],
+    A:[['Ich finde ___ {w} interessant.',AK('finden')],['Wie findest du ___ {w}?',AK('finden')]]
+  },
+  dat:{
+    P:[['Ich gebe ___ {w} das Buch.',DA('geben')],['Wir schenken ___ {w} ein Fahrrad.',DA('schenken')],['Ich erzähle ___ {w} eine Geschichte.',DA('erzählen')],
+       ['Ich zeige ___ {w} die Stadt.',DA('zeigen')],['Ich schreibe ___ {w} eine E-Mail.',DA('schreiben')],['Ich schicke ___ {w} ein Foto.',DA('schicken')],
+       ['Ich sage ___ {w} die Wahrheit.',DA('sagen')],['Ich leihe ___ {w} mein Handy.',DA('leihen')],['Ich bringe ___ {w} einen Kaffee.',DA('bringen')],
+       ['Ich kaufe ___ {w} ein Eis.',DA('kaufen')],['Ich verspreche ___ {w} eine Überraschung.',DA('versprechen')],['Ich bin zufrieden mit ___ {w}.','zufrieden mit + Dativ']],
+    T:[['Ich gebe ___ {w} Futter.',DA('geben')],['Wir bringen ___ {w} Wasser.',DA('bringen')],['Ich zeige ___ {w} den Ball.',DA('zeigen')],['Ich spiele mit ___ {w}.','mit + Dativ']],
+    O:[['Ich bin zufrieden mit ___ {w}.','zufrieden mit + Dativ'],['Was machst du mit ___ {w}?','mit + Dativ']],
+    F:[['Ich bin zufrieden mit ___ {w}.','zufrieden mit + Dativ'],['Was machst du mit ___ {w}?','mit + Dativ']],
+    D:[['Ich bin zufrieden mit ___ {w}.','zufrieden mit + Dativ'],['Was machst du mit ___ {w}?','mit + Dativ']],
+    L:[['Ich wohne neben ___ {w}.','neben + Dativ (wo?)'],['Wir treffen uns vor ___ {w}.','vor + Dativ (wo?)'],['Ich bin zufrieden mit ___ {w}.','zufrieden mit + Dativ']],
+    V:[['Ich fahre mit ___ {w}.','mit + Dativ'],['Wir warten auf dem Parkplatz neben ___ {w}.','neben + Dativ (wo?)']],
+    A:[['Ich bin zufrieden mit ___ {w}.','zufrieden mit + Dativ'],['Was machst du mit ___ {w}?','mit + Dativ']]
+  }
+};
+function pickTpl(w,c){ const list = TPL[c][semOf(w)] || TPL[c].A; return list[Math.floor(Math.random()*list.length)]; }
+const MODES = [['artikel','der · die · das'],['akk','Akkusativ'],['dat','Dativ'],['mix','Gemischt']];
+
+/* ---------- Speicher ---------- */
+// Ausserhalb von LearningView: localStorage (falls verfügbar). In LearningView: saveAnswerData / getAnswerData.
+const KEY = 'derdiedas-v1';
+const LV_ORIGIN = 'https://learningview.org';
+const LV = (window.learningView && window.parent!==window) ? (window.learningView.mode || 'student') : null; // student | studentReview | class | preview
+const READONLY = LV==='studentReview';
+function lvSend(m){ if(window.parent!==window) window.parent.postMessage(m, LV_ORIGIN); }
+
+// Kompaktes Speicherformat (Version 2): prog als [Fach, gesehen, richtig]
+function serialize(){
+  const prog={}; Object.entries(store.prog).forEach(([k,p])=>{ prog[k]=[p.box,p.seen,p.right]; });
+  return JSON.stringify({v:2, prog, custom:store.custom, settings:store.settings, rounds:store.rounds||[], updated:Date.now()});
+}
+function deserialize(txt){
+  if(!txt) return null;
+  try{
+    const o = JSON.parse(txt); if(!o || typeof o!=='object') return null;
+    const prog={}; Object.entries(o.prog||{}).forEach(([k,p])=>{ prog[k]=Array.isArray(p)?{box:p[0]||0,seen:p[1]||0,right:p[2]||0}:p; });
+    return {prog, custom:Array.isArray(o.custom)?o.custom:[], settings:o.settings||undefined, rounds:Array.isArray(o.rounds)?o.rounds:[], updated:o.updated};
+  }catch(e){ return null; }
+}
+function load(){ if(LV) return null; try{ return deserialize(localStorage.getItem(KEY)); }catch(e){ return null } }
+
+let lvLoaded=false, saveTimer=null, inFlight=false, pending=false;
+function save(){
+  if(!LV){ try{ localStorage.setItem(KEY, serialize()) }catch(e){} return; }
+  if(LV!=='student' || !lvLoaded) return;          // Vorschau, Review und Klasse speichern nie
+  clearTimeout(saveTimer); saveTimer=setTimeout(flushSave, 1200);   // Änderungen bündeln
+}
+function flushSave(){
+  if(inFlight){ pending=true; return; }
+  const data = serialize();
+  if(new TextEncoder().encode(data).byteLength > 1048576){ lvStatus('Nicht gespeichert: Der Lernstand ist grösser als 1 MB.', true); return; }
+  inFlight=true; pending=false; lvStatus('Speichert …');
+  lvSend({type:'saveAnswerData', data});
+}
+function lvStatus(msg, err, retry){
+  const bar=$('lvbar'); bar.hidden=false; bar.classList.toggle('err', !!err);
+  $('lvmsg').textContent=msg; $('lvretry').hidden=!retry;
+}
+const store = Object.assign({prog:{},custom:[],rounds:[],settings:{src:['dpA1'],topic:'alle',mode:'artikel'}}, load()||{});
+
+const allWords = () => DPW.concat(BASE, store.custom);
+const prog = id => store.prog[id] || {box:0,seen:0,right:0};
+const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $ = id => document.getElementById(id);
+
+/* ---------- Navigation ---------- */
+const ALL_VIEWS = ['ueben','regeln','woerter','fortschritt','klasse'];
+const VIEWS = LV==='class' ? ['klasse','regeln','woerter'] : READONLY ? ['fortschritt','woerter'] : ['ueben','regeln','woerter','fortschritt'];
+document.querySelectorAll('nav a').forEach(a => a.hidden = !VIEWS.includes(a.dataset.v));
+// Navigation ohne Sprungmarken-Links: In der LearningView-Sandbox (srcdoc) würden Links wie "#regeln"
+// auf die LearningView-Seite zeigen und blockiert. Deshalb wird die Ansicht per JavaScript gewechselt;
+// nur ausserhalb von LearningView wird zusätzlich die Adresse (#regeln) aktualisiert.
+function hashView(){ try{ const h=location.hash.slice(1); return VIEWS.includes(h)?h:null; }catch(e){ return null; } }
+function go(v){
+  route(v);
+  if(!LV){ try{ if(location.hash.slice(1)!==v) history.replaceState(null,'','#'+v); }catch(e){} }
+  try{ window.scrollTo(0,0); }catch(e){}
+}
+document.querySelector('nav').addEventListener('click', e=>{
+  const a=e.target.closest('a[data-v]'); if(!a) return;
+  e.preventDefault(); go(a.dataset.v);
+});
+function route(want){
+  const v = VIEWS.includes(want) ? want : (!LV && hashView()) || VIEWS[0];
+  ALL_VIEWS.forEach(x => $('v-'+x).hidden = x!==v);
+  document.querySelectorAll('nav a').forEach(a => a.dataset.v===v ? a.setAttribute('aria-current','page') : a.removeAttribute('aria-current'));
+  if(v==='regeln') renderRules();
+  if(v==='woerter') renderWords();
+  if(v==='fortschritt') renderProgress();
+  if(v==='klasse' && !clsRequested) requestClass();
+}
+if(!LV) addEventListener('hashchange', ()=>route());
+
+/* ---------- Einstellungen ---------- */
+function renderSetup(){
+  const s = store.settings;
+  const srcs = SOURCES.filter(([k])=>k!=='eigene' || store.custom.length);
+  $('lvlChips').innerHTML = srcs.map(([k,l])=>`<button class="chip" aria-pressed="${s.src.includes(k)}" data-l="${k}">${l}</button>`).join('');
+  const words = allWords().filter(w=>s.src.includes(w.src));
+  const groups = s.src.map(k=>[k,[...new Set(words.filter(w=>w.src===k).map(w=>w.t))]]).filter(([,t])=>t.length);
+  const vals = groups.flatMap(([k,ts])=>ts.map(t=>k+'|'+t));
+  if(!vals.includes(s.topic)) s.topic='alle';
+  $('topicSel').innerHTML = `<option value="alle">Alle Lektionen und Themen</option>` + groups.map(([k,ts])=>
+    `<optgroup label="${SRC_NAME[k]}">${ts.map(t=>`<option value="${esc(k+'|'+t)}" ${k+'|'+t===s.topic?'selected':''}>${esc(t)}</option>`).join('')}</optgroup>`).join('');
+  $('modeSeg').innerHTML = MODES.map(([k,l])=>`<button class="chip" aria-pressed="${s.mode===k}" data-m="${k}">${l}</button>`).join('');
+}
+$('lvlChips').addEventListener('click', e=>{
+  const b = e.target.closest('[data-l]'); if(!b) return;
+  const s = store.settings, l = b.dataset.l;
+  s.src = s.src.includes(l) ? s.src.filter(x=>x!==l) : s.src.concat(l);
+  if(!s.src.length) s.src=[l];
+  save(); renderSetup(); newSession();
+});
+$('topicSel').addEventListener('change', e=>{ store.settings.topic=e.target.value; save(); newSession(); });
+$('modeSeg').addEventListener('click', e=>{
+  const b = e.target.closest('[data-m]'); if(!b) return;
+  store.settings.mode=b.dataset.m; save(); renderSetup(); newSession();
+});
+
+/* ---------- Runde ---------- */
+const LEN = 15;
+let S = null;
+function pool(){
+  const s = store.settings;
+  return allWords().filter(w => s.src.includes(w.src) && (s.topic==='alle' || w.src+'|'+w.t===s.topic));
+}
+function pickCase(){
+  const m = store.settings.mode;
+  if(m==='artikel') return 'nom';
+  if(m==='mix') return ['nom','akk','dat'][Math.floor(Math.random()*3)];
+  return m;
+}
+function newSession(list){
+  let words = list || (()=>{
+    const p = pool().map(w=>({w, k: Math.random() ** (1/ (2 ** (5 - prog(w.id).box)))}));
+    p.sort((a,b)=>b.k-a.k); // gewichtete Zufallsauswahl: vordere Fächer häufiger
+    return p.slice(0,LEN).map(x=>x.w);
+  })();
+  S = {items: words.map(w=>(()=>{ const c=pickCase(); return {w, c, t: pickTpl(w,c)}; })()), i:0, right:0, wrong:0, streak:0, missed:[], answered:false};
+  renderCard(); renderSide();
+}
+
+function nounForm(w,c){ return (c!=='nom' && isWeak(w)) ? w.p : w.w; }
+
+function renderCard(){
+  const card = $('card');
+  if(!S.items.length){
+    card.removeAttribute('data-g');
+    card.innerHTML = `<div class="summary"><h2>Keine Wörter gefunden</h2><p class="intro">Wähle einen anderen Wortschatz oder eine andere Lektion.</p></div>`;
+    return;
+  }
+  if(S.i >= S.items.length) return renderSummary();
+  const {w,c,t} = S.items[S.i];
+  const C = CASES[c];
+  card.removeAttribute('data-g');
+  const blank = `<span class="slot" id="slot">${C.art[w.g]}</span>`;
+  const isPlain = store.settings.mode==='artikel';
+  const promptHtml = isPlain
+    ? `<div class="noun">${blank}<span>${esc(w.w)}</span></div>`
+    : `<div class="sentence">${esc(t[0]).replace('___',blank).replace('{w}',esc(nounForm(w,c)))}</div><div class="casehint"><b>${C.label}</b> · ${esc(t[1])}${isWeak(w)&&c!=='nom'?' · n-Deklination':''}</div>`;
+  card.innerHTML = `
+    <div class="progress"><div id="bar" style="width:${S.i/S.items.length*100}%"></div></div>
+    <div class="meta"><div class="tags"><span class="tag">${esc(w.src==='basis'?'Basis '+w.l:SRC_NAME[w.src])}</span><span class="tag">${esc(w.t)}</span></div><span>${S.i+1} / ${S.items.length}</span></div>
+    <div class="prompt">${promptHtml}</div>
+    <div class="answers">${C.opts.map((o,ix)=>`<button class="ans" data-o="${o}" data-g="${OPT_G[o]}"><kbd>${ix+1}</kbd>${o}</button>`).join('')}</div>
+    <div class="feedback" id="fb" hidden></div>`;
+  S.answered=false;
+}
+
+function answer(opt){
+  if(S.answered) return;
+  S.answered = true;
+  const {w,c} = S.items[S.i];
+  const C = CASES[c], correct = C.art[w.g], ok = opt===correct;
+  const p = Object.assign({box:0,seen:0,right:0}, store.prog[w.id]);
+  p.seen++; if(ok){ p.right++; p.box=Math.min(5,Math.max(1,p.box)+1); } else p.box=1;
+  store.prog[w.id]=p; save();
+  if(ok){ S.right++; S.streak++; } else { S.wrong++; S.streak=0; S.missed.push(w); }
+
+  const card=$('card'); card.dataset.g=w.g;
+  const slot=$('slot'); slot.classList.add('filled','g-'+w.g);
+  document.querySelectorAll('.ans').forEach(b=>{
+    b.disabled=true;
+    if(b.dataset.o===correct) b.classList.add('right');
+    else if(b.dataset.o===opt) b.classList.add('wrong');
+    else b.classList.add('dim');
+  });
+  const rule = w.r && RULES[w.r];
+  let ruleHtml='';
+  if(rule){
+    const rg = rule.g || w.g;
+    const exc = rule.g && rule.g!==w.g;
+    const label = w.r==='komp' ? `Grundwort: <b class="g-${w.g}">${esc(w.n)}</b>` : '';
+    ruleHtml = `<div class="rule"><span class="rulechip g-${rg}">${rule.t}${rule.g?' → '+ART[rule.g]:''}</span><p>${exc?'<span class="badge">Ausnahme</span>':''}${rule.d}${label?' '+label+'.':''}${w.n&&w.r!=='komp'?' '+esc(w.n):''}</p></div>`;
+  } else if(w.n){
+    ruleHtml = `<div class="rule"><span class="rulechip">Hinweis</span><p>${esc(w.n)}</p></div>`;
+  }
+  const pl = (w.p && w.p!=='–' && w.p!=='?') ? ` · Plural: <b>die ${esc(w.p)}</b>` : (w.p==='–' ? ' · kein Plural' : '');
+  const caseLine = c!=='nom' ? ` · ${CASES[c].label}: <b class="g-${w.g}">${correct} ${esc(nounForm(w,c))}</b>` : '';
+  const fb=$('fb'); fb.hidden=false;
+  fb.innerHTML = `
+    <div class="verdict">
+      <strong class="${ok?'ok':'bad'}">${ok?'Richtig!':'Leider falsch.'}</strong>
+      <div class="row">${'speechSynthesis' in window?`<button class="speak" id="spk" aria-label="Aussprechen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg></button>`:''}
+      <button class="primary" id="next">${S.i+1<S.items.length?'Weiter':'Auswertung'}</button></div>
+    </div>
+    <div class="forms"><b class="g-${w.g}">${ART[w.g]} ${esc(w.w)}</b>${pl}${caseLine}${w.es?`<span class="es" lang="es"> · ${esc(w.es)}</span>`:''}</div>
+    ${ruleHtml}`;
+  $('next').focus({preventScroll:true});
+  renderSide();
+}
+
+function next(){ if(!S.answered) return; S.i++; renderCard(); }
+
+function renderSummary(){
+  const card=$('card'); card.removeAttribute('data-g');
+  const n=S.items.length, pct=Math.round(S.right/n*100);
+  if(!S.logged){
+    S.logged=true;
+    store.rounds=(store.rounds||[]).concat({d:Date.now(), m:store.settings.mode, r:S.right, n}).slice(-30);
+    save();
+    if(LV==='student') lvSend({result:{score:{scaled: n ? S.right/n : 0}}});   // Prozentwert für die Aufgabenkachel
+  }
+  const uniq=[...new Map(S.missed.map(w=>[w.id,w])).values()];
+  card.innerHTML = `
+    <div class="progress"><div style="width:100%"></div></div>
+    <div class="summary">
+      <span class="lbl" style="margin-top:14px">Runde beendet</span>
+      <div class="big">${S.right}<span style="color:var(--muted);font-size:.5em"> / ${n}</span></div>
+      <p style="margin:0;color:var(--muted)">${pct>=90?'Ausgezeichnet!':pct>=70?'Gut gemacht.':pct>=50?'Weiter so – die Fehler kommen bald wieder dran.':'Schau dir die Regeln an und versuch es noch einmal.'}</p>
+      ${uniq.length?`<div><span class="lbl">Noch einmal üben</span><div class="misslist" style="margin-top:8px">${uniq.map(w=>`<span class="miss g-${w.g}">${ART[w.g]} ${esc(w.w)}</span>`).join('')}</div></div>`:''}
+      <div class="row" style="justify-content:center">
+        ${uniq.length?`<button class="primary" id="redo">Fehler wiederholen</button>`:''}
+        <button class="${uniq.length?'ghost':'primary'}" id="again">Neue Runde</button>
+      </div>
+    </div>`;
+  if(uniq.length) $('redo').onclick=()=>newSession(uniq);
+  $('again').onclick=()=>newSession();
+  ($('redo')||$('again')).focus({preventScroll:true});
+}
+
+$('card').addEventListener('click', e=>{
+  const a=e.target.closest('.ans'); if(a) return answer(a.dataset.o);
+  if(e.target.closest('#next')) return next();
+  if(e.target.closest('#spk')){ const {w}=S.items[S.i]; speak(`${ART[w.g]} ${w.w}`); }
+});
+document.addEventListener('keydown', e=>{
+  if($('v-ueben').hidden || /INPUT|TEXTAREA|SELECT/.test(e.target.tagName) || e.metaKey||e.ctrlKey||e.altKey) return;
+  if(!S || S.i>=S.items.length) return;
+  const btns=[...document.querySelectorAll('.ans')];
+  if(/^[1-3]$/.test(e.key) && !S.answered){ const b=btns[+e.key-1]; if(b){ e.preventDefault(); answer(b.dataset.o);} }
+  else if(e.key==='Enter' && S.answered && e.target.id!=='next'){ e.preventDefault(); next(); }
+});
+
+function speak(t){
+  try{ speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(t); u.lang='de-DE';
+    const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.startsWith('de')); if(v) u.voice=v; speechSynthesis.speak(u);}catch(e){}
+}
+
+/* ---------- Seitenleiste ---------- */
+function boxCounts(words){
+  const c=[0,0,0,0,0,0];
+  words.forEach(w=>c[prog(w.id).box]++);
+  return c;
+}
+function drawBoxes(el, words){
+  const c=boxCounts(words), max=Math.max(1,...c.slice(1));
+  el.innerHTML=[1,2,3,4,5].map(b=>`<div><span>${c[b]}</span><i style="height:${c[b]/max*100}%"></i><span>Fach ${b}</span></div>`).join('');
+}
+function renderSide(){
+  $('sRight').textContent=S.right; $('sWrong').textContent=S.wrong; $('sStreak').textContent=S.streak;
+  drawBoxes($('boxMini'), pool());
+}
+
+/* ---------- Regeln ---------- */
+function renderRules(){
+  const words=allWords();
+  const cols={m:[],f:[],n:[]};
+  Object.entries(RULES).forEach(([k,r])=>{ if(r.g) cols[r.g].push([k,r]); });
+  $('ruleCols').innerHTML = ['m','f','n'].map(g=>`
+    <div class="col"><h2 class="g-${g}">${ART[g]}</h2>
+    ${cols[g].map(([k,r])=>{
+      const ex=words.filter(w=>w.r===k && w.g===g).slice(0,4);
+      const exc=words.filter(w=>w.r===k && w.g!==g);
+      return `<div class="rcard"><h3 class="g-${g}">${r.t}</h3><p>${r.d}</p>
+        ${ex.length?`<div class="ex">${ex.map(w=>`<span>${ART[w.g]} ${esc(w.w)}</span>`).join(', ')}</div>`:''}
+        ${exc.length?`<div class="exc"><span class="badge">Ausnahme</span>${exc.slice(0,8).map(w=>`<span class="g-${w.g}">${ART[w.g]} ${esc(w.w)}</span>`).join(', ')}${exc.length>8?` und ${exc.length-8} weitere`:''}</div>`:''}</div>`;
+    }).join('')}</div>`).join('');
+  const comp=words.filter(w=>w.r==='komp');
+  $('compBox').innerHTML = `<h3>Komposita: Das letzte Wort entscheidet</h3>
+    <p style="margin:0;color:var(--muted)">Bei zusammengesetzten Nomen bestimmt das Grundwort am Ende den Artikel.</p>
+    <div class="ex">${comp.map(w=>`<span><b class="g-${w.g}">${ART[w.g]} ${esc(w.w)}</b> ← ${esc(w.n)}</span>`).join(' &nbsp;·&nbsp; ')}</div>
+    <h3 style="margin-top:10px">Lerntipp</h3>
+    <p style="margin:0;color:var(--muted)">Lerne jedes Nomen als Einheit: Artikel, Wort und Plural (<b class="g-f">die Wohnung, die Wohnungen</b>). Die Farben helfen beim Merken: blau für der, rot für die, grün für das.</p>`;
+}
+
+/* ---------- Wörter ---------- */
+let gFilter='alle';
+function renderWords(){
+  $('gFilter').innerHTML=[['alle','Alle'],['m','der'],['f','die'],['n','das']].map(([k,l])=>`<button class="chip ${k!=='alle'?'g-'+k:''}" aria-pressed="${gFilter===k}" data-gf="${k}">${l}</button>`).join('');
+  const sv=$('srcSel').value;
+  $('srcSel').innerHTML=`<option value="alle">Alle Wortschätze</option>`+SOURCES.filter(([k])=>k!=='eigene'||store.custom.length).map(([k,l])=>`<option value="${k}" ${k===sv?'selected':''}>${l}</option>`).join('');
+  const q=$('q').value.trim().toLowerCase();
+  const list=allWords().filter(w=>(gFilter==='alle'||w.g===gFilter)&&(sv==='alle'||!sv||w.src===sv)&&(!q||w.w.toLowerCase().includes(q)||w.es.toLowerCase().includes(q)))
+    .sort((a,b)=>a.w.localeCompare(b.w,'de'));
+  $('count').textContent=`${list.length} Wörter`;
+  $('wbody').innerHTML=list.map(w=>{
+    const r=w.r&&RULES[w.r]; const exc=r&&r.g&&r.g!==w.g;
+    const b=prog(w.id).box;
+    return `<tr><td class="w"><b class="g-${w.g}">${ART[w.g]} ${esc(w.w)}</b></td><td>${w.p&&w.p!=='–'&&w.p!=='?'?'die '+esc(w.p):'–'}</td><td class="es" lang="es">${esc(w.es)}</td><td>${esc(w.src==='basis'?'Basis '+w.l:SRC_NAME[w.src])}</td><td>${esc(w.t)}</td>
+      <td>${r?(exc?'<span class="badge">Ausn.</span>':'')+r.t:''}</td><td>${b?b:'neu'}</td>
+      <td>${w.custom?`<button class="del" data-del="${esc(w.id)}" aria-label="${esc(w.w)} löschen">×</button>`:''}</td></tr>`;
+  }).join('');
+}
+$('q').addEventListener('input', renderWords);
+$('srcSel').addEventListener('change', renderWords);
+$('gFilter').addEventListener('click', e=>{ const b=e.target.closest('[data-gf]'); if(b){ gFilter=b.dataset.gf; renderWords(); }});
+$('wbody').addEventListener('click', e=>{
+  const b=e.target.closest('[data-del]'); if(!b) return;
+  store.custom=store.custom.filter(w=>w.id!==b.dataset.del); delete store.prog[b.dataset.del];
+  if(!store.custom.length) store.settings.src=store.settings.src.filter(l=>l!=='eigene');
+  if(!store.settings.src.length) store.settings.src=['dpA1'];
+  save(); renderWords(); renderSetup(); newSession();
+});
+$('impBtn').addEventListener('click', ()=>{
+  const lines=$('imp').value.split('\n').map(s=>s.trim()).filter(Boolean);
+  let added=0; const bad=[];
+  const have=new Set(allWords().map(w=>w.w.toLowerCase()));
+  lines.forEach(line=>{
+    const m=line.match(/^(der|die|das)\s+([^,;\t]+?)\s*(?:[,;\t]\s*(.+))?$/i);
+    if(!m){ bad.push(line); return; }
+    const g={der:'m',die:'f',das:'n'}[m[1].toLowerCase()];
+    const w=m[2].trim(); if(have.has(w.toLowerCase())) return;
+    const p=(m[3]||'').replace(/^die\s+/i,'').trim()||'–';
+    store.custom.push({id:'c:'+w,g,w,p,l:'Eigene',t:'Eigene Wörter',r:null,n:'',es:'',custom:true,src:'eigene'});
+    have.add(w.toLowerCase()); added++;
+  });
+  if(added && !store.settings.src.includes('eigene')) store.settings.src.push('eigene');
+  save();
+  $('impMsg').textContent = `${added} ${added===1?'Wort':'Wörter'} hinzugefügt.` + (bad.length?` Nicht erkannt (Artikel fehlt?): ${bad.slice(0,3).join(' · ')}`:'');
+  if(added){ $('imp').value=''; renderWords(); renderSetup(); newSession(); }
+});
+
+/* ---------- Fortschritt ---------- */
+function renderProgress(){
+  const words=allWords();
+  const agg={m:[0,0],f:[0,0],n:[0,0]};
+  words.forEach(w=>{ const p=prog(w.id); agg[w.g][0]+=p.right; agg[w.g][1]+=p.seen; });
+  $('gStats').innerHTML=['m','f','n'].map(g=>{
+    const [r,s]=agg[g], pct=s?Math.round(r/s*100):0;
+    return `<div class="gbar g-${g}"><b>${ART[g]}</b><div class="t"><i style="width:${pct}%"></i></div><span>${s?pct+' %':'–'}</span></div>`;
+  }).join('') + `<p class="hint">${Object.values(agg).reduce((a,[,s])=>a+s,0)} Antworten insgesamt.</p>`;
+  drawBoxes($('boxBig'), words);
+  const c=boxCounts(words);
+  $('boxNote').textContent=`${c[0]} von ${words.length} Wörtern noch nicht geübt · ${c[5]} sicher in Fach 5.`;
+  const hard=words.map(w=>({w,p:prog(w.id)})).filter(x=>x.p.seen>x.p.right)
+    .sort((a,b)=>(b.p.seen-b.p.right)-(a.p.seen-a.p.right)||a.p.right/a.p.seen-b.p.right/b.p.seen).slice(0,10);
+  $('hard').innerHTML = hard.length
+    ? `<div class="misslist" style="justify-content:flex-start">${hard.map(x=>`<span class="miss g-${x.w.g}">${ART[x.w.g]} ${esc(x.w.w)} <small style="color:var(--muted)">${x.p.seen-x.p.right}×</small></span>`).join('')}</div>
+       <button class="primary" id="drillHard" style="margin-top:12px">Diese Wörter üben</button>`
+    : `<p class="hint" style="margin:0">Noch keine Fehler gespeichert. Übe eine Runde, dann erscheinen hier deine schwierigsten Wörter.</p>`;
+  if(hard.length) $('drillHard').onclick=()=>{ go('ueben'); newSession(hard.map(x=>x.w)); };
+}
+$('resetArea').addEventListener('click', e=>{
+  const area=$('resetArea');
+  if(e.target.id==='resetBtn') area.innerHTML=`<span>Gesamten Lernfortschritt löschen?</span><button class="primary" id="resetYes" style="background:var(--bad);color:var(--on-g)">Ja, löschen</button><button class="ghost" id="resetNo">Abbrechen</button>`;
+  else if(e.target.id==='resetYes'){ store.prog={}; save(); area.innerHTML=`<span class="msg">Fortschritt gelöscht.</span> <button class="ghost" id="resetBtn">Zurücksetzen …</button>`; renderProgress(); newSession(); }
+  else if(e.target.id==='resetNo') area.innerHTML=`<button class="ghost" id="resetBtn">Zurücksetzen …</button>`;
+});
+
+/* ---------- Start ---------- */
+function boot(){
+// Migration von Version 1 (Niveau-Auswahl) und alte eigene Wörter ergänzen
+if(!Array.isArray(store.settings.src)) store.settings.src=['dpA1'];
+delete store.settings.levels;
+store.custom.forEach(w=>{ w.src='eigene'; w.es=w.es||''; });
+if(store.settings.topic && store.settings.topic!=='alle' && !store.settings.topic.includes('|')) store.settings.topic='alle';
+store.settings.src = store.settings.src.filter(l=>l!=='eigene' || store.custom.length);
+if(!store.settings.src.length) store.settings.src=['dpA1'];
+renderSetup(); if(!READONLY) newSession(); route();
+}
+
+/* ---------- LearningView: Nachrichten ---------- */
+let clsRequested=false, loadTimer=null;
+function applyLoaded(o){
+  if(o){ store.prog=o.prog; store.custom=o.custom; store.rounds=o.rounds; if(o.settings) store.settings=Object.assign(store.settings,o.settings); }
+}
+function requestClass(){
+  clsRequested=true; $('clsNote').textContent='Lade Lernstände …';
+  lvSend({type:'getClassAnswerData'});
+}
+$('clsRefresh').addEventListener('click', requestClass);
+$('lvretry').addEventListener('click', ()=>{ inFlight=false; flushSave(); });
+$('loadRetry').addEventListener('click', ()=>{ $('loadRetry').hidden=true; lvSend({type:'getAnswerData'}); });
+
+window.addEventListener('message', e=>{
+  if(!LV || e.source!==window.parent || e.origin!==LV_ORIGIN) return;
+  const m=e.data;
+  if(m==='SAVED'){ inFlight=false; lvStatus('Gespeichert'); if(pending) flushSave(); return; }
+  if(!m || typeof m!=='object') return;
+  if(m.type==='saveAnswerDataError'){
+    inFlight=false;
+    lvStatus(m.error==='ANSWER_DATA_TOO_LARGE' ? 'Nicht gespeichert: Der Lernstand ist zu gross.' : 'Speichern fehlgeschlagen.', true, m.error!=='ANSWER_DATA_TOO_LARGE');
+    return;
+  }
+  if(m.type==='sendAnswerData' && (LV==='student'||LV==='studentReview') && !lvLoaded){
+    clearTimeout(loadTimer);
+    applyLoaded(deserialize(m.data)); lvLoaded=true;
+    $('loading').hidden=true; boot(); return;
+  }
+  if(m.type==='classDataConsentPending'){ $('clsNote').textContent='Warte auf die Freigabe der Klassendaten …'; return; }
+  if(m.type==='sendClassAnswerData' && LV==='class') renderClass(m);
+});
+
+/* ---------- Klassenübersicht ---------- */
+function renderClass(m){
+  const body=$('clsBody'); body.replaceChildren(); $('clsHard').replaceChildren();
+  if(m.error){
+    $('clsNote').textContent = m.error==='CLASS_DATA_CONSENT_DENIED' ? 'Die Klassendaten wurden nicht freigegeben.' : 'Die Klassendaten sind hier nicht verfügbar. Die Übersicht funktioniert nur in einer Aufgabe mit der Abgabeform „keine“.';
+    return;
+  }
+  const rows=(m.data||[]).slice().sort((a,b)=>(a.surname+a.name).localeCompare(b.surname+b.name,'de'));
+  $('clsNote').textContent = rows.length ? `${rows.length} Lernende · Stand ${new Date().toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})}` : 'Keine Lernenden im Kurs.';
+  const byId=Object.fromEntries(allWords().map(w=>[w.id,w]));
+  const classMiss={};
+  const pct=(r,s)=>s?Math.round(r/s*100)+' %':'–';
+  rows.forEach(st=>{
+    const tr=document.createElement('tr');
+    const cells=[];
+    const name=`${st.name||''} ${st.surname||''}`.trim() || 'Ohne Namen';
+    const o=st.data?deserialize(st.data):null;
+    if(!st.data){ cells.push(name,'Noch kein Lernstand','','','','','','','',''); }
+    else if(!o){ cells.push(name,'Unbekanntes Datenformat','','','','','','','',''); }
+    else{
+      const agg={m:[0,0],f:[0,0],n:[0,0]}; let seen=0,right=0,words=0,box5=0; const miss=[];
+      Object.entries(o.prog).forEach(([id,p])=>{
+        const w=byId[id]; seen+=p.seen; right+=p.right; if(p.seen) words++; if(p.box===5) box5++;
+        if(w){ agg[w.g][0]+=p.right; agg[w.g][1]+=p.seen;
+          const wrong=p.seen-p.right; if(wrong>0){ miss.push([wrong,w]); classMiss[id]=(classMiss[id]||0)+wrong; } }
+      });
+      miss.sort((a,b)=>b[0]-a[0]);
+      const last=o.rounds&&o.rounds.length?o.rounds[o.rounds.length-1]:null;
+      cells.push(name, String(seen), pct(right,seen), pct(...agg.m), pct(...agg.f), pct(...agg.n), String(words), String(box5),
+        last?`${last.r}/${last.n} · ${new Date(last.d).toLocaleDateString('de-DE')}`:'–',
+        miss.slice(0,3).map(([k,w])=>`${ART[w.g]} ${w.w} (${k}×)`).join(', ')||'–');
+    }
+    cells.forEach((c,i)=>{ const td=document.createElement('td'); td.textContent=c; if(i===9) td.className='hardcell'; if(i===0) td.style.fontWeight='700'; tr.append(td); });
+    body.append(tr);
+  });
+  const top=Object.entries(classMiss).sort((a,b)=>b[1]-a[1]).slice(0,15);
+  if(!top.length){ const p=document.createElement('p'); p.className='hint'; p.style.margin='0'; p.textContent='Noch keine Fehler gespeichert.'; $('clsHard').append(p); return; }
+  const wrap=document.createElement('div'); wrap.className='misslist'; wrap.style.justifyContent='flex-start';
+  top.forEach(([id,k])=>{ const w=byId[id]; const sp=document.createElement('span'); sp.className='miss g-'+w.g; sp.textContent=`${ART[w.g]} ${w.w} · ${k}×`; wrap.append(sp); });
+  $('clsHard').append(wrap);
+}
+
+/* ---------- Start je nach Umgebung ---------- */
+if(LV) $('resetNote').textContent='Dein Lernstand wird in LearningView gespeichert.';
+if(READONLY){
+  const b=document.createElement('div'); b.className='banner'; b.textContent='Schülerlösung – nur Ansicht';
+  document.querySelector('main').prepend(b);
+  $('resetArea').closest('.panel').hidden=true;
+  document.querySelector('.import').hidden=true;
+}
+if(LV==='student') lvSend({type:'setDialogSize', size:'max'});
+if(LV==='student' || LV==='studentReview'){
+  $('loading').hidden=false;
+  lvSend({type:'getAnswerData'});
+  loadTimer=setTimeout(()=>{ $('loadingNote').textContent='Das dauert länger als üblich.'; $('loadRetry').hidden=false; }, 6000);
+}else if(LV==='class'){
+  lvSend({type:'setDialogSize', size:'max'});
+  route();
+}else{
+  if(LV==='preview') lvStatus('Vorschau: Der Lernstand wird nicht gespeichert.');
+  boot();
+}
+</script>
+</body>
+</html>

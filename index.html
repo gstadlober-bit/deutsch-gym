@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Deutsch-Gym</title>
+<meta name="claude:search" content="Landing Page Deutsch-Gym für Schülerinnen und Schüler, die Deutsch lernen, mit Lernweg von A2 bis C1, filterbaren Lernmaterialien, eigenen Lern-Apps und einem kleinen Artikel-Quiz (der, die, das). Rot-weiß-rotes Design mit großen Buchstabenkacheln. Ähnlich einer Lehrer-Website oder einem Sprachlern-Portal.">
+<link href="fonts/fonts.css" rel="stylesheet">
+<meta name="description" content="Deutsch-Gym: Übungen, Materialien und Apps für Schülerinnen und Schüler, die Deutsch lernen (A2 bis C1).">
+<style>
+/* VOICE everyday learning, warm and clear
+   IDEA a classroom letter-tile set on a red-white-red Austrian ground
+   PICTURE large stacked letter tiles (Ä Ö Ü ß der die das) on a shelf
+   COLOUR Austrian red field, white, ink; sunny yellow accent
+   TYPE Archivo 800 display + Source Sans 3 text
+   LAYOUT hero: title top-left, tiles fill right/bottom; phone: title, tiles, buttons */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141215);--ink:light-dark(#1b1a1d,#f3f0ee);--red:light-dark(#c8102e,#a50d26);--red2:light-dark(#9e0c24,#7d0a1d);--soft:light-dark(#f6f1ee,#1f1c20);--line:light-dark(#e4dcd8,#35303a);--mute:light-dark(#5b5560,#b8b0b6);--sun:#ffd23f;--tile:light-dark(#fffaf2,#2a2529)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.tile{animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;letter-spacing:-.02em;line-height:1.05;text-wrap:balance;margin:0}
+h2{font-size:clamp(30px,4vw,44px);font-weight:800}
+h3{font-size:20px;font-weight:700}
+a{color:inherit}
+p{margin:0}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.nav{position:sticky;top:0;z-index:5;background:var(--red);color:#fff;padding:10px max(5vw,16px)}
+.nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px}
+.logo{font:800 20px/1 Archivo,sans-serif;text-decoration:none;display:flex;align-items:center;gap:10px;margin-right:auto}
+.logo span{background:#fff;color:var(--red);width:38px;height:34px;display:grid;place-items:center;border-radius:6px;font-size:16px}
+.nav nav{display:flex;flex-wrap:wrap;gap:2px 4px}
+.nav nav a{text-decoration:none;padding:10px 10px;border-radius:6px;font-weight:600;font-size:16px}
+.nav nav a:hover,.nav nav a:focus-visible{background:var(--red2);outline:none}
+.hero{background:var(--red);color:#fff;padding-top:clamp(24px,4vw,56px);padding-bottom:0}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:32px;align-items:end}
+.hero h1{font-size:clamp(40px,6vw,72px);font-weight:800}
+.hero p{font-size:19px;max-width:34ch;margin-top:18px;color:#fff}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 clamp(32px,5vw,64px)}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:8px;font-weight:700;text-decoration:none;border:2px solid #fff;font-family:Archivo,sans-serif}
+.btn.main{background:var(--sun);color:#1b1a1d;border-color:var(--sun)}
+.btn:hover{transform:translateY(-1px)}
+.btn:focus-visible,button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.fig{position:relative;min-height:360px}
+.fig svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.tile{animation:drop .7s cubic-bezier(.2,.8,.3,1.2) both}
+@keyframes drop{from{transform:translateY(-40px);opacity:0}}
+.stripe{height:14px;background:linear-gradient(var(--bg),var(--bg)) 0 50%/100% 33% no-repeat,var(--red)}
+.lead{color:var(--mute);max-width:60ch;margin-top:12px}
+.path{margin-top:32px;position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.path::before{content:"";position:absolute;left:12.5%;right:12.5%;top:34px;height:8px;background:var(--red);border-radius:4px}
+.stop{position:relative;background:none;border:0;color:inherit;font:inherit;cursor:pointer;text-align:center;padding:0 4px 8px;border-radius:10px}
+.stop b{display:grid;place-items:center;width:76px;height:76px;margin:0 auto 12px;border-radius:50%;background:var(--bg);border:8px solid var(--red);font:800 22px Archivo,sans-serif;position:relative}
+.stop[aria-pressed=true] b{background:var(--red);color:#fff;border-color:var(--sun)}
+.stop strong{display:block;font-family:Archivo,sans-serif}
+.stop small{display:block;color:var(--mute);font-size:15px;line-height:1.35;margin-top:4px}
+.soft{background:var(--soft)}
+.bar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:end}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.chip{min-height:44px;padding:0 16px;border-radius:22px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:600 16px "Source Sans 3",sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.search{min-height:48px;font-size:16px;padding:0 14px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);width:min(320px,100%)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.meta{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:14px;font-weight:600;padding:2px 10px;border-radius:6px;background:var(--soft);white-space:nowrap}
+.tag.lv{background:var(--red);color:#fff}
+.card p{color:var(--mute);font-size:16px}
+.card a{margin-top:auto;font-weight:700;color:var(--red);text-decoration:none}
+.card a:hover{text-decoration:underline}
+.empty{padding:32px;text-align:center;color:var(--mute);border:1.5px dashed var(--line);border-radius:12px;margin-top:24px}
+.note{font-size:14px;color:var(--mute);margin-top:14px}
+.apps{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-top:28px;align-items:stretch}
+.applist{display:grid;gap:14px}
+.app{display:grid;grid-template-columns:56px minmax(0,1fr);gap:16px;align-items:start;padding:18px;border-radius:12px;border:1px solid var(--line)}
+.app i{width:56px;height:56px;border-radius:14px;display:grid;place-items:center;font:800 22px Archivo,sans-serif;font-style:normal;color:#fff}
+.app p{color:var(--mute);font-size:16px;margin-top:4px}
+.alink{display:inline-block;margin-top:8px;font-weight:700;color:var(--red);text-decoration:none}.alink:hover{text-decoration:underline}.soon{display:inline-block;margin-top:8px;font-size:14px;color:var(--mute)}
+.quiz{background:var(--red);color:#fff;border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:18px}
+.quiz .word{font:800 clamp(40px,6vw,60px)/1 Archivo,sans-serif;text-align:center;padding:26px 0;background:var(--tile);color:var(--ink);border-radius:12px;box-shadow:0 6px 0 var(--red2)}
+.qbtns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.qbtns button{min-height:56px;border-radius:10px;border:2px solid #fff;background:transparent;color:#fff;font:800 22px Archivo,sans-serif;cursor:pointer}
+.qbtns button:hover{background:var(--red2)}
+.qbtns button.ok{background:#1f9d55;border-color:#1f9d55}
+.qbtns button.no{background:#1b1a1d;border-color:#1b1a1d}
+.qfoot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-weight:600}
+.qfoot button{background:var(--sun);color:#1b1a1d;border:0;border-radius:8px;min-height:44px;padding:0 18px;font:700 16px Archivo,sans-serif;cursor:pointer}
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}
+.about p+p{margin-top:14px}
+.facts{display:grid;gap:12px}
+.me{display:flex;align-items:center;gap:20px;flex-wrap:wrap}.photo{width:120px;height:120px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font:800 34px Archivo,sans-serif;border:6px solid var(--bg);box-shadow:0 0 0 3px var(--red);flex:none}
+.fact{display:grid;grid-template-columns:120px minmax(0,1fr);gap:12px;padding:14px 0;border-top:1px solid var(--line)}
+.fact b{font-family:Archivo,sans-serif}
+.foot{background:#1b1a1d;color:#f3f0ee}
+.foot .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.foot h3{font-size:17px;margin-bottom:10px}
+.foot a{display:block;padding:4px 0;color:#f3f0ee;text-decoration:none;opacity:.85}
+.foot a:hover{opacity:1;text-decoration:underline}
+.foot small{display:block;margin-top:28px;opacity:.65;font-size:14px}
+@media(max-width:860px){.hero .wrap,.apps,.about{grid-template-columns:minmax(0,1fr)}.fig{min-height:280px}.cta{margin-bottom:8px}}
+@media(max-width:640px){.path{grid-template-columns:minmax(0,1fr)}.path::before{left:36px;right:auto;top:20px;bottom:20px;width:8px;height:auto}.stop{display:grid;grid-template-columns:76px minmax(0,1fr);gap:0 16px;text-align:left;align-items:center}.stop b{grid-row:span 2;margin:0}.stop small{margin:0}.foot .wrap{grid-template-columns:minmax(0,1fr)}.nav nav{width:100%;overflow-x:auto;flex-wrap:nowrap}.nav nav a{flex:none}.me{display:flex;align-items:center;gap:20px;flex-wrap:wrap}.photo{width:120px;height:120px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font:800 34px Archivo,sans-serif;border:6px solid var(--bg);box-shadow:0 0 0 3px var(--red);flex:none}
+.fact{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header class="nav"><div class="wrap">
+  <a class="logo" href="#start"><span>DG</span>Deutsch-Gym</a>
+  <nav aria-label="Hauptnavigation">
+    <a href="#lernweg">Lernweg</a><a href="#materialien">Materialien</a><a href="#apps">Apps</a><a href="#ueber">Über mich</a><a href="#kontakt">Kontakt</a>
+  </nav>
+</div></header>
+
+<section class="band hero" id="start"><div class="wrap">
+  <div>
+    <h1>Deutsch trainieren, Schritt für Schritt</h1>
+    <p>Übungen, Materialien und Apps für Schülerinnen und Schüler von 10 bis 18 Jahren, von A2 bis C1. Kostenlos, nach Niveau geordnet und direkt im Browser.</p>
+    <div class="cta">
+      <a class="btn main" href="#lernweg">Mein Niveau finden</a>
+      <a class="btn" href="#apps">Apps ausprobieren</a>
+    </div>
+  </div>
+  <div class="fig" id="tiles" aria-hidden="true"><svg></svg></div>
+</div></section>
+<div class="stripe"></div>
+
+<section class="band" id="lernweg"><div class="wrap">
+  <h2>Wo stehst du gerade?</h2>
+  <p class="lead">Wähle dein Niveau nach dem Gemeinsamen Europäischen Referenzrahmen. Die Materialien unten passen sich an.</p>
+  <div class="path" id="path"></div>
+</div></section>
+
+<section class="band soft" id="materialien"><div class="wrap">
+  <div class="bar">
+    <div><h2>Materialien</h2><p class="lead" id="count"></p></div>
+    <label><span class="note" style="display:block;margin:0 0 6px">Suchen</span><input class="search" id="q" type="search" placeholder="z. B. Perfekt, Wohnen …"></label>
+  </div>
+  <div class="chips" id="types"></div>
+  <div class="grid" id="list"></div>
+  <p class="note">Die Materialien hier sind noch Beispieleinträge. Echte Materialien folgen.</p>
+</div></section>
+
+<section class="band" id="apps"><div class="wrap">
+  <h2>Eigene Apps</h2>
+  <p class="lead">Kleine Lernprogramme, die im Browser laufen, am Handy wie am Computer.</p>
+  <div class="apps">
+    <div class="applist" id="applist"></div>
+    <div class="quiz" aria-live="polite">
+      <h3>Kurz probieren: der, die oder das?</h3>
+      <div class="word" id="word">Tisch</div>
+      <div class="qbtns" id="qbtns"><button data-a="der">der</button><button data-a="die">die</button><button data-a="das">das</button></div>
+      <div class="qfoot"><span id="score">0 von 0 richtig</span><button id="next">Nächstes Wort</button></div>
+      <a class="btn main" href="artikeltrainer/" style="align-self:flex-start">Zum ganzen Artikeltrainer</a>
+    </div>
+  </div>
+</div></section>
+
+<section class="band soft" id="ueber"><div class="wrap about">
+  <div>
+    <div class="me"><div class="photo" aria-hidden="true">GS</div><div><h2>Gerold Stadlober</h2><p class="lead" style="margin-top:8px">Deutschlehrer aus Österreich</p></div></div>
+    <p style="margin-top:22px">Hallo! Auf Deutsch-Gym findest du Materialien und Apps aus meinem Unterricht. Hier kannst du üben, wiederholen und dich auf Prüfungen vorbereiten, in deinem eigenen Tempo.</p>
+  </div>
+  <div>
+    <p>Die Materialien entstehen im Unterricht und werden dort erprobt. Sie folgen dem österreichischen Deutsch.</p>
+    <div class="facts" style="margin-top:20px">
+      <div class="fact"><b>Niveaus</b><span>A2 bis C1</span></div>
+      <div class="fact"><b>Für wen</b><span>Schülerinnen und Schüler von 10 bis 18 Jahren</span></div>
+      <div class="fact"><b>Kosten</b><span>Frei nutzbar für Unterricht und Selbststudium</span></div>
+    </div>
+  </div>
+</div></section>
+
+<footer class="band foot" id="kontakt"><div class="wrap">
+  <div><h3>Deutsch-Gym</h3><p style="opacity:.85">Materialien und Apps für Deutschlernende.</p></div>
+  <div><h3>Seiten</h3><a href="#lernweg">Lernweg</a><a href="#materialien">Materialien</a><a href="#apps">Apps</a></div>
+  <div><h3>Kontakt</h3><a href="mailto:gstadlober@gmail.com">gstadlober@gmail.com</a><a href="#impressum">Impressum</a></div>
+</div><div class="wrap"><div id="impressum" style="margin-top:28px;opacity:.8;font-size:15px"><h3>Impressum</h3><p>Offenlegung gemäß § 25 Mediengesetz: Gerold Stadlober, Medieninhaber und Herausgeber. Kontakt: gstadlober@gmail.com. Private, nicht-kommerzielle Website mit Lernmaterialien für den Deutschunterricht.</p><p style="margin-top:8px">Diese Seite setzt keine Cookies und lädt keine Inhalte von Drittanbietern. Der Artikeltrainer speichert den Lernstand nur lokal in deinem Browser.</p></div><small>Die Materialien auf dieser Seite sind derzeit noch Beispieleinträge.</small></div></footer>
+
+<script>
+{
+const levels=[["A2","Grundlagen","Einkaufen, Wege, Vergangenheit"],["B1","Selbstständig","Meinung sagen, Briefe, Arbeit"],["B2","Sicher","Diskussion, Texte, Grammatik vertieft"],["C1","Fortgeschritten","Fachtexte, Stil, Prüfungen"]];
+const types=["Alle","Grammatik","Wortschatz","Lesen","Hören","Schreiben"];
+const items=[
+["A2","Hören","Im Café bestellen","Kurzer Dialog mit Fragen zum Ankreuzen."],
+["A2","Grammatik","Das Perfekt mit haben und sein","Erklärung, Beispiele und 20 Übungssätze."],
+["A2","Lesen","Ein Wochenende in Wien","Lesetext mit Wortliste und Verständnisfragen."],
+["A2","Wortschatz","Wohnen und Möbel","Vokabelliste mit Artikeln, auch als Quizlet-Set."],
+["B1","Schreiben","Eine Beschwerde schreiben","Musterbrief und Redemittel."],
+["B1","Grammatik","Nebensätze mit weil und obwohl","Satzbau-Puzzle und Übungen."],
+["B1","Hören","Radiobeitrag: Freiwilligenarbeit","Audio mit Arbeitsblatt."],
+["B2","Grammatik","Passiv in allen Zeiten","Übersicht und Umformungsübungen."],
+["B2","Lesen","Kommentar zur Digitalisierung","Text mit Aufgaben im Prüfungsformat."],
+["C1","Schreiben","Erörterung aufbauen","Gliederung, Redemittel und Beispieltext."],
+["C1","Wortschatz","Nomen-Verb-Verbindungen","Liste mit Übungen zum Zuordnen."]];
+const apps=[["#c8102e","dd","Artikeltrainer","der, die oder das: Nomen mit dem richtigen Artikel üben.","artikeltrainer/","Artikeltrainer öffnen"],["#8a8490","+","Weitere Apps","Neue Trainer kommen nach und nach dazu.",null,"Bald verfügbar"]];
+let lv=null,ty="Alle";
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const path=$("#path");
+path.innerHTML=levels.map(([k,n,d])=>`<button class="stop" data-l="${k}" aria-pressed="false"><b>${k}</b><strong>${n}</strong><small>${d}</small></button>`).join("");
+$("#types").innerHTML=types.map(t=>`<button class="chip" data-t="${t}" aria-pressed="${t==="Alle"}">${t}</button>`).join("");
+$("#applist").innerHTML=apps.map(([c,i,n,d,h,l])=>`<div class="app"><i style="background:${c}">${i}</i><div><h3>${n}</h3><p>${d}</p>${h?`<a class="alink" href="${h}">${l}</a>`:`<span class="soon">${l}</span>`}</div></div>`).join("");
+function render(){
+  const q=$("#q").value.trim().toLowerCase();
+  const f=items.filter(([l,t,n,d])=>(!lv||l===lv)&&(ty==="Alle"||t===ty)&&(!q||(n+" "+d).toLowerCase().includes(q)));
+  $("#list").innerHTML=f.length?f.map(([l,t,n,d])=>`<article class="card"><div class="meta"><span class="tag lv">${l}</span><span class="tag">${t}</span></div><h3>${esc(n)}</h3><p>${esc(d)}</p><a href="#materialien">Öffnen</a></article>`).join(""):"";
+  $("#count").textContent=(f.length?f.length+(f.length===1?" Material":" Materialien"):"Nichts gefunden")+(lv?" für Niveau "+lv:" für alle Niveaus")+(f.length?"":". Probiere ein anderes Niveau oder einen anderen Suchbegriff.");
+  path.querySelectorAll(".stop").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===lv));
+  document.querySelectorAll(".chip").forEach(b=>b.setAttribute("aria-pressed",b.dataset.t===ty));
+}
+path.addEventListener("click",e=>{const b=e.target.closest(".stop");if(!b)return;lv=lv===b.dataset.l?null:b.dataset.l;render();$("#materialien").scrollIntoView();});
+$("#types").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;ty=b.dataset.t;render();});
+$("#q").addEventListener("input",render);
+render();
+
+const words=[["Tisch","der"],["Lampe","die"],["Fenster","das"],["Mädchen","das"],["Löffel","der"],["Gabel","die"],["Messer","das"],["Sonne","die"],["Mond","der"],["Brot","das"],["Uhr","die"],["Schlüssel","der"]];
+let wi=0,right=0,total=0,done=false;
+const qb=$("#qbtns");
+function showWord(){$("#word").textContent=words[wi][0];done=false;qb.querySelectorAll("button").forEach(b=>b.className="");}
+qb.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||done)return;done=true;total++;const a=words[wi][1];if(b.dataset.a===a)right++;qb.querySelectorAll("button").forEach(x=>{if(x.dataset.a===a)x.className="ok";else if(x===b)x.className="no";});$("#word").textContent=a+" "+words[wi][0];$("#score").textContent=right+" von "+total+" richtig";});
+$("#next").addEventListener("click",()=>{wi=(wi+1)%words.length;showWord();});
+
+const fig=$("#tiles"),svg=fig.querySelector("svg");
+const letters=[["Ä",0],["Ö",1],["Ü",0],["ß",1],["der",2],["die",0],["das",1],["A",3],["B",0],["C",1],["z",3],["?",2]];
+const fills=["#fffaf2","#ffd23f","#1b1a1d","#ffffff"];
+const inks=["#c8102e","#1b1a1d","#ffffff","#c8102e"];
+function draw(){
+  const W=fig.clientWidth,H=fig.clientHeight;
+  const cols=W<480?4:6,gap=Math.max(8,W*.018),sz=Math.min((W-gap*(cols+1))/cols,(H-30)/2.6);
+  let s=`<rect x="0" y="${H-18}" width="${W}" height="18" fill="#7d0a1d"/><rect x="0" y="${H-22}" width="${W}" height="5" fill="#e04a5f"/>`;
+  let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+  const rows=[[...letters.slice(0,cols)],[...letters.slice(cols,cols*2)]];
+  const left=(W-(cols*sz+(cols-1)*gap))/2;
+  rows.forEach((row,r)=>row.forEach(([t,c],i)=>{
+    const wide=t.length>1;
+    const x=left+i*(sz+gap),y=H-22-sz-(r?sz+gap*.6:0)-(r?0:0),rot=(rnd()-.5)*(r?14:6);
+    const fs=wide?sz*.36:sz*.56;
+    s+=`<g class="tile" style="animation-delay:${(r?0:.35)+i*.06}s"><g transform="rotate(${rot.toFixed(1)} ${x+sz/2} ${y+sz/2})"><rect x="${x+4}" y="${y+7}" width="${sz}" height="${sz}" rx="${sz*.12}" fill="#000" opacity=".22"/><rect x="${x}" y="${y}" width="${sz}" height="${sz}" rx="${sz*.12}" fill="${fills[c]}"/><rect x="${x}" y="${y+sz*.82}" width="${sz}" height="${sz*.18}" rx="${sz*.08}" fill="#000" opacity=".1"/><text x="${x+sz/2}" y="${y+sz*.5}" dy=".35em" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="800" font-size="${fs}" fill="${inks[c]}">${t}</text></g></g>`;
+  }));
+  svg.setAttribute("viewBox",`0 0 ${W} ${H}`);svg.innerHTML=s;
+}
+const ro=new ResizeObserver(draw);ro.observe(fig);
+}
+</script>
+</body>
+</html>

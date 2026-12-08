@@ -57,6 +57,9 @@ p{margin:0}
 .stop strong{display:block;font-family:Archivo,sans-serif}
 .stop small{display:block;color:var(--mute);font-size:15px;line-height:1.35;margin-top:4px}
 .soft{background:var(--soft)}
+.lv{background:var(--soft);border-bottom:1px solid var(--line)}
+.lvbox{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 40px}
+.lvbtn{background:var(--red);color:#fff;border-color:var(--red);min-height:56px;font-size:18px;padding:0 28px}
 .bar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:end}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
 .chip{min-height:44px;padding:0 16px;border-radius:22px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:600 16px "Source Sans 3",sans-serif;cursor:pointer}
@@ -108,7 +111,7 @@ p{margin:0}
 <header class="nav"><div class="wrap">
   <a class="logo" href="#start"><span>DG</span>Deutsch-Gym</a>
   <nav aria-label="Hauptnavigation">
-    <a href="#lernweg">Lernweg</a><a href="#materialien">Materialien</a><a href="#apps">Apps</a><a href="#ueber">Über mich</a><a href="#kontakt">Kontakt</a>
+    <a href="#learningview">LearningView</a><a href="#lernweg">Lernweg</a><a href="#materialien">Materialien</a><a href="#apps">Apps</a><a href="#ueber">Über mich</a><a href="#kontakt">Kontakt</a>
   </nav>
 </div></header>
 
@@ -118,12 +121,20 @@ p{margin:0}
     <p>Übungen, Materialien und Apps für Schülerinnen und Schüler von 10 bis 18 Jahren, von A2 bis C1. Kostenlos, nach Niveau geordnet und direkt im Browser.</p>
     <div class="cta">
       <a class="btn main" href="#lernweg">Mein Niveau finden</a>
-      <a class="btn" href="#apps">Apps ausprobieren</a>
+      <a class="btn" href="#learningview">Zu LearningView</a>
     </div>
   </div>
   <div class="fig" id="tiles" aria-hidden="true"><svg></svg></div>
 </div></section>
 <div class="stripe"></div>
+
+<section class="band lv" id="learningview"><div class="wrap lvbox">
+  <div>
+    <h2>Mein Lernpfad auf LearningView</h2>
+    <p class="lead">Dort findest du deine Aufgaben, Lernpfade und Übungen aus dem Unterricht. Melde dich mit deinem LearningView-Zugang an.</p>
+  </div>
+  <a class="btn lvbtn" id="lvlink" href="https://learningview.org" rel="noopener">Zu LearningView</a>
+</div></section>
 
 <section class="band" id="lernweg"><div class="wrap">
   <h2>Wo stehst du gerade?</h2>
@@ -173,8 +184,8 @@ p{margin:0}
 
 <footer class="band foot" id="kontakt"><div class="wrap">
   <div><h3>Deutsch-Gym</h3><p style="opacity:.85">Materialien und Apps für Deutschlernende.</p></div>
-  <div><h3>Seiten</h3><a href="#lernweg">Lernweg</a><a href="#materialien">Materialien</a><a href="#apps">Apps</a></div>
-  <div><h3>Kontakt</h3><a href="mailto:gstadlober@gmail.com">gstadlober@gmail.com</a><a href="#impressum">Impressum</a></div>
+  <div><h3>Seiten</h3><a href="#learningview">LearningView</a><a href="#lernweg">Lernweg</a><a href="#materialien">Materialien</a><a href="#apps">Apps</a></div>
+  <div><h3>Kontakt</h3><a href="mailto:gstadlober@gmail.com">gstadlober@gmail.com</a><a href="https://learningview.org" rel="noopener">LearningView</a><a href="#impressum">Impressum</a></div>
 </div><div class="wrap"><div id="impressum" style="margin-top:28px;opacity:.8;font-size:15px"><h3>Impressum</h3><p>Offenlegung gemäß § 25 Mediengesetz: Gerold Stadlober, Medieninhaber und Herausgeber. Kontakt: gstadlober@gmail.com. Private, nicht-kommerzielle Website mit Lernmaterialien für den Deutschunterricht.</p><p style="margin-top:8px">Diese Seite setzt keine Cookies und lädt keine Inhalte von Drittanbietern. Der Artikeltrainer speichert den Lernstand nur lokal in deinem Browser.</p></div><small>Die Materialien auf dieser Seite sind derzeit noch Beispieleinträge.</small></div></footer>
 
 <script>

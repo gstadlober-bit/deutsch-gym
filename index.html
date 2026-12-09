@@ -109,6 +109,18 @@ p{margin:0}
 .ans{padding:0 4px 20px}
 .ans p[lang=de]{color:var(--mute);font-size:16px;margin-top:6px}
 @media(max-width:860px){.faqwrap{grid-template-columns:minmax(0,1fr)}}
+.lang{display:inline-flex;border:2px solid #fff;border-radius:8px;overflow:hidden;background:transparent;padding:0;cursor:pointer;min-height:40px}
+.lang span{padding:8px 12px;font:800 15px Archivo,sans-serif;color:#fff}
+html[lang=de] .lang span[data-l=de],html[lang=es] .lang span[data-l=es]{background:#fff;color:var(--red)}
+html[lang=de] .q summary .de{order:-1}
+html[lang=de] .q summary{display:flex;flex-direction:column;padding-right:44px;position:relative}
+html[lang=de] .q summary .de{font:700 clamp(20px,2.4vw,24px)/1.2 Archivo,sans-serif;color:var(--ink);margin:0 0 4px}
+html[lang=de] .q summary .es{font:400 16px/1.4 "Source Sans 3",sans-serif;color:var(--mute)}
+html[lang=de] .q summary::after{position:absolute;right:12px;top:calc(50% - 8px)}
+html[lang=de] .ans p[lang=de]{color:var(--ink);font-size:17px;margin:0 0 6px}
+html[lang=de] .ans p[lang=es]{color:var(--mute);font-size:16px}
+html[lang=de] .ans{display:flex;flex-direction:column}
+html[lang=de] .ans p[lang=de]{order:-1}
 .foot{background:#1b1a1d;color:#f3f0ee}
 .foot .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
 .foot h3{font-size:17px;margin-bottom:10px}
@@ -124,17 +136,18 @@ p{margin:0}
 <header class="nav"><div class="wrap">
   <a class="logo" href="#start"><span>DG</span>Deutsch-Gym</a>
   <nav aria-label="Hauptnavigation">
-    <a href="#learningview">LearningView</a><a href="#lernweg">Lernweg</a><a href="#materialien">Materialien</a><a href="#apps">Apps</a><a href="#ueber">Über mich</a><a href="#faq">FAQ</a><a href="#kontakt">Kontakt</a>
+    <a href="#learningview">LearningView</a><a href="#lernweg" data-es="Ruta">Lernweg</a><a href="#materialien" data-es="Materiales">Materialien</a><a href="#apps">Apps</a><a href="#ueber" data-es="Sobre mí">Über mich</a><a href="#faq">FAQ</a><a href="#kontakt" data-es="Contacto">Kontakt</a>
   </nav>
+  <button class="lang" id="lang" type="button" aria-label="Sprache wechseln / Cambiar idioma"><span data-l="de">DE</span><span data-l="es">ES</span></button>
 </div></header>
 
 <section class="band hero" id="start"><div class="wrap">
   <div>
-    <h1>Deutsch trainieren, Schritt für Schritt</h1>
-    <p>Übungen, Materialien und Apps für Schülerinnen und Schüler von 10 bis 18 Jahren, von A2 bis C1. Kostenlos, nach Niveau geordnet und direkt im Browser.</p>
+    <h1 data-es="Entrena tu alemán, paso a paso">Deutsch trainieren, Schritt für Schritt</h1>
+    <p data-es="Ejercicios, materiales y apps para estudiantes de 10 a 18 años, del nivel A2 al C1. Gratis, ordenados por nivel y directamente en el navegador.">Übungen, Materialien und Apps für Schülerinnen und Schüler von 10 bis 18 Jahren, von A2 bis C1. Kostenlos, nach Niveau geordnet und direkt im Browser.</p>
     <div class="cta">
-      <a class="btn main" href="#lernweg">Mein Niveau finden</a>
-      <a class="btn" href="#learningview">Zu LearningView</a>
+      <a class="btn main" href="#lernweg" data-es="Encontrar mi nivel">Mein Niveau finden</a>
+      <a class="btn" href="#learningview" data-es="Ir a LearningView">Zu LearningView</a>
     </div>
   </div>
   <div class="fig" id="tiles" aria-hidden="true"><svg></svg></div>
@@ -143,60 +156,60 @@ p{margin:0}
 
 <section class="band lv" id="learningview"><div class="wrap lvbox">
   <div>
-    <h2>Mein Lernpfad auf LearningView</h2>
-    <p class="lead">Dort findest du deine Aufgaben, Lernpfade und Übungen aus dem Unterricht. Melde dich mit deinem LearningView-Zugang an.</p>
+    <h2 data-es="Mi ruta de aprendizaje en LearningView">Mein Lernpfad auf LearningView</h2>
+    <p class="lead" data-es="Allí encuentras tus tareas, rutas de aprendizaje y ejercicios de clase. Inicia sesión con tu acceso de LearningView.">Dort findest du deine Aufgaben, Lernpfade und Übungen aus dem Unterricht. Melde dich mit deinem LearningView-Zugang an.</p>
   </div>
-  <a class="btn lvbtn" id="lvlink" href="https://learningview.org" rel="noopener">Zu LearningView</a>
+  <a class="btn lvbtn" id="lvlink" href="https://learningview.org" rel="noopener" data-es="Ir a LearningView">Zu LearningView</a>
 </div></section>
 
 <section class="band" id="lernweg"><div class="wrap">
-  <h2>Wo stehst du gerade?</h2>
-  <p class="lead">Wähle dein Niveau nach dem Gemeinsamen Europäischen Referenzrahmen. Die Materialien unten passen sich an.</p>
+  <h2 data-es="¿En qué nivel estás?">Wo stehst du gerade?</h2>
+  <p class="lead" data-es="Elige tu nivel según el Marco Común Europeo de Referencia. Los materiales de abajo se adaptan.">Wähle dein Niveau nach dem Gemeinsamen Europäischen Referenzrahmen. Die Materialien unten passen sich an.</p>
   <div class="path" id="path"></div>
 </div></section>
 
 <section class="band soft" id="materialien"><div class="wrap">
   <div class="bar">
-    <div><h2>Materialien</h2><p class="lead" id="count"></p></div>
-    <label><span class="note" style="display:block;margin:0 0 6px">Suchen</span><input class="search" id="q" type="search" placeholder="z. B. Perfekt, Wohnen …"></label>
+    <div><h2 data-es="Materiales">Materialien</h2><p class="lead" id="count"></p></div>
+    <label><span class="note" style="display:block;margin:0 0 6px" data-es="Buscar">Suchen</span><input class="search" id="q" type="search" placeholder="z. B. Perfekt, Wohnen …" data-es-ph="p. ej. Perfekt, Wohnen …"></label>
   </div>
   <div class="chips" id="types"></div>
   <div class="grid" id="list"></div>
-  <p class="note">Die Materialien hier sind noch Beispieleinträge. Echte Materialien folgen.</p>
+  <p class="note" data-es="Por ahora estos materiales son ejemplos. Pronto habrá materiales reales.">Die Materialien hier sind noch Beispieleinträge. Echte Materialien folgen.</p>
 </div></section>
 
 <section class="band" id="apps"><div class="wrap">
-  <h2>Eigene Apps</h2>
-  <p class="lead">Kleine Lernprogramme, die im Browser laufen, am Handy wie am Computer.</p>
+  <h2 data-es="Mis apps">Eigene Apps</h2>
+  <p class="lead" data-es="Pequeños programas de aprendizaje que funcionan en el navegador, en el celular y en la computadora.">Kleine Lernprogramme, die im Browser laufen, am Handy wie am Computer.</p>
   <div class="apps">
     <div class="applist" id="applist"></div>
     <div class="quiz" aria-live="polite">
-      <h3>Kurz probieren: der, die oder das?</h3>
+      <h3 data-es="Prueba rápida: ¿der, die o das?">Kurz probieren: der, die oder das?</h3>
       <div class="word" id="word">Tisch</div>
       <div class="qbtns" id="qbtns"><button data-a="der">der</button><button data-a="die">die</button><button data-a="das">das</button></div>
-      <div class="qfoot"><span id="score">0 von 0 richtig</span><button id="next">Nächstes Wort</button></div>
-      <a class="btn main" href="artikeltrainer/" style="align-self:flex-start">Zum ganzen Artikeltrainer</a>
+      <div class="qfoot"><span id="score">0 von 0 richtig</span><button id="next" data-es="Siguiente palabra">Nächstes Wort</button></div>
+      <a class="btn main" href="artikeltrainer/" style="align-self:flex-start" data-es="Abrir el entrenador de artículos">Zum ganzen Artikeltrainer</a>
     </div>
   </div>
 </div></section>
 
 <section class="band soft" id="ueber"><div class="wrap about">
   <div>
-    <div class="me"><div class="photo" aria-hidden="true">GS</div><div><h2>Gerold Stadlober</h2><p class="lead" style="margin-top:8px">Deutschlehrer aus Österreich</p></div></div>
-    <p style="margin-top:22px">Hallo! Auf Deutsch-Gym findest du Materialien und Apps aus meinem Unterricht. Hier kannst du üben, wiederholen und dich auf Prüfungen vorbereiten, in deinem eigenen Tempo.</p>
+    <div class="me"><div class="photo" aria-hidden="true">GS</div><div><h2>Gerold Stadlober</h2><p class="lead" style="margin-top:8px" data-es="Profesor de alemán de Austria">Deutschlehrer aus Österreich</p></div></div>
+    <p style="margin-top:22px" data-es="¡Hola! En Deutsch-Gym encuentras materiales y apps de mis clases. Aquí puedes practicar, repasar y prepararte para exámenes a tu propio ritmo.">Hallo! Auf Deutsch-Gym findest du Materialien und Apps aus meinem Unterricht. Hier kannst du üben, wiederholen und dich auf Prüfungen vorbereiten, in deinem eigenen Tempo.</p>
   </div>
   <div>
-    <p>Die Materialien entstehen im Unterricht und werden dort erprobt. Sie folgen dem österreichischen Deutsch.</p>
+    <p data-es="Los materiales nacen en clase y se prueban allí. Siguen el alemán de Austria.">Die Materialien entstehen im Unterricht und werden dort erprobt. Sie folgen dem österreichischen Deutsch.</p>
     <div class="facts" style="margin-top:20px">
-      <div class="fact"><b>Niveaus</b><span>A2 bis C1</span></div>
-      <div class="fact"><b>Für wen</b><span>Schülerinnen und Schüler von 10 bis 18 Jahren</span></div>
-      <div class="fact"><b>Kosten</b><span>Frei nutzbar für Unterricht und Selbststudium</span></div>
+      <div class="fact"><b data-es="Niveles">Niveaus</b><span data-es="A2 a C1">A2 bis C1</span></div>
+      <div class="fact"><b data-es="Para quién">Für wen</b><span data-es="Estudiantes de 10 a 18 años">Schülerinnen und Schüler von 10 bis 18 Jahren</span></div>
+      <div class="fact"><b data-es="Costo">Kosten</b><span data-es="Uso libre para clases y estudio individual">Frei nutzbar für Unterricht und Selbststudium</span></div>
     </div>
   </div>
 </div></section>
 
 <section class="band" id="faq"><div class="wrap faqwrap">
-  <div><h2>Preguntas frecuentes</h2><p class="lead">Häufige Fragen von Schülerinnen, Schülern und Eltern</p></div>
+  <div><h2 data-es="Preguntas frecuentes">Häufige Fragen</h2><p class="lead" data-es="Preguntas de estudiantes, madres y padres">Fragen von Schülerinnen, Schülern und Eltern</p></div>
   <div class="faq">
     <details class="q"><summary><span class="es">¿De qué se compone la nota?</span><span class="de">Woraus setzt sich die Note zusammen?</span></summary><div class="ans"><p lang="es">Respuesta en preparación.</p><p lang="de">Antwort folgt.</p></div></details>
     <details class="q"><summary><span class="es">¿Qué hacer en caso de problemas?</span><span class="de">Was tun bei Problemen?</span></summary><div class="ans"><p lang="es">Respuesta en preparación.</p><p lang="de">Antwort folgt.</p></div></details>
@@ -209,53 +222,69 @@ p{margin:0}
 </div></section>
 
 <footer class="band foot" id="kontakt"><div class="wrap">
-  <div><h3>Deutsch-Gym</h3><p style="opacity:.85">Materialien und Apps für Deutschlernende.</p></div>
-  <div><h3>Seiten</h3><a href="#learningview">LearningView</a><a href="#lernweg">Lernweg</a><a href="#materialien">Materialien</a><a href="#apps">Apps</a></div>
-  <div><h3>Kontakt</h3><a href="mailto:gstadlober@gmail.com">gstadlober@gmail.com</a><a href="https://learningview.org" rel="noopener">LearningView</a><a href="#impressum">Impressum</a></div>
-</div><div class="wrap"><div id="impressum" style="margin-top:28px;opacity:.8;font-size:15px"><h3>Impressum</h3><p>Offenlegung gemäß § 25 Mediengesetz: Gerold Stadlober, Medieninhaber und Herausgeber. Kontakt: gstadlober@gmail.com. Private, nicht-kommerzielle Website mit Lernmaterialien für den Deutschunterricht.</p><p style="margin-top:8px">Diese Seite setzt keine Cookies und lädt keine Inhalte von Drittanbietern. Der Artikeltrainer speichert den Lernstand nur lokal in deinem Browser.</p></div><small>Die Materialien auf dieser Seite sind derzeit noch Beispieleinträge.</small></div></footer>
+  <div><h3>Deutsch-Gym</h3><p style="opacity:.85" data-es="Materiales y apps para aprender alemán.">Materialien und Apps für Deutschlernende.</p></div>
+  <div><h3 data-es="Páginas">Seiten</h3><a href="#learningview">LearningView</a><a href="#lernweg" data-es="Ruta">Lernweg</a><a href="#materialien" data-es="Materiales">Materialien</a><a href="#apps">Apps</a></div>
+  <div><h3 data-es="Contacto">Kontakt</h3><a href="mailto:gstadlober@gmail.com">gstadlober@gmail.com</a><a href="https://learningview.org" rel="noopener">LearningView</a><a href="#impressum">Impressum</a></div>
+</div><div class="wrap"><div id="impressum" style="margin-top:28px;opacity:.8;font-size:15px"><h3>Impressum</h3><p data-es="Divulgación según § 25 de la Ley de Medios de Austria: Gerold Stadlober, propietario y editor. Contacto: gstadlober@gmail.com. Sitio web privado y sin fines comerciales con materiales para la clase de alemán.">Offenlegung gemäß § 25 Mediengesetz: Gerold Stadlober, Medieninhaber und Herausgeber. Kontakt: gstadlober@gmail.com. Private, nicht-kommerzielle Website mit Lernmaterialien für den Deutschunterricht.</p><p style="margin-top:8px" data-es="Esta página no usa cookies ni carga contenidos de terceros. El entrenador de artículos guarda tu progreso solo en tu navegador.">Diese Seite setzt keine Cookies und lädt keine Inhalte von Drittanbietern. Der Artikeltrainer speichert den Lernstand nur lokal in deinem Browser.</p></div><small data-es="Por ahora los materiales de esta página son ejemplos.">Die Materialien auf dieser Seite sind derzeit noch Beispieleinträge.</small></div></footer>
 
 <script>
 {
-const levels=[["A2","Grundlagen","Einkaufen, Wege, Vergangenheit"],["B1","Selbstständig","Meinung sagen, Briefe, Arbeit"],["B2","Sicher","Diskussion, Texte, Grammatik vertieft"],["C1","Fortgeschritten","Fachtexte, Stil, Prüfungen"]];
-const types=["Alle","Grammatik","Wortschatz","Lesen","Hören","Schreiben"];
+const levels=[["A2",["Grundlagen","Básico"],["Einkaufen, Wege, Vergangenheit","Compras, direcciones, pasado"]],["B1",["Selbstständig","Independiente"],["Meinung sagen, Briefe, Arbeit","Opinar, cartas, trabajo"]],["B2",["Sicher","Seguro"],["Diskussion, Texte, Grammatik vertieft","Debate, textos, gramática a fondo"]],["C1",["Fortgeschritten","Avanzado"],["Fachtexte, Stil, Prüfungen","Textos técnicos, estilo, exámenes"]]];
+const types={Alle:"Todos",Grammatik:"Gramática",Wortschatz:"Vocabulario",Lesen:"Lectura",Hören:"Comprensión auditiva",Schreiben:"Escritura"};
 const items=[
-["A2","Hören","Im Café bestellen","Kurzer Dialog mit Fragen zum Ankreuzen."],
-["A2","Grammatik","Das Perfekt mit haben und sein","Erklärung, Beispiele und 20 Übungssätze."],
-["A2","Lesen","Ein Wochenende in Wien","Lesetext mit Wortliste und Verständnisfragen."],
-["A2","Wortschatz","Wohnen und Möbel","Vokabelliste mit Artikeln, auch als Quizlet-Set."],
-["B1","Schreiben","Eine Beschwerde schreiben","Musterbrief und Redemittel."],
-["B1","Grammatik","Nebensätze mit weil und obwohl","Satzbau-Puzzle und Übungen."],
-["B1","Hören","Radiobeitrag: Freiwilligenarbeit","Audio mit Arbeitsblatt."],
-["B2","Grammatik","Passiv in allen Zeiten","Übersicht und Umformungsübungen."],
-["B2","Lesen","Kommentar zur Digitalisierung","Text mit Aufgaben im Prüfungsformat."],
-["C1","Schreiben","Erörterung aufbauen","Gliederung, Redemittel und Beispieltext."],
-["C1","Wortschatz","Nomen-Verb-Verbindungen","Liste mit Übungen zum Zuordnen."]];
-const apps=[["#c8102e","dd","Artikeltrainer","der, die oder das: Nomen mit dem richtigen Artikel üben.","artikeltrainer/","Artikeltrainer öffnen"],["#8a8490","+","Weitere Apps","Neue Trainer kommen nach und nach dazu.",null,"Bald verfügbar"]];
+["A2","Hören","Im Café bestellen",["Kurzer Dialog mit Fragen zum Ankreuzen.","Diálogo corto con preguntas para marcar."]],
+["A2","Grammatik","Das Perfekt mit haben und sein",["Erklärung, Beispiele und 20 Übungssätze.","Explicación, ejemplos y 20 oraciones de práctica."]],
+["A2","Lesen","Ein Wochenende in Wien",["Lesetext mit Wortliste und Verständnisfragen.","Texto con lista de palabras y preguntas de comprensión."]],
+["A2","Wortschatz","Wohnen und Möbel",["Vokabelliste mit Artikeln, auch als Quizlet-Set.","Lista de vocabulario con artículos, también en Quizlet."]],
+["B1","Schreiben","Eine Beschwerde schreiben",["Musterbrief und Redemittel.","Carta modelo y expresiones útiles."]],
+["B1","Grammatik","Nebensätze mit weil und obwohl",["Satzbau-Puzzle und Übungen.","Rompecabezas de oraciones y ejercicios."]],
+["B1","Hören","Radiobeitrag: Freiwilligenarbeit",["Audio mit Arbeitsblatt.","Audio con hoja de trabajo."]],
+["B2","Grammatik","Passiv in allen Zeiten",["Übersicht und Umformungsübungen.","Resumen y ejercicios de transformación."]],
+["B2","Lesen","Kommentar zur Digitalisierung",["Text mit Aufgaben im Prüfungsformat.","Texto con tareas en formato de examen."]],
+["C1","Schreiben","Erörterung aufbauen",["Gliederung, Redemittel und Beispieltext.","Estructura, expresiones y texto de ejemplo."]],
+["C1","Wortschatz","Nomen-Verb-Verbindungen",["Liste mit Übungen zum Zuordnen.","Lista con ejercicios para relacionar."]]];
+const apps=[["#c8102e","dd",["Artikeltrainer","Entrenador de artículos"],["der, die oder das: Nomen mit dem richtigen Artikel üben.","der, die o das: practica los sustantivos con el artículo correcto."],"artikeltrainer/",["Artikeltrainer öffnen","Abrir el entrenador"]],["#8a8490","+",["Weitere Apps","Más apps"],["Neue Trainer kommen nach und nach dazu.","Poco a poco habrá nuevos entrenadores."],null,["Bald verfügbar","Muy pronto"]]];
+const T={de:{open:"Öffnen",one:" Material",many:" Materialien",none:"Nichts gefunden",forLv:" für Niveau ",all:" für alle Niveaus",hint:". Probiere ein anderes Niveau oder einen anderen Suchbegriff.",score:(r,t)=>r+" von "+t+" richtig"},
+es:{open:"Abrir",one:" material",many:" materiales",none:"No hay resultados",forLv:" para el nivel ",all:" para todos los niveles",hint:". Prueba otro nivel u otra palabra.",score:(r,t)=>r+" de "+t+" correctas"}};
+let L="de";
+try{L=localStorage.getItem("dg-lang")||((navigator.language||"").toLowerCase().startsWith("es")?"es":"de");}catch(e){}
+const X=v=>Array.isArray(v)?v[L==="es"?1:0]:v;
 let lv=null,ty="Alle";
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const path=$("#path");
-path.innerHTML=levels.map(([k,n,d])=>`<button class="stop" data-l="${k}" aria-pressed="false"><b>${k}</b><strong>${n}</strong><small>${d}</small></button>`).join("");
-$("#types").innerHTML=types.map(t=>`<button class="chip" data-t="${t}" aria-pressed="${t==="Alle"}">${t}</button>`).join("");
-$("#applist").innerHTML=apps.map(([c,i,n,d,h,l])=>`<div class="app"><i style="background:${c}">${i}</i><div><h3>${n}</h3><p>${d}</p>${h?`<a class="alink" href="${h}">${l}</a>`:`<span class="soon">${l}</span>`}</div></div>`).join("");
+function build(){
+  path.innerHTML=levels.map(([k,n,d])=>`<button class="stop" data-l="${k}" aria-pressed="false"><b>${k}</b><strong>${X(n)}</strong><small>${X(d)}</small></button>`).join("");
+  $("#types").innerHTML=Object.keys(types).map(t=>`<button class="chip" data-t="${t}" aria-pressed="false">${L==="es"?types[t]:t}</button>`).join("");
+  $("#applist").innerHTML=apps.map(([c,i,n,d,h,l])=>`<div class="app"><i style="background:${c}">${i}</i><div><h3>${X(n)}</h3><p>${X(d)}</p>${h?`<a class="alink" href="${h}">${X(l)}</a>`:`<span class="soon">${X(l)}</span>`}</div></div>`).join("");
+}
 function render(){
-  const q=$("#q").value.trim().toLowerCase();
-  const f=items.filter(([l,t,n,d])=>(!lv||l===lv)&&(ty==="Alle"||t===ty)&&(!q||(n+" "+d).toLowerCase().includes(q)));
-  $("#list").innerHTML=f.length?f.map(([l,t,n,d])=>`<article class="card"><div class="meta"><span class="tag lv">${l}</span><span class="tag">${t}</span></div><h3>${esc(n)}</h3><p>${esc(d)}</p><a href="#materialien">Öffnen</a></article>`).join(""):"";
-  $("#count").textContent=(f.length?f.length+(f.length===1?" Material":" Materialien"):"Nichts gefunden")+(lv?" für Niveau "+lv:" für alle Niveaus")+(f.length?"":". Probiere ein anderes Niveau oder einen anderen Suchbegriff.");
+  const q=$("#q").value.trim().toLowerCase(),tx=T[L];
+  const f=items.filter(([l,t,n,d])=>(!lv||l===lv)&&(ty==="Alle"||t===ty)&&(!q||(n+" "+d.join(" ")).toLowerCase().includes(q)));
+  $("#list").innerHTML=f.map(([l,t,n,d])=>`<article class="card"><div class="meta"><span class="tag lv">${l}</span><span class="tag">${L==="es"?types[t]:t}</span></div><h3 lang="de">${esc(n)}</h3><p>${esc(X(d))}</p><a href="#materialien">${tx.open}</a></article>`).join("");
+  $("#count").textContent=(f.length?f.length+(f.length===1?tx.one:tx.many):tx.none)+(lv?tx.forLv+lv:tx.all)+(f.length?"":tx.hint);
   path.querySelectorAll(".stop").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===lv));
   document.querySelectorAll(".chip").forEach(b=>b.setAttribute("aria-pressed",b.dataset.t===ty));
 }
+function setLang(l){
+  L=l;document.documentElement.lang=l;
+  try{localStorage.setItem("dg-lang",l);}catch(e){}
+  document.querySelectorAll("[data-es]").forEach(el=>{if(el.dataset.de==null)el.dataset.de=el.textContent;el.textContent=l==="es"?el.dataset.es:el.dataset.de;});
+  const qi=$("#q");if(qi.dataset.dePh==null)qi.dataset.dePh=qi.placeholder;qi.placeholder=l==="es"?qi.dataset.esPh:qi.dataset.dePh;
+  build();render();
+  $("#score").textContent=T[L].score(right,total);
+}
+$("#lang").addEventListener("click",()=>setLang(L==="es"?"de":"es"));
 path.addEventListener("click",e=>{const b=e.target.closest(".stop");if(!b)return;lv=lv===b.dataset.l?null:b.dataset.l;render();$("#materialien").scrollIntoView();});
 $("#types").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;ty=b.dataset.t;render();});
 $("#q").addEventListener("input",render);
-render();
 
 const words=[["Tisch","der"],["Lampe","die"],["Fenster","das"],["Mädchen","das"],["Löffel","der"],["Gabel","die"],["Messer","das"],["Sonne","die"],["Mond","der"],["Brot","das"],["Uhr","die"],["Schlüssel","der"]];
 let wi=0,right=0,total=0,done=false;
+setLang(L);
 const qb=$("#qbtns");
 function showWord(){$("#word").textContent=words[wi][0];done=false;qb.querySelectorAll("button").forEach(b=>b.className="");}
-qb.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||done)return;done=true;total++;const a=words[wi][1];if(b.dataset.a===a)right++;qb.querySelectorAll("button").forEach(x=>{if(x.dataset.a===a)x.className="ok";else if(x===b)x.className="no";});$("#word").textContent=a+" "+words[wi][0];$("#score").textContent=right+" von "+total+" richtig";});
+qb.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||done)return;done=true;total++;const a=words[wi][1];if(b.dataset.a===a)right++;qb.querySelectorAll("button").forEach(x=>{if(x.dataset.a===a)x.className="ok";else if(x===b)x.className="no";});$("#word").textContent=a+" "+words[wi][0];$("#score").textContent=T[L].score(right,total);});
 $("#next").addEventListener("click",()=>{wi=(wi+1)%words.length;showWord();});
 
 const fig=$("#tiles"),svg=fig.querySelector("svg");

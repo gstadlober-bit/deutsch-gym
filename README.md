@@ -4,6 +4,7 @@ Landing Page mit Lernmaterialien und Apps für Schülerinnen und Schüler, die D
 
 - `index.html`: Startseite
 - `artikeltrainer/`: Artikeltrainer (der, die, das)
+- `chunky/`: Chunky, Karteikarten mit spanischen Alltagssätzen und deutscher Übersetzung
 - `fonts/`: lokal gehostete Schriften (keine Verbindung zu Google Fonts)
 
 Veröffentlicht über GitHub Pages.

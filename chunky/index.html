@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chunky</title>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>
+/* VOICE: warm, friendly, a little playful; a study notebook, not a game show.
+   IDEA: a page from a lined exercise book with a red margin, the card is a torn-out index card.
+   PICTURE: the big flip card itself, handwritten phrase in blue ink.
+   COLOUR and TYPE: paper white, ink blue #1d3a8f, margin red #d7263d; Caveat for handwriting, Nunito for UI.
+   LAYOUT: small title, deck tabs, card, buttons; one calm column up to 640px. */
+:root{color-scheme:light dark;
+--bg:light-dark(#fbfaf6,#141a2b);--paper:light-dark(#ffffff,#1c2438);--line:light-dark(#d6e4f2,#2a3552);
+--ink:light-dark(#1d3a8f,#c9d6ff);--text:light-dark(#1b2233,#e9ecf5);--muted:light-dark(#5b6478,#9aa3b8);
+--red:light-dark(#d7263d,#ff6b7d);--ok:light-dark(#1f7a4d,#5fd39a);--soft:light-dark(#eef3fb,#232d47)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 "Atkinson Hyperlegible","Segoe UI",system-ui,sans-serif;overflow-x:clip;
+background-image:repeating-linear-gradient(to bottom,transparent 0 35px,var(--line) 35px 36px);}
+body::before{content:"";position:fixed;top:0;bottom:0;left:max(3vw,14px);width:2px;background:var(--red);opacity:.55;pointer-events:none}
+.wrap{max-width:640px;margin:0 auto;padding:20px max(4vw,28px) 48px}
+h1{font:700 clamp(36px,8vw,48px)/1.05 "Bricolage Grotesque","Segoe UI",system-ui,sans-serif;color:var(--red);margin:4px 0 2px;text-wrap:balance}
+.sub{color:var(--muted);margin:0 0 16px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button,select,input{font:inherit;color:inherit}
+.btn{min-height:44px;padding:8px 16px;border-radius:12px;border:2px solid var(--ink);background:var(--paper);color:var(--ink);font-weight:800;cursor:pointer}
+.btn.fill{background:var(--ink);color:var(--paper)}
+.btn.red{border-color:var(--red);color:var(--red)}
+.btn.green{border-color:var(--ok);color:var(--ok)}
+.btn:focus-visible,.card:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.seg{display:inline-flex;border:2px solid var(--ink);border-radius:12px;overflow:hidden}
+.seg button{min-height:40px;padding:6px 14px;border:0;background:var(--paper);color:var(--ink);font-weight:800;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+select{min-height:44px;border-radius:12px;border:2px solid var(--line);background:var(--paper);padding:6px 10px;font-size:16px}
+.bar{height:10px;border-radius:6px;background:var(--soft);overflow:hidden;margin:14px 0 4px}
+.bar i{display:block;height:100%;background:var(--ok);transition:width .4s}
+.small{font-size:14px;color:var(--muted)}
+.stage{perspective:1200px;margin:16px 0}
+.card{position:relative;height:clamp(240px,48vh,320px);cursor:pointer;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.3,.7,.3,1)}
+.card.flip{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:18px;background:var(--paper);
+box-shadow:0 1px 0 var(--line),0 14px 30px -14px rgba(20,30,70,.35);border:1px solid var(--line);
+display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:24px;
+background-image:linear-gradient(to bottom,transparent 52px,var(--red) 52px 54px,transparent 54px),repeating-linear-gradient(to bottom,transparent 0 35px,var(--line) 35px 36px)}
+.back{transform:rotateY(180deg)}
+.lang{position:absolute;top:14px;left:18px;font-size:13px;font-weight:800;color:var(--muted)}
+.say{position:absolute;top:8px;right:10px;min-height:40px;min-width:44px;border:0;background:none;color:var(--ink);font-weight:800;cursor:pointer;font-size:14px}
+.big{font:700 clamp(38px,9vw,56px)/1.05 "Bricolage Grotesque","Segoe UI",system-ui,sans-serif;color:var(--ink);text-wrap:balance}
+.back .big{color:var(--red)}
+.note{margin-top:10px;font-size:15px;color:var(--muted);max-width:34em}
+.hint{text-align:center;color:var(--muted);font-size:14px;margin:-4px 0 10px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.opt{min-height:56px;text-align:left;padding:10px 14px;border-radius:14px;border:2px solid var(--line);background:var(--paper);font-size:17px;font-weight:600;cursor:pointer;color:var(--text)}
+.opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--paper))}
+.opt.wrong{border-color:var(--red);background:color-mix(in srgb,var(--red) 12%,var(--paper))}
+.qcard{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:22px;text-align:center;margin:16px 0}
+.list{list-style:none;padding:0;margin:8px 0}
+.list li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.es{font-weight:800;color:var(--ink)}
+.dot{width:12px;height:12px;border-radius:50%;background:var(--line)}
+.dot.k{background:var(--ok)}
+form.add{display:grid;gap:8px;margin-top:10px}
+form.add input{min-height:44px;border-radius:12px;border:2px solid var(--line);background:var(--paper);padding:8px 12px;font-size:16px}
+details{margin-top:24px;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:12px 16px}
+summary{cursor:pointer;font-weight:800;color:var(--ink);min-height:32px}
+.del{border:0;background:none;color:var(--red);cursor:pointer;min-height:36px;font-weight:800}
+.sheet h2{font:700 30px/1.1 "Bricolage Grotesque","Segoe UI",system-ui,sans-serif;color:var(--red);margin:22px 0 2px}.nt{display:block;font-size:13px;color:var(--muted)}.de{font-weight:600}
+.done{text-align:center;padding:30px 10px}
+@media(max-width:520px){.grid2{grid-template-columns:minmax(0,1fr)}.list li{grid-template-columns:minmax(0,1fr) auto}.list li .de{grid-column:1}}
+@media(prefers-reduced-motion:reduce){.card,.bar i{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="small" style="margin:0"><a href="../" style="color:var(--muted)">← Deutsch-Gym</a></p>
+  <h1>Chunky</h1>
+  <p class="sub">Aprende alemán · Deutsch lernen. Primero español, luego alemán. Zuerst Spanisch, dann Deutsch.</p>
+
+  <div class="row">
+    <select id="deck" aria-label="Lista de vocabulario"></select>
+    <div class="seg" role="group" aria-label="Modo">
+      <button id="mCards" aria-pressed="true">Tarjetas</button><button id="mQuiz" aria-pressed="false">Quiz</button><button id="mList" aria-pressed="false">Lista</button><button id="mAll" aria-pressed="false">Resumen</button>
+    </div>
+  </div>
+  <div class="row" style="margin-top:8px">
+    <div class="seg" role="group" aria-label="Richtung">
+      <button id="dEs" aria-pressed="true">ES → DE</button><button id="dDe" aria-pressed="false">DE → ES</button>
+    </div>
+    <label class="small"><input type="checkbox" id="onlyNew"> solo las que no sé · nur ungelernte</label>
+  </div>
+
+  <div class="bar"><i id="prog" style="width:0%"></i></div>
+  <div class="small" id="progTxt"></div>
+
+  <main id="view"></main>
+
+  <details>
+    <summary>Añadir palabras propias · Eigene Vokabeln</summary>
+    <form class="add" id="addForm">
+      <input id="aEs" placeholder="Español, p. ej. Buenos días" required>
+      <input id="aDe" placeholder="Deutsch, z. B. Guten Tag" required>
+      <input id="aNote" placeholder="Nota (opcional) · Notiz">
+      <button class="btn fill" type="submit">Guardar en «Mis palabras»</button>
+    </form>
+  </details>
+  <p class="small" style="margin-top:18px">Tu progreso se guarda solo en este navegador. Dein Fortschritt bleibt nur in diesem Browser gespeichert.</p>
+</div>
+
+<script>
+{
+const DECKS=[
+ {id:'carino',name:'Cariño · Zuneigung',cards:[
+  {id:'c1',es:'Eres lindo / Eres linda',de:'Du bist süß',note:'lindo zu einem Mann, linda zu einer Frau. En alemán no cambia.'},
+  {id:'c2',es:'Eres hermoso / Eres hermosa',de:'Du bist wunderschön',note:'„schön“ = bonito, „wunderschön“ = precioso.'},
+  {id:'c3',es:'Me gustas',de:'Ich mag dich',note:'También: „Du gefällst mir.“'},
+  {id:'c4',es:'Te extraño',de:'Ich vermisse dich',note:'En España también: „Te echo de menos.“'},
+  {id:'c5',es:'Te quiero / Te amo',de:'Ich liebe dich',note:'Más suave, entre amigos y familia: „Ich hab dich lieb.“'},
+  {id:'c6',es:'Ven aquí',de:'Komm her',note:'Más amable: „Komm mal her.“'},
+  {id:'c7',es:'Quédate conmigo',de:'Bleib bei mir'},
+  {id:'c8',es:'No te vayas',de:'Geh nicht',note:'También: „Geh nicht weg.“'},
+  {id:'c9',es:'Llámame',de:'Ruf mich an',note:'„anrufen“ es un verbo separable: ruf … an.'}
+ ]},
+ {id:'pideme',name:'Pídeme · Bitten',cards:[
+  {id:'b1',es:'Mírame',de:'Schau mich an',note:'„anschauen“ es separable. En Alemania también: „Sieh mich an.“'},
+  {id:'b2',es:'Escúchame',de:'Hör mir zu',note:'„zuhören“ va con dativo: mir, no mich.'},
+  {id:'b3',es:'Ayúdame',de:'Hilf mir',note:'„helfen“ va con dativo: mir.'},
+  {id:'b4',es:'Llámame',de:'Ruf mich an',note:'„anrufen“ va con acusativo: mich.'},
+  {id:'b5',es:'Dime',de:'Sag mir',note:'Para contar algo largo: „Erzähl mir.“'},
+  {id:'b6',es:'Sígueme',de:'Folge mir',note:'„folgen“ va con dativo. Coloquial: „Komm mit.“'},
+  {id:'b7',es:'Muéstrame',de:'Zeig mir',note:'En España también: „Enséñame.“'},
+  {id:'b8',es:'Tráeme',de:'Bring mir',note:'Ejemplo: „Bring mir Wasser.“'},
+  {id:'b9',es:'Dame',de:'Gib mir',note:'Ejemplo: „Gib mir das Buch.“'},
+  {id:'b10',es:'Enséñame',de:'Bring mir bei',note:'„beibringen“ = enseñar (separable). Ejemplo: „Bring mir Deutsch bei.“'},
+  {id:'b11',es:'Espérame',de:'Warte auf mich',note:'„warten auf“ + acusativo: mich.'},
+  {id:'b12',es:'Perdóname',de:'Verzeih mir',note:'También: „Entschuldige.“'}
+ ]},
+ {id:'estaba',name:'Estaba… · Ich war…',cards:[
+  {id:'e1',es:'Estaba ocupado / ocupada',de:'Ich war beschäftigt',note:'Coloquial: „Ich hatte keine Zeit.“ En alemán no cambia para hombre o mujer.'},
+  {id:'e2',es:'Llegué tarde',de:'Ich war zu spät',note:'También: „Ich war spät dran.“'},
+  {id:'e3',es:'Estaba cansado / cansada',de:'Ich war müde'},
+  {id:'e4',es:'Estaba enfermo / enferma',de:'Ich war krank'},
+  {id:'e5',es:'Estuve allí',de:'Ich war dort',note:'Coloquial: „Ich war da.“'},
+  {id:'e6',es:'Estaba equivocado / equivocada',de:'Ich lag falsch',note:'También: „Ich hatte unrecht.“ Literal: yo estaba tumbado mal.'},
+  {id:'e7',es:'Estaba listo / lista',de:'Ich war bereit',note:'Si es «terminado»: „Ich war fertig.“'},
+  {id:'e8',es:'Estaba solo / sola',de:'Ich war allein'},
+  {id:'e9',es:'Estaba feliz',de:'Ich war glücklich',note:'„war“ sirve para «estaba», «estuve» y «era».'}
+ ]},
+ {id:'expresiones',name:'¡Expresiones! · Ausrufe',cards:[
+  {id:'x1',es:'¡Dios mío, mírame!',de:'Oh mein Gott, schau mich an!'},
+  {id:'x2',es:'Te ves hermoso / hermosa',de:'Du siehst wunderschön aus',note:'„aussehen“ es separable: siehst … aus. En España también: «Estás guapísimo/a».'},
+  {id:'x3',es:'¡Qué pena!',de:'Wie schade!',note:'Más corto: „Schade!“ También: «¡Qué lástima!».'},
+  {id:'x4',es:'¡Qué desastre!',de:'Was für ein Chaos!',note:'También: «¡Qué lío!». Coloquial en alemán: „So ein Durcheinander!“'},
+  {id:'x5',es:'Me tengo que ir',de:'Ich muss los',note:'También: „Ich muss gehen.“'},
+  {id:'x6',es:'Vete ya',de:'Geh jetzt',note:'Más fuerte: „Geh sofort!“'},
+  {id:'x7',es:'Espera aquí',de:'Warte hier'},
+  {id:'x8',es:'Dios te bendiga',de:'Gott segne dich',note:'Si alguien estornuda, en alemán se dice „Gesundheit!“'}
+ ]},
+ {id:'comosedice',name:'¿Cómo se dice? · Wie sagt man?',cards:[
+  {id:'d1',es:'Para mí',de:'Für mich'},
+  {id:'d2',es:'Para ti',de:'Für dich',note:'Formal (usted): „Für Sie.“'},
+  {id:'d3',es:'Nunca',de:'Nie',note:'También: „Niemals.“'},
+  {id:'d4',es:'Por favor',de:'Bitte',note:'„Bitte“ también significa «de nada».'},
+  {id:'d5',es:'Gracias',de:'Danke',note:'Más: „Vielen Dank!“ Respuesta: „Bitte!“ o „Gern geschehen!“'},
+  {id:'d6',es:'Lo siento',de:'Es tut mir leid',note:'Más corto: „Entschuldigung.“'},
+  {id:'d7',es:'Adiós',de:'Tschüss',note:'Formal: „Auf Wiedersehen.“ En Austria también: „Servus“ o „Baba“.'},
+  {id:'d8',es:'Cuídate',de:'Pass auf dich auf',note:'También: „Mach’s gut!“'}
+ ]},
+ {id:'ordenes',name:'Órdenes · Aufforderungen',cards:[
+  {id:'o1',es:'Siéntate',de:'Setz dich',note:'Formal (usted): „Setzen Sie sich.“'},
+  {id:'o2',es:'Levántate',de:'Steh auf',note:'„aufstehen“ es separable: steh … auf.'},
+  {id:'o3',es:'Vete',de:'Geh raus',note:'Muy brusco: „Raus!“'},
+  {id:'o4',es:'¡Cállate!',de:'Halt den Mund!',note:'Más suave: „Sei still!“ o „Sei leise!“'},
+  {id:'o5',es:'Olvídalo',de:'Vergiss es'},
+  {id:'o6',es:'Ábrelo',de:'Mach es auf',note:'También: „Öffne es.“'},
+  {id:'o7',es:'Mírame',de:'Schau mich an'},
+  {id:'o8',es:'Escúchame',de:'Hör mir zu'},
+  {id:'o9',es:'Sé amable',de:'Sei nett',note:'También: „Sei freundlich.“'}
+ ]},
+ {id:'cosas',name:'Con las cosas · Mit Dingen',cards:[
+  {id:'h1',es:'Recógelo',de:'Heb es auf',note:'„aufheben“ es separable: heb … auf.'},
+  {id:'h2',es:'Déjalo',de:'Leg es hin',note:'Objeto plano: „legen“. Objeto de pie (botella): „Stell es hin.“'},
+  {id:'h3',es:'Mételo',de:'Steck es rein'},
+  {id:'h4',es:'Guárdalo',de:'Räum es weg',note:'„wegräumen“ = guardar, ordenar.'},
+  {id:'h5',es:'Ponlo aquí',de:'Leg es hierher',note:'Más simple: „Leg es hier hin.“'},
+  {id:'h6',es:'Ponlo allí',de:'Leg es dorthin',note:'Más simple: „Leg es da hin.“'},
+  {id:'h7',es:'Vuelve a ponerlo',de:'Leg es zurück'},
+  {id:'h8',es:'Sácalo',de:'Nimm es heraus',note:'Coloquial: „Hol es raus.“'}
+ ]},
+ {id:'utiles',name:'Frases útiles · Nützliche Sätze',cards:[
+  {id:'u1',es:'Me olvidé',de:'Ich habe es vergessen',note:'Coloquial: „Hab’s vergessen.“'},
+  {id:'u2',es:'No te preocupes',de:'Mach dir keine Sorgen',note:'Más corto: „Keine Sorge!“'},
+  {id:'u3',es:'A menos que',de:'Es sei denn',note:'Ejemplo: „Ich komme, es sei denn, es regnet.“'},
+  {id:'u4',es:'Déjame adivinar',de:'Lass mich raten'},
+  {id:'u5',es:'Dime',de:'Sag mir',note:'También: „Sag mal …“ para empezar una pregunta.'},
+  {id:'u6',es:'Otra vez',de:'Noch einmal',note:'Coloquial: „Nochmal.“'},
+  {id:'u7',es:'Ten fe',de:'Hab Vertrauen',note:'También: „Glaub daran.“'},
+  {id:'u8',es:'Diviértete',de:'Viel Spaß!',note:'Literal: „Amüsier dich!“'}
+ ]},
+ {id:'donde',name:'¿Dónde? · Wo?',cards:[
+  {id:'w1',es:'En todas partes',de:'Überall'},
+  {id:'w2',es:'En cualquier lugar',de:'Egal wo',note:'También: „Überall, wo du willst.“'},
+  {id:'w3',es:'En algún lugar',de:'Irgendwo'},
+  {id:'w4',es:'En otra parte',de:'Woanders',note:'También: „Anderswo.“'},
+  {id:'w5',es:'En ninguna parte',de:'Nirgendwo',note:'También: „Nirgends.“'},
+  {id:'w6',es:'Por todas partes',de:'Überall',note:'Para enfatizar: „Überall verteilt.“'},
+  {id:'w7',es:'Por aquí',de:'Hier drüben',note:'Indicando el camino: „Hier entlang.“'},
+  {id:'w8',es:'Por ahí',de:'Da drüben',note:'También: „Dort drüben.“'}
+ ]},
+ {id:'cortas',name:'Respuestas cortas · Kurze Antworten',cards:[
+  {id:'r1',es:'No sé',de:'Ich weiß nicht',note:'Coloquial: „Keine Ahnung.“'},
+  {id:'r2',es:'Qué pena',de:'Schade',note:'También: „Wie schade!“'},
+  {id:'r3',es:'No puedo',de:'Ich kann nicht'},
+  {id:'r4',es:'Yo también',de:'Ich auch'},
+  {id:'r5',es:'Yo tampoco',de:'Ich auch nicht'},
+  {id:'r6',es:'Tú primero',de:'Du zuerst',note:'Cortés: „Nach dir.“'},
+  {id:'r7',es:'Ya veo',de:'Verstehe',note:'También: „Ach so.“'},
+  {id:'r8',es:'Qué bien',de:'Wie schön!',note:'También: „Super!“ o „Toll!“'},
+  {id:'r9',es:'De nuevo',de:'Wieder',note:'Con fastidio: „Schon wieder!“ Para repetir: „Noch einmal.“'}
+ ]},
+ {id:'conectores',name:'Conectores · Bindewörter',cards:[
+  {id:'k1',es:'Sin embargo',de:'Jedoch',note:'También: „Trotzdem“ o „Allerdings“.'},
+  {id:'k2',es:'Por lo tanto',de:'Deshalb',note:'Después va el verbo: „Deshalb bleibe ich.“'},
+  {id:'k3',es:'Porque',de:'Weil',note:'¡El verbo va al final! „…, weil ich müde bin.“ Con „denn“ no: „…, denn ich bin müde.“'},
+  {id:'k4',es:'Siempre',de:'Immer'},
+  {id:'k5',es:'Nunca',de:'Nie',note:'También: „Niemals.“'},
+  {id:'k6',es:'Aunque',de:'Obwohl',note:'El verbo va al final: „…, obwohl es regnet.“'},
+  {id:'k7',es:'Por ejemplo',de:'Zum Beispiel',note:'Abreviatura: „z. B.“'},
+  {id:'k8',es:'También',de:'Auch'},
+  {id:'k9',es:'Por cierto',de:'Übrigens'}
+ ]},
+ {id:'nofuiyo',name:'No fui yo · Ich war’s nicht',cards:[
+  {id:'n1',es:'No fui yo',de:'Ich war es nicht',note:'Coloquial: „Ich war’s nicht.“'},
+  {id:'n2',es:'No vi nada',de:'Ich habe nichts gesehen',note:'El participio va al final: habe … gesehen.'},
+  {id:'n3',es:'No dije nada',de:'Ich habe nichts gesagt'},
+  {id:'n4',es:'No hice nada',de:'Ich habe nichts gemacht',note:'También: „Ich habe nichts getan.“'},
+  {id:'n5',es:'No me culpes',de:'Gib mir nicht die Schuld'},
+  {id:'n6',es:'No sé nada',de:'Ich weiß nichts',note:'En alemán no hay doble negación: nichts, no „nicht nichts“.'},
+  {id:'n7',es:'No estaba allí',de:'Ich war nicht dort',note:'Coloquial: „Ich war nicht da.“'},
+  {id:'n8',es:'No quise hacerlo',de:'Das wollte ich nicht',note:'También: „Das war keine Absicht.“'}
+ ]}
+];
+const K='vokabel-es-de-v1';
+let S={known:{},own:[],deck:'carino',dir:'es',mode:'cards',onlyNew:false};
+try{Object.assign(S,JSON.parse(localStorage.getItem(K)||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const allDecks=()=>S.own.length?[...DECKS,{id:'own',name:'Mis palabras · Eigene',cards:S.own}]:DECKS;
+const deck=()=>allDecks().find(d=>d.id===S.deck)||DECKS[0];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const front=c=>S.dir==='es'?c.es:c.de, backT=c=>S.dir==='es'?c.de:c.es;
+const fLang=()=>S.dir==='es'?'Español':'Deutsch', bLang=()=>S.dir==='es'?'Deutsch':'Español';
+
+let queue=[],pos=0,flipped=false,quiz=null;
+
+function speak(text,lang){
+  try{const u=new SpeechSynthesisUtterance(text.replace(/\//g,','));u.lang=lang==='Deutsch'?'de-DE':'es-ES';u.rate=.9;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}
+}
+const canSpeak='speechSynthesis' in window;
+
+function progress(){
+  const cs=deck().cards,k=cs.filter(c=>S.known[c.id]).length;
+  $('prog').style.width=(cs.length?k/cs.length*100:0)+'%';
+  $('progTxt').textContent=`${k} de ${cs.length} aprendidas · ${k} von ${cs.length} gelernt`;
+}
+function build(){
+  let cs=deck().cards;
+  if(S.onlyNew)cs=cs.filter(c=>!S.known[c.id]);
+  queue=shuffle(cs);pos=0;flipped=false;quiz=null;
+}
+function render(){
+  $('deck').innerHTML=allDecks().map(d=>`<option value="${esc(d.id)}"${d.id===S.deck?' selected':''}>${esc(d.name)}</option>`).join('');
+  for(const [b,m] of [['mCards','cards'],['mQuiz','quiz'],['mList','list'],['mAll','all']])$(b).setAttribute('aria-pressed',S.mode===m);
+  $('dEs').setAttribute('aria-pressed',S.dir==='es');$('dDe').setAttribute('aria-pressed',S.dir==='de');
+  $('onlyNew').checked=S.onlyNew;
+  progress();
+  const v=$('view');
+  if(S.mode==='list')return renderList(v);
+  if(S.mode==='all')return renderAll(v);
+  if(!queue.length)return v.innerHTML=`<div class="done"><div class="big">¡Todo aprendido!</div><p class="note">Alles gelernt. Quita el filtro o reinicia el progreso.</p><button class="btn" id="reset">Reiniciar progreso</button></div>`;
+  if(pos>=queue.length)return v.innerHTML=`<div class="done"><div class="big">¡Muy bien!</div><p class="note">Ronde geschafft. ${quiz?`Aciertos · Richtig: ${quiz.right} / ${queue.length}`:''}</p><button class="btn fill" id="again">Otra vez · Nochmal</button></div>`;
+  S.mode==='quiz'?renderQuiz(v):renderCard(v);
+}
+function renderCard(v){
+  const c=queue[pos],sp=canSpeak?'<button class="say" data-say>▶ oír</button>':'';
+  v.innerHTML=`<div class="stage"><div class="card${flipped?' flip':''}" id="card" tabindex="0" role="button" aria-label="Tarjeta, tocar para girar">
+   <div class="face"><span class="lang">${fLang()}</span>${sp}<div class="big">${esc(front(c))}</div></div>
+   <div class="face back"><span class="lang">${bLang()}</span>${sp}<div class="big">${esc(backT(c))}</div>${c.note?`<div class="note">${esc(c.note)}</div>`:''}</div>
+  </div></div>
+  <p class="hint">${pos+1} / ${queue.length} · Toca la tarjeta para girarla · Antippen zum Umdrehen</p>
+  <div class="grid2"><button class="btn red" id="no">✗ Todavía no · Noch nicht</button><button class="btn green" id="yes">✓ Lo sé · Kann ich</button></div>`;
+}
+function renderQuiz(v){
+  const c=queue[pos],pool=allDecks().flatMap(d=>d.cards).filter(x=>x.id!==c.id&&backT(x)!==backT(c));
+  if(!quiz)quiz={right:0};
+  if(quiz.at!==pos){quiz.at=pos;quiz.ans=null;quiz.opts=shuffle([c,...shuffle(pool).slice(0,3)])}
+  v.innerHTML=`<div class="qcard"><div class="small">${fLang()} → ${bLang()} · ${pos+1} / ${queue.length}</div><div class="big" style="margin:8px 0">${esc(front(c))}</div>
+   ${canSpeak?'<button class="btn" data-say style="min-height:36px;padding:4px 12px">▶ oír</button>':''}</div>
+   <div class="grid2">${quiz.opts.map((o,i)=>{let cl='';if(quiz.ans!=null){if(o.id===c.id)cl=' right';else if(i===quiz.ans)cl=' wrong'}return `<button class="opt${cl}" data-opt="${i}"${quiz.ans!=null?' disabled':''}>${esc(backT(o))}</button>`}).join('')}</div>
+   ${quiz.ans!=null?`<p class="note" style="text-align:center">${quiz.opts[quiz.ans].id===c.id?'¡Correcto! Richtig!':'La respuesta: '+esc(backT(c))}${c.note?' · '+esc(c.note):''}</p><div class="row" style="justify-content:center"><button class="btn fill" id="next">Siguiente · Weiter</button></div>`:''}`;
+}
+function renderAll(v){
+  const ds=allDecks(),n=ds.reduce((a,d)=>a+d.cards.length,0);
+  v.innerHTML=`<p class="small" style="margin-top:12px">Resumen de todos los chunks · Übersicht aller Chunks: ${ds.length} chunks, ${n} expresiones.</p>`+ds.map(d=>`<section class="sheet"><h2>${esc(d.name)}</h2><ul class="list">${d.cards.map(c=>`<li><span class="es">${esc(c.es)}</span><span class="de">${esc(c.de)}${c.note?`<span class="nt">${esc(c.note)}</span>`:''}</span><span class="dot${S.known[c.id]?' k':''}"></span></li>`).join('')}</ul></section>`).join('');
+}
+function renderList(v){
+  const cs=deck().cards;
+  v.innerHTML=`<ul class="list">${cs.map(c=>`<li><span class="es">${esc(c.es)}</span><span class="de">${esc(c.de)}</span><span class="row"><span class="dot${S.known[c.id]?' k':''}" title="${S.known[c.id]?'aprendida':'nueva'}"></span>${S.deck==='own'?`<button class="del" data-del="${esc(c.id)}" aria-label="Borrar">Borrar</button>`:''}</span></li>`).join('')}</ul>
+  <button class="btn" id="reset">Reiniciar progreso · Zurücksetzen</button>`;
+}
+
+document.addEventListener('click',e=>{
+  const t=e.target.closest('button,#card');if(!t)return;
+  if(t.hasAttribute('data-say')){e.stopPropagation();const c=queue[pos];const showBack=S.mode==='cards'&&flipped;speak(showBack?backT(c):front(c),showBack?bLang():fLang());return}
+  if(t.id==='card'){flipped=!flipped;t.classList.toggle('flip',flipped);return}
+  if(t.id==='yes'||t.id==='no'){const c=queue[pos];if(t.id==='yes')S.known[c.id]=1;else delete S.known[c.id];save();pos++;flipped=false;return render()}
+  if(t.dataset.opt!=null){const i=+t.dataset.opt,c=queue[pos];quiz.ans=i;if(quiz.opts[i].id===c.id){quiz.right++;S.known[c.id]=1}else delete S.known[c.id];save();return render()}
+  if(t.id==='next'){pos++;return render()}
+  if(t.id==='again'){build();return render()}
+  if(t.id==='reset'){for(const c of deck().cards)delete S.known[c.id];save();build();return render()}
+  if(t.dataset.del){S.own=S.own.filter(c=>c.id!==t.dataset.del);if(!S.own.length)S.deck='carino';save();build();return render()}
+  const modes={mCards:'cards',mQuiz:'quiz',mList:'list',mAll:'all'};
+  if(modes[t.id]){S.mode=modes[t.id];save();build();return render()}
+  if(t.id==='dEs'||t.id==='dDe'){S.dir=t.id==='dEs'?'es':'de';save();build();return render()}
+});
+document.addEventListener('keydown',e=>{
+  if(e.target.matches('input,select'))return;
+  const card=$('card');
+  if(card&&(e.key===' '||e.key==='Enter')&&document.activeElement===card){e.preventDefault();card.click()}
+  if(card&&e.key==='ArrowRight')$('yes').click();
+  if(card&&e.key==='ArrowLeft')$('no').click();
+});
+$('deck').addEventListener('change',e=>{S.deck=e.target.value;save();build();render()});
+$('onlyNew').addEventListener('change',e=>{S.onlyNew=e.target.checked;save();build();render()});
+$('addForm').addEventListener('submit',e=>{
+  e.preventDefault();const es=$('aEs').value.trim(),de=$('aDe').value.trim();if(!es||!de)return;
+  S.own.push({id:'o'+Date.now(),es,de,note:$('aNote').value.trim()});S.deck='own';save();e.target.reset();build();render();
+});
+build();render();
+}
+</script>
+</body>
+</html>

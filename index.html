@@ -96,6 +96,19 @@ p{margin:0}
 .me{display:flex;align-items:center;gap:20px;flex-wrap:wrap}.photo{width:120px;height:120px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font:800 34px Archivo,sans-serif;border:6px solid var(--bg);box-shadow:0 0 0 3px var(--red);flex:none}
 .fact{display:grid;grid-template-columns:120px minmax(0,1fr);gap:12px;padding:14px 0;border-top:1px solid var(--line)}
 .fact b{font-family:Archivo,sans-serif}
+.faqwrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:32px;align-items:start}
+.faq{border-top:1px solid var(--line)}
+.q{border-bottom:1px solid var(--line)}
+.q summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) 28px;column-gap:16px;padding:18px 4px;min-height:44px}
+.q summary::-webkit-details-marker{display:none}
+.q summary::after{content:"";grid-column:2;grid-row:1/3;align-self:center;width:12px;height:12px;border-right:3px solid var(--red);border-bottom:3px solid var(--red);transform:rotate(45deg);transition:transform .2s;justify-self:center}
+.q[open] summary::after{transform:rotate(-135deg)}
+.q summary:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.es{font:700 clamp(20px,2.4vw,24px)/1.2 Archivo,sans-serif;grid-column:1}
+.de{font-size:16px;color:var(--mute);grid-column:1;margin-top:4px}
+.ans{padding:0 4px 20px}
+.ans p[lang=de]{color:var(--mute);font-size:16px;margin-top:6px}
+@media(max-width:860px){.faqwrap{grid-template-columns:minmax(0,1fr)}}
 .foot{background:#1b1a1d;color:#f3f0ee}
 .foot .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
 .foot h3{font-size:17px;margin-bottom:10px}
@@ -111,7 +124,7 @@ p{margin:0}
 <header class="nav"><div class="wrap">
   <a class="logo" href="#start"><span>DG</span>Deutsch-Gym</a>
   <nav aria-label="Hauptnavigation">
-    <a href="#learningview">LearningView</a><a href="#lernweg">Lernweg</a><a href="#materialien">Materialien</a><a href="#apps">Apps</a><a href="#ueber">Über mich</a><a href="#kontakt">Kontakt</a>
+    <a href="#learningview">LearningView</a><a href="#lernweg">Lernweg</a><a href="#materialien">Materialien</a><a href="#apps">Apps</a><a href="#ueber">Über mich</a><a href="#faq">FAQ</a><a href="#kontakt">Kontakt</a>
   </nav>
 </div></header>
 
@@ -179,6 +192,19 @@ p{margin:0}
       <div class="fact"><b>Für wen</b><span>Schülerinnen und Schüler von 10 bis 18 Jahren</span></div>
       <div class="fact"><b>Kosten</b><span>Frei nutzbar für Unterricht und Selbststudium</span></div>
     </div>
+  </div>
+</div></section>
+
+<section class="band" id="faq"><div class="wrap faqwrap">
+  <div><h2>Preguntas frecuentes</h2><p class="lead">Häufige Fragen von Schülerinnen, Schülern und Eltern</p></div>
+  <div class="faq">
+    <details class="q"><summary><span class="es">¿De qué se compone la nota?</span><span class="de">Woraus setzt sich die Note zusammen?</span></summary><div class="ans"><p lang="es">Respuesta en preparación.</p><p lang="de">Antwort folgt.</p></div></details>
+    <details class="q"><summary><span class="es">¿Qué hacer en caso de problemas?</span><span class="de">Was tun bei Problemen?</span></summary><div class="ans"><p lang="es">Respuesta en preparación.</p><p lang="de">Antwort folgt.</p></div></details>
+    <details class="q"><summary><span class="es">¿Qué materiales necesito?</span><span class="de">Welche Unterrichtsmaterialien brauche ich?</span></summary><div class="ans"><p lang="es">Respuesta en preparación.</p><p lang="de">Antwort folgt.</p></div></details>
+    <details class="q"><summary><span class="es">¿Qué certificados de alemán puedes obtener?</span><span class="de">Welche Deutschzertifikate kannst du erwerben?</span></summary><div class="ans"><p lang="es">Respuesta en preparación.</p><p lang="de">Antwort folgt.</p></div></details>
+    <details class="q"><summary><span class="es">¿Cómo puedo apoyar a mi hijo o hija?</span><span class="de">Wie kann ich mein Kind unterstützen?</span></summary><div class="ans"><p lang="es">Respuesta en preparación.</p><p lang="de">Antwort folgt.</p></div></details>
+    <details class="q"><summary><span class="es">Horario de atención</span><span class="de">Sprechstunden</span></summary><div class="ans"><p lang="es">Respuesta en preparación.</p><p lang="de">Antwort folgt.</p></div></details>
+    <details class="q"><summary><span class="es">Fechas importantes</span><span class="de">Termine</span></summary><div class="ans"><p lang="es">Respuesta en preparación.</p><p lang="de">Antwort folgt.</p></div></details>
   </div>
 </div></section>
 

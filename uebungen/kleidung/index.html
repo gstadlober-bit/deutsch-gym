@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kleidung und Accessoires – Übungen | Deutsch-Gym</title>
+<meta name="description" content="Zwei Online-Übungen zum Wortschatz Kleidung und Accessoires: Lückensätze und Verkehrte Welt.">
+<link href="../../fonts/fonts.css" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141215);--ink:light-dark(#1b1a1d,#f3f0ee);--red:light-dark(#c8102e,#a50d26);--red2:light-dark(#9e0c24,#7d0a1d);--soft:light-dark(#f6f1ee,#1f1c20);--line:light-dark(#e4dcd8,#35303a);--mute:light-dark(#5b5560,#b8b0b6);--sun:#ffd23f;--okbg:light-dark(#e1f3e7,#16341f);--badbg:light-dark(#fbe4e2,#3d1a17)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif}
+h1,h2{font-family:Archivo,system-ui,sans-serif;letter-spacing:-.02em;line-height:1.1;margin:0;text-wrap:balance}
+.nav{background:var(--red);color:#fff;padding:10px max(5vw,16px)}
+.nav .in{max-width:860px;margin:0 auto;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.nav a.back{color:#fff;font:700 16px Archivo,sans-serif;text-decoration:none;min-height:44px;display:inline-flex;align-items:center;margin-right:auto}
+.lang{display:inline-flex;border:2px solid #fff;border-radius:8px;overflow:hidden;background:transparent;padding:0;cursor:pointer;font:700 15px Archivo,sans-serif;min-height:40px}
+.lang span{padding:8px 12px;color:#fff}
+.lang span.on{background:#fff;color:var(--red)}
+main{max-width:860px;margin:0 auto;padding:28px max(5vw,16px) 64px}
+h1{font-size:clamp(28px,5vw,42px);font-weight:800}
+.lead{color:var(--mute);margin-top:8px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 6px}
+.tab{min-height:46px;padding:0 18px;border-radius:24px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:700 16px Archivo,sans-serif;cursor:pointer}
+.tab[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tab:focus-visible,.btn:focus-visible,.exo:focus-within{outline:3px solid var(--sun);outline-offset:2px}
+.q{border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:14px;background:var(--bg)}
+.q .n{font:800 17px Archivo,sans-serif;color:var(--red);margin-right:6px}
+.gap{display:inline-block;min-width:4.5em;background:var(--sun);border-radius:4px}
+.exo{display:flex;gap:10px;align-items:center;min-height:46px;padding:8px 12px;border:1.5px solid var(--line);border-radius:8px;cursor:pointer;margin-top:8px}
+.exo:hover{background:var(--soft)}
+.exo input{margin:0;width:18px;height:18px;accent-color:var(--red)}
+.exo.ok{background:var(--okbg);border-color:#1f9d55}
+.exo.bad{background:var(--badbg);border-color:#c8102e}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:22px}
+.btn{min-height:48px;padding:0 22px;border-radius:8px;border:2px solid var(--red);background:var(--red);color:#fff;font:700 16px Archivo,sans-serif;cursor:pointer}
+.btn.sec{background:var(--bg);color:var(--red)}
+.score{font-weight:700}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header class="nav"><div class="in">
+  <a class="back" href="../../#materialien" id="back">← Deutsch-Gym</a>
+  <button class="lang" id="lang" type="button" aria-label="Sprache wechseln / Cambiar idioma"><span data-l="de">DE</span><span data-l="es">ES</span></button>
+</div></header>
+<main>
+  <h1 id="h1">Kleidung und Accessoires</h1>
+  <p class="lead" id="lead"></p>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div id="ex" role="tabpanel" aria-live="polite"></div>
+</main>
+<script>
+{
+const MC1=[
+["Diese Hose ___ mir nicht, sie ist zu klein.","passt",["trägt","reißt","kombiniert"]],
+["Welche ___ haben Sie? – Ich habe Größe 38.","Größe",["Stoff","Loch","Paar"]],
+["In meiner Jacke ist ein ___.","Loch",["Muster","Trend","Schnitt"]],
+["Der ___ des Kleides ist sehr fein und weich.","Stoff",["Ring","Hut","Fleck"]],
+["Ich möchte ein ___ Schuhe kaufen.","Paar",["Loch","Top","Design"]],
+["Die Tasche ist aus ___ Leder, nicht aus Plastik.","echtem",["schmutzigem","zerrissenem","identischem"]],
+["Im Winter ziehe ich einen warmen ___ an.","Mantel",["Rock","Hemd","Top"]],
+["Zum Anzug trägt er ein weißes ___.","Hemd",["Kette","Streifen","Gewebe"]],
+["Das Hemd hat einen ___, ich muss es waschen.","Fleck",["Trend","Design","Paar"]],
+["Das Sofa ist sehr ___, man kann den ganzen Tag darauf sitzen.","bequem",["aufwendig","konventionell","identisch"]],
+["Am Finger trägt sie einen goldenen ___.","Ring",["Hut","Tuch","Schuh"]],
+["Das Kleid ist von ___ Qualität: Stoff und Verarbeitung sind sehr gut.","hochwertiger",["schmutziger","identischer","konventioneller"]]];
+const MC4=[
+["Welcher Satz ist richtig?","Die Schuhe sind kaputt, weil sie ein Loch haben.",["Die Schuhe sind kaputt, weil sie ein Paar haben.","Die Schuhe sind kaputt, weil sie ein Trend haben."]],
+["Welcher Satz ist richtig?","Das Kleid ist zu groß, es passt mir nicht.",["Das Kleid ist zu groß, es passt mir gut.","Das Kleid ist zu groß, es passt mir perfekt."]],
+["Es ist kalt draußen. Welcher Satz ist richtig?","Zuerst ziehe ich die Jacke an, dann gehe ich auf die Straße.",["Zuerst ziehe ich die Jacke aus, dann gehe ich auf die Straße.","Zuerst lege ich die Jacke ab, dann gehe ich auf die Straße."]],
+["Man verschüttet Kaffee auf das Hemd. Dann ist das Hemd …","schmutzig",["sauber","elegant"]],
+["Welcher Satz ist richtig?","Eine Tasche aus Leder ist meistens teurer als eine aus Kunststoff.",["Eine Tasche aus Kunststoff ist aus echtem Leder.","Kunststoff ist ein Muster."]],
+["Welcher Satz ist richtig?","Ein Ring und eine Kette sind Accessoires.",["Ein Rock und eine Hose sind Schmuck.","Ein Hut und ein Schuh sind Stoffe."]],
+["Welcher Satz ist richtig?","Zwei Schuhe sind ein Paar.",["Zwei Schuhe sind ein Loch.","Zwei Schuhe sind ein Fleck."]],
+["Welcher Satz ist richtig?","Ein bequemes Hemd trägt man gern den ganzen Tag.",["Ein bequemes Hemd drückt und kratzt.","Ein bequemes Hemd ist immer schmutzig."]]];
+const EX={
+ luecke:{tab:["1 Lückensätze","1 Frases con huecos"],lead:["Welches Wort passt in die Lücke? Wähle die richtige Antwort.","¿Qué palabra encaja en el hueco? Elige la respuesta correcta."],data:MC1,gap:true},
+ welt:{tab:["2 Verkehrte Welt","2 Mundo al revés"],lead:["Welcher Satz oder welches Wort ist richtig? Wähle die richtige Antwort.","¿Qué frase o palabra es correcta? Elige la respuesta correcta."],data:MC4,gap:false}
+};
+const T={de:{check:"Prüfen",again:"Neu starten",score:(n,t)=>n+" von "+t+" richtig"+(n===t?" – super!":""),back:"← Deutsch-Gym"},
+         es:{check:"Comprobar",again:"Empezar de nuevo",score:(n,t)=>n+" de "+t+" correctas"+(n===t?" – ¡genial!":""),back:"← Deutsch-Gym"}};
+let L="de";
+try{L=localStorage.getItem("dg-lang")||((navigator.language||"").toLowerCase().startsWith("es")?"es":"de");}catch(e){}
+const I=()=>L==="es"?1:0;
+const $=s=>document.querySelector(s);
+const mk=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e};
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+let cur=(location.hash||"").slice(1);if(!EX[cur])cur="luecke";
+function tabs(){
+  const t=$("#tabs");t.textContent="";
+  Object.keys(EX).forEach(k=>{const b=mk("button","tab",EX[k].tab[I()]);b.type="button";b.setAttribute("role","tab");b.setAttribute("aria-selected",k===cur);b.onclick=()=>{cur=k;try{history.replaceState(null,"","#"+k)}catch(e){}tabs();build()};t.appendChild(b)});
+  $("#lead").textContent=EX[cur].lead[I()];
+}
+function build(){
+  const {data,gap}=EX[cur],root=$("#ex");root.textContent="";
+  const qs=[];
+  shuffle(data).forEach((d,i)=>{
+    const [text,right,wrong]=d;
+    const box=mk("div","q"),line=mk("div");
+    line.appendChild(mk("span","n",(i+1)+"."));
+    if(gap){const [a,b]=text.split("___");line.append(a);line.appendChild(mk("span","gap"," "));line.append(b||"")}else line.append(text);
+    box.appendChild(line);
+    const labels=[];
+    shuffle([right,...wrong]).forEach(o=>{
+      const l=mk("label","exo"),r=document.createElement("input");r.type="radio";r.name=cur+i;r.value=o;
+      l.append(r,mk("span","",o));box.appendChild(l);labels.push([l,r,o]);
+    });
+    root.appendChild(box);qs.push({labels,right});
+  });
+  const bar=mk("div","bar"),chk=mk("button","btn",T[L].check),rs=mk("button","btn sec",T[L].again),sc=mk("span","score");
+  chk.type=rs.type="button";bar.append(chk,rs,sc);root.appendChild(bar);
+  chk.onclick=()=>{let n=0;qs.forEach(q=>{const answered=q.labels.some(x=>x[1].checked);
+    q.labels.forEach(([l,r,o])=>{l.classList.remove("ok","bad");
+      if(o===q.right){if(r.checked)n++;if(answered)l.classList.add("ok")}
+      else if(r.checked)l.classList.add("bad")})});
+    sc.textContent=T[L].score(n,qs.length)};
+  rs.onclick=()=>{build();window.scrollTo({top:0})};
+}
+function setLang(l){
+  L=l;document.documentElement.lang=l;
+  try{localStorage.setItem("dg-lang",l)}catch(e){}
+  document.querySelectorAll(".lang span").forEach(s=>s.classList.toggle("on",s.dataset.l===l));
+  document.title=(l==="es"?"Ropa y accesorios – ejercicios":"Kleidung und Accessoires – Übungen")+" | Deutsch-Gym";
+  $("#h1").textContent=l==="es"?"Ropa y accesorios":"Kleidung und Accessoires";
+  tabs();build();
+}
+$("#lang").addEventListener("click",()=>setLang(L==="es"?"de":"es"));
+window.addEventListener("hashchange",()=>{const k=(location.hash||"").slice(1);if(EX[k]&&k!==cur){cur=k;tabs();build()}});
+setLang(L);
+}
+</script>
+</body>
+</html>

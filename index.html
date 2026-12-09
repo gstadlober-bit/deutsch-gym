@@ -73,6 +73,7 @@ p{margin:0}
 .card p{color:var(--mute);font-size:16px}
 .card a{margin-top:auto;font-weight:700;color:var(--red);text-decoration:none}
 .card a:hover{text-decoration:underline}
+.links{margin-top:auto;display:flex;flex-wrap:wrap;gap:6px 18px}.links a{margin-top:0}
 .empty{padding:32px;text-align:center;color:var(--mute);border:1.5px dashed var(--line);border-radius:12px;margin-top:24px}
 .note{font-size:14px;color:var(--mute);margin-top:14px}
 .apps{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-top:28px;align-items:stretch}
@@ -176,7 +177,7 @@ html[lang=de] .ans p[lang=de]{order:-1}
   </div>
   <div class="chips" id="types"></div>
   <div class="grid" id="list"></div>
-  <p class="note" data-es="Por ahora estos materiales son ejemplos. Pronto habrá materiales reales.">Die Materialien hier sind noch Beispieleinträge. Echte Materialien folgen.</p>
+  <p class="note" data-es="Los ejercicios y las tarjetas de «Kleidung und Accessoires» ya funcionan. Los demás materiales son ejemplos.">Die Übungen und Lernkarten zu „Kleidung und Accessoires“ funktionieren schon. Alle anderen Materialien sind noch Beispieleinträge.</p>
 </div></section>
 
 <section class="band" id="apps"><div class="wrap">
@@ -226,13 +227,17 @@ html[lang=de] .ans p[lang=de]{order:-1}
   <div><h3>Deutsch-Gym</h3><p style="opacity:.85" data-es="Materiales y apps para aprender alemán.">Materialien und Apps für Deutschlernende.</p></div>
   <div><h3 data-es="Páginas">Seiten</h3><a href="#learningview">LearningView</a><a href="#lernweg" data-es="Ruta">Lernweg</a><a href="#materialien" data-es="Materiales">Materialien</a><a href="#apps">Apps</a></div>
   <div><h3 data-es="Contacto">Kontakt</h3><a href="mailto:gstadlober@gmail.com">gstadlober@gmail.com</a><a href="https://learningview.org" rel="noopener">LearningView</a><a href="#impressum">Impressum</a></div>
-</div><div class="wrap"><div id="impressum" style="margin-top:28px;opacity:.8;font-size:15px"><h3>Impressum</h3><p data-es="Divulgación según § 25 de la Ley de Medios de Austria: Gerold Stadlober, propietario y editor. Contacto: gstadlober@gmail.com. Sitio web privado y sin fines comerciales con materiales para la clase de alemán.">Offenlegung gemäß § 25 Mediengesetz: Gerold Stadlober, Medieninhaber und Herausgeber. Kontakt: gstadlober@gmail.com. Private, nicht-kommerzielle Website mit Lernmaterialien für den Deutschunterricht.</p><p style="margin-top:8px" data-es="Esta página no usa cookies ni carga contenidos de terceros. El entrenador de artículos y Chunky guardan tu progreso solo en tu navegador.">Diese Seite setzt keine Cookies und lädt keine Inhalte von Drittanbietern. Der Artikeltrainer und Chunky speichern den Lernstand nur lokal in deinem Browser.</p></div><small data-es="Por ahora los materiales de esta página son ejemplos.">Die Materialien auf dieser Seite sind derzeit noch Beispieleinträge.</small></div></footer>
+</div><div class="wrap"><div id="impressum" style="margin-top:28px;opacity:.8;font-size:15px"><h3>Impressum</h3><p data-es="Divulgación según § 25 de la Ley de Medios de Austria: Gerold Stadlober, propietario y editor. Contacto: gstadlober@gmail.com. Sitio web privado y sin fines comerciales con materiales para la clase de alemán.">Offenlegung gemäß § 25 Mediengesetz: Gerold Stadlober, Medieninhaber und Herausgeber. Kontakt: gstadlober@gmail.com. Private, nicht-kommerzielle Website mit Lernmaterialien für den Deutschunterricht.</p><p style="margin-top:8px" data-es="Esta página no usa cookies ni carga contenidos de terceros. El entrenador de artículos y Chunky guardan tu progreso solo en tu navegador.">Diese Seite setzt keine Cookies und lädt keine Inhalte von Drittanbietern. Der Artikeltrainer und Chunky speichern den Lernstand nur lokal in deinem Browser.</p></div><small data-es="Los materiales de «Kleidung und Accessoires» ya están disponibles; los demás son ejemplos.">Die Materialien zu „Kleidung und Accessoires“ sind schon verfügbar, alle anderen sind noch Beispieleinträge.</small></div></footer>
 
 <script>
 {
 const levels=[["A2",["Grundlagen","Básico"],["Einkaufen, Wege, Vergangenheit","Compras, direcciones, pasado"]],["B1",["Selbstständig","Independiente"],["Meinung sagen, Briefe, Arbeit","Opinar, cartas, trabajo"]],["B2",["Sicher","Seguro"],["Diskussion, Texte, Grammatik vertieft","Debate, textos, gramática a fondo"]],["C1",["Fortgeschritten","Avanzado"],["Fachtexte, Stil, Prüfungen","Textos técnicos, estilo, exámenes"]]];
 const types={Alle:"Todos",Grammatik:"Gramática",Wortschatz:"Vocabulario",Lesen:"Lectura",Hören:"Comprensión auditiva",Schreiben:"Escritura"};
+const QZ=[["Grundwortschatz","Vocabulario básico","https://quizlet.com/at/1237595212/es-gw-einkaufen-kleidung-und-accessoires-flash-cards/?i=dr29&x=1jqt"],["Aufbauwortschatz","Vocabulario avanzado","https://quizlet.com/at/1237596040/es-aw-einkaufen-kleidung-und-accessoires-flash-cards/?i=dr29&x=1jqt"]];
 const items=[
+["B1","Wortschatz","Kleidung und Accessoires: Lückensätze",["12 Sätze mit Auswahlantworten, direkt im Browser, mit Auswertung.","12 frases con respuestas para elegir, directamente en el navegador y con evaluación."],"uebungen/kleidung/#luecke"],
+["B1","Wortschatz","Kleidung und Accessoires: Verkehrte Welt",["8 Fragen: Welcher Satz ist richtig? Mit Auswertung.","8 preguntas: ¿qué frase es correcta? Con evaluación."],"uebungen/kleidung/#welt"],
+["B1","Wortschatz","Quizlet: Kleidung und Accessoires",["Lernkarten zum Wortschatz, getrennt nach Grund- und Aufbauwortschatz. Öffnet Quizlet.","Tarjetas de vocabulario, separadas en básico y avanzado. Se abre Quizlet."],QZ],
 ["A2","Hören","Im Café bestellen",["Kurzer Dialog mit Fragen zum Ankreuzen.","Diálogo corto con preguntas para marcar."]],
 ["A2","Grammatik","Das Perfekt mit haben und sein",["Erklärung, Beispiele und 20 Übungssätze.","Explicación, ejemplos y 20 oraciones de práctica."]],
 ["A2","Lesen","Ein Wochenende in Wien",["Lesetext mit Wortliste und Verständnisfragen.","Texto con lista de palabras y preguntas de comprensión."]],
@@ -261,8 +266,8 @@ function build(){
 }
 function render(){
   const q=$("#q").value.trim().toLowerCase(),tx=T[L];
-  const f=items.filter(([l,t,n,d])=>(!lv||l===lv)&&(ty==="Alle"||t===ty)&&(!q||(n+" "+d.join(" ")).toLowerCase().includes(q)));
-  $("#list").innerHTML=f.map(([l,t,n,d])=>`<article class="card"><div class="meta"><span class="tag lv">${l}</span><span class="tag">${L==="es"?types[t]:t}</span></div><h3 lang="de">${esc(n)}</h3><p>${esc(X(d))}</p><a href="#materialien">${tx.open}</a></article>`).join("");
+  const f=items.filter(([l,t,n,d,x])=>(!lv||l===lv)&&(ty==="Alle"||t===ty)&&(!q||(n+" "+d.join(" ")).toLowerCase().includes(q)));
+  $("#list").innerHTML=f.map(([l,t,n,d,x])=>`<article class="card"><div class="meta"><span class="tag lv">${l}</span><span class="tag">${L==="es"?types[t]:t}</span></div><h3 lang="de">${esc(n)}</h3><p>${esc(X(d))}</p>${Array.isArray(x)?`<div class="links">${x.map(([a,b,u])=>`<a href="${u}" target="_blank" rel="noopener">${L==="es"?b:a} →</a>`).join("")}</div>`:`<a href="${x||"#materialien"}">${tx.open}</a>`}</article>`).join("");
   $("#count").textContent=(f.length?f.length+(f.length===1?tx.one:tx.many):tx.none)+(lv?tx.forLv+lv:tx.all)+(f.length?"":tx.hint);
   path.querySelectorAll(".stop").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===lv));
   document.querySelectorAll(".chip").forEach(b=>b.setAttribute("aria-pressed",b.dataset.t===ty));

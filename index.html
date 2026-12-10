@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Deutsch-Gym</title>
-<meta name="claude:search" content="Landing Page Deutsch-Gym für Schülerinnen und Schüler, die Deutsch lernen, mit Lernweg von A2 bis C1, filterbaren Lernmaterialien, eigenen Lern-Apps und einem kleinen Artikel-Quiz (der, die, das). Rot-weiß-rotes Design mit großen Buchstabenkacheln. Ähnlich einer Lehrer-Website oder einem Sprachlern-Portal.">
+<meta name="claude:search" content="Landing Page Deutsch-Gym für Schülerinnen und Schüler, die Deutsch lernen, mit Lernweg von A1 bis C1, filterbaren Lernmaterialien, eigenen Lern-Apps und einem kleinen Artikel-Quiz (der, die, das). Rot-weiß-rotes Design mit großen Buchstabenkacheln. Ähnlich einer Lehrer-Website oder einem Sprachlern-Portal.">
 <link href="fonts/fonts.css" rel="stylesheet">
-<meta name="description" content="Deutsch-Gym: Übungen, Materialien und Apps für Schülerinnen und Schüler, die Deutsch lernen (A2 bis C1).">
+<meta name="description" content="Deutsch-Gym: Übungen, Materialien und Apps für Schülerinnen und Schüler, die Deutsch lernen (A1 bis C1).">
 <style>
 /* VOICE everyday learning, warm and clear
    IDEA a classroom letter-tile set on a red-white-red Austrian ground
@@ -49,9 +49,9 @@ p{margin:0}
 @keyframes drop{from{transform:translateY(-40px);opacity:0}}
 .stripe{height:14px;background:linear-gradient(var(--bg),var(--bg)) 0 50%/100% 33% no-repeat,var(--red)}
 .lead{color:var(--mute);max-width:60ch;margin-top:12px}
-.path{margin-top:32px;position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.path::before{content:"";position:absolute;left:12.5%;right:12.5%;top:34px;height:8px;background:var(--red);border-radius:4px}
-.stop{position:relative;background:none;border:0;color:inherit;font:inherit;cursor:pointer;text-align:center;padding:0 4px 8px;border-radius:10px}
+.path{margin-top:32px;position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.path::before{content:"";position:absolute;left:10%;right:10%;top:34px;height:8px;background:var(--red);border-radius:4px}
+.stop{position:relative;align-self:start;background:none;border:0;color:inherit;font:inherit;cursor:pointer;text-align:center;padding:0 4px 8px;border-radius:10px}
 .stop b{display:grid;place-items:center;width:76px;height:76px;margin:0 auto 12px;border-radius:50%;background:var(--bg);border:8px solid var(--red);font:800 22px Archivo,sans-serif;position:relative}
 .stop[aria-pressed=true] b{background:var(--red);color:#fff;border-color:var(--sun)}
 .stop strong{display:block;font-family:Archivo,sans-serif}
@@ -146,7 +146,7 @@ html[lang=de] .ans p[lang=de]{order:-1}
 <section class="band hero" id="start"><div class="wrap">
   <div>
     <h1 data-es="Entrena tu alemán, paso a paso">Deutsch trainieren, Schritt für Schritt</h1>
-    <p data-es="Ejercicios, materiales y apps para estudiantes de 10 a 18 años, del nivel A2 al C1. Gratis, ordenados por nivel y directamente en el navegador.">Übungen, Materialien und Apps für Schülerinnen und Schüler von 10 bis 18 Jahren, von A2 bis C1. Kostenlos, nach Niveau geordnet und direkt im Browser.</p>
+    <p data-es="Ejercicios, materiales y apps para estudiantes de 10 a 18 años, del nivel A1 al C1. Gratis, ordenados por nivel y directamente en el navegador.">Übungen, Materialien und Apps für Schülerinnen und Schüler von 10 bis 18 Jahren, von A1 bis C1. Kostenlos, nach Niveau geordnet und direkt im Browser.</p>
     <div class="cta">
       <a class="btn main" href="#lernweg" data-es="Encontrar mi nivel">Mein Niveau finden</a>
       <a class="btn" href="#learningview" data-es="Ir a LearningView">Zu LearningView</a>
@@ -203,7 +203,7 @@ html[lang=de] .ans p[lang=de]{order:-1}
   <div>
     <p data-es="Los materiales nacen en clase y se prueban allí. Siguen el alemán de Austria.">Die Materialien entstehen im Unterricht und werden dort erprobt. Sie folgen dem österreichischen Deutsch.</p>
     <div class="facts" style="margin-top:20px">
-      <div class="fact"><b data-es="Niveles">Niveaus</b><span data-es="A2 a C1">A2 bis C1</span></div>
+      <div class="fact"><b data-es="Niveles">Niveaus</b><span data-es="A1 a C1">A1 bis C1</span></div>
       <div class="fact"><b data-es="Para quién">Für wen</b><span data-es="Estudiantes de 10 a 18 años">Schülerinnen und Schüler von 10 bis 18 Jahren</span></div>
       <div class="fact"><b data-es="Costo">Kosten</b><span data-es="Uso libre para clases y estudio individual">Frei nutzbar für Unterricht und Selbststudium</span></div>
     </div>
@@ -231,7 +231,7 @@ html[lang=de] .ans p[lang=de]{order:-1}
 
 <script>
 {
-const levels=[["A2",["Grundlagen","Básico"],["Einkaufen, Wege, Vergangenheit","Compras, direcciones, pasado"]],["B1",["Selbstständig","Independiente"],["Meinung sagen, Briefe, Arbeit","Opinar, cartas, trabajo"]],["B2",["Sicher","Seguro"],["Diskussion, Texte, Grammatik vertieft","Debate, textos, gramática a fondo"]],["C1",["Fortgeschritten","Avanzado"],["Fachtexte, Stil, Prüfungen","Textos técnicos, estilo, exámenes"]]];
+const levels=[["A1",["Einstieg","Inicio"],["Sich vorstellen, Zahlen, Alltag","Presentarse, números, vida diaria"]],["A2",["Grundlagen","Básico"],["Einkaufen, Wege, Vergangenheit","Compras, direcciones, pasado"]],["B1",["Selbstständig","Independiente"],["Meinung sagen, Briefe, Arbeit","Opinar, cartas, trabajo"]],["B2",["Sicher","Seguro"],["Diskussion, Texte, Grammatik vertieft","Debate, textos, gramática a fondo"]],["C1",["Fortgeschritten","Avanzado"],["Fachtexte, Stil, Prüfungen","Textos técnicos, estilo, exámenes"]]];
 const types={Alle:"Todos",Grammatik:"Gramática",Wortschatz:"Vocabulario",Lesen:"Lectura",Hören:"Comprensión auditiva",Schreiben:"Escritura"};
 const QZ=[["Grundwortschatz","Vocabulario básico","https://quizlet.com/at/1237595212/es-gw-einkaufen-kleidung-und-accessoires-flash-cards/?i=dr29&x=1jqt"],["Aufbauwortschatz","Vocabulario avanzado","https://quizlet.com/at/1237596040/es-aw-einkaufen-kleidung-und-accessoires-flash-cards/?i=dr29&x=1jqt"]];
 const items=[

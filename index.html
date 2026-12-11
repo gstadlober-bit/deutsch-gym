@@ -177,7 +177,7 @@ html[lang=de] .ans p[lang=de]{order:-1}
   </div>
   <div class="chips" id="types"></div>
   <div class="grid" id="list"></div>
-  <p class="note" data-es="Los ejercicios y las tarjetas de «Kleidung und Accessoires» ya funcionan. Los demás materiales son ejemplos.">Die Übungen und Lernkarten zu „Kleidung und Accessoires“ funktionieren schon. Alle anderen Materialien sind noch Beispieleinträge.</p>
+  <p class="note" data-es="Los ejercicios de «Persönliches» y los ejercicios y las tarjetas de «Kleidung und Accessoires» ya funcionan. Los demás materiales son ejemplos.">Die Übungen zu „Persönliches“ sowie die Übungen und Lernkarten zu „Kleidung und Accessoires“ funktionieren schon. Alle anderen Materialien sind noch Beispieleinträge.</p>
 </div></section>
 
 <section class="band" id="apps"><div class="wrap">
@@ -235,6 +235,7 @@ const levels=[["A1",["Einstieg","Inicio"],["Sich vorstellen, Zahlen, Alltag","Pr
 const types={Alle:"Todos",Grammatik:"Gramática",Wortschatz:"Vocabulario",Lesen:"Lectura",Hören:"Comprensión auditiva",Schreiben:"Escritura"};
 const QZ=[["Grundwortschatz","Vocabulario básico","https://quizlet.com/at/1237595212/es-gw-einkaufen-kleidung-und-accessoires-flash-cards/?i=dr29&x=1jqt"],["Aufbauwortschatz","Vocabulario avanzado","https://quizlet.com/at/1237596040/es-aw-einkaufen-kleidung-und-accessoires-flash-cards/?i=dr29&x=1jqt"]];
 const items=[
+[["A2","B1"],"Wortschatz","Persönliches: 10 Übungen",["Familie, Charakter, Aussehen, Herkunft, Religion und Freizeit: Lückensätze, Kreuzworträtsel, Wortsuche, Satzpuzzle und mehr. Jeweils als Übung und als Prüfung.","Familia, carácter, aspecto, origen, religión y tiempo libre: huecos, crucigrama, sopa de letras, frases desordenadas y más. Cada uno como ejercicio y como examen."],"uebungen/persoenliches/"],
 ["B1","Wortschatz","Kleidung und Accessoires: Lückensätze",["12 Sätze mit Auswahlantworten, direkt im Browser, mit Auswertung.","12 frases con respuestas para elegir, directamente en el navegador y con evaluación."],"uebungen/kleidung/#luecke"],
 ["B1","Wortschatz","Kleidung und Accessoires: Verkehrte Welt",["8 Fragen: Welcher Satz ist richtig? Mit Auswertung.","8 preguntas: ¿qué frase es correcta? Con evaluación."],"uebungen/kleidung/#welt"],
 ["B1","Wortschatz","Quizlet: Kleidung und Accessoires",["Lernkarten zum Wortschatz, getrennt nach Grund- und Aufbauwortschatz. Öffnet Quizlet.","Tarjetas de vocabulario, separadas en básico y avanzado. Se abre Quizlet."],QZ],
@@ -266,8 +267,8 @@ function build(){
 }
 function render(){
   const q=$("#q").value.trim().toLowerCase(),tx=T[L];
-  const f=items.filter(([l,t,n,d,x])=>(!lv||l===lv)&&(ty==="Alle"||t===ty)&&(!q||(n+" "+d.join(" ")).toLowerCase().includes(q)));
-  $("#list").innerHTML=f.map(([l,t,n,d,x])=>`<article class="card"><div class="meta"><span class="tag lv">${l}</span><span class="tag">${L==="es"?types[t]:t}</span></div><h3 lang="de">${esc(n)}</h3><p>${esc(X(d))}</p>${Array.isArray(x)?`<div class="links">${x.map(([a,b,u])=>`<a href="${u}" target="_blank" rel="noopener">${L==="es"?b:a} →</a>`).join("")}</div>`:`<a href="${x||"#materialien"}">${tx.open}</a>`}</article>`).join("");
+  const f=items.filter(([l,t,n,d,x])=>(!lv||[].concat(l).includes(lv))&&(ty==="Alle"||t===ty)&&(!q||(n+" "+d.join(" ")).toLowerCase().includes(q)));
+  $("#list").innerHTML=f.map(([l,t,n,d,x])=>`<article class="card"><div class="meta"><span class="tag lv">${[].concat(l).join(" · ")}</span><span class="tag">${L==="es"?types[t]:t}</span></div><h3 lang="de">${esc(n)}</h3><p>${esc(X(d))}</p>${Array.isArray(x)?`<div class="links">${x.map(([a,b,u])=>`<a href="${u}" target="_blank" rel="noopener">${L==="es"?b:a} →</a>`).join("")}</div>`:`<a href="${x||"#materialien"}">${tx.open}</a>`}</article>`).join("");
   $("#count").textContent=(f.length?f.length+(f.length===1?tx.one:tx.many):tx.none)+(lv?tx.forLv+lv:tx.all)+(f.length?"":tx.hint);
   path.querySelectorAll(".stop").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===lv));
   document.querySelectorAll(".chip").forEach(b=>b.setAttribute("aria-pressed",b.dataset.t===ty));

@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Übungspakete A1, A2, B1+ | Deutsch-Gym</title>
+<meta name="description" content="Kurze Übungspakete mit je einem Lernziel: Multiple Choice, Hörübungen, Lückentexte, Satzbau, Zuordnen und Sortieren. Niveau A1, A2 und B1+.">
+<link href="../../fonts/fonts.css" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141215);--ink:light-dark(#1b1a1d,#f3f0ee);--red:light-dark(#c8102e,#a50d26);--red2:light-dark(#9e0c24,#7d0a1d);--soft:light-dark(#f6f1ee,#1f1c20);--line:light-dark(#e4dcd8,#35303a);--mute:light-dark(#5b5560,#b8b0b6);--sun:#ffd23f;--okbg:light-dark(#e7f6ec,#163322);--badbg:light-dark(#fdecef,#3a1820);--ok:#1f9d55}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;letter-spacing:-.02em;line-height:1.15;margin:0;text-wrap:balance}
+button{font:inherit;color:inherit}
+.hidden{display:none!important}
+.nav{background:var(--red);color:#fff;padding:10px max(5vw,16px)}
+.nav .in{max-width:960px;margin:0 auto;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.nav a.back{color:#fff;font:700 16px Archivo,sans-serif;text-decoration:none;min-height:44px;display:inline-flex;align-items:center;margin-right:auto}
+.lang{display:inline-flex;border:2px solid #fff;border-radius:8px;overflow:hidden;background:transparent;padding:0;cursor:pointer;font:700 15px Archivo,sans-serif;min-height:40px}
+.lang span{padding:8px 12px;color:#fff}
+.lang span.on{background:#fff;color:var(--red)}
+main{max-width:960px;margin:0 auto;padding:28px max(5vw,16px) 64px}
+h1{font-size:clamp(28px,5vw,42px);font-weight:800}
+.lead{color:var(--mute);margin-top:8px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 14px}
+.tab{min-height:46px;padding:0 18px;border-radius:24px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:700 16px Archivo,sans-serif;cursor:pointer}
+.tab[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.count{color:var(--mute);font-size:15px;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.pk{display:flex;flex-direction:column;gap:6px;text-align:left;border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--bg);cursor:pointer;position:relative}
+.pk:hover{border-color:var(--red)}
+.pk .no{font:800 13px Archivo,sans-serif;color:var(--red);text-transform:uppercase;letter-spacing:.04em}
+.pk h3{font-size:18px}
+.pk .th{color:var(--mute);font-size:15px}
+.pk .st{color:#e0a400;font-size:16px;letter-spacing:2px;min-height:20px}
+.pk.done{background:var(--soft)}
+.pk.done::after{content:"✓";position:absolute;top:10px;right:14px;font:800 18px Archivo,sans-serif;color:var(--ok)}
+/* Paketansicht */
+.top{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
+.btn{min-height:48px;padding:0 22px;border-radius:8px;border:2px solid var(--red);background:var(--red);color:#fff;font:700 16px Archivo,sans-serif;cursor:pointer}
+.btn.sec{background:var(--bg);color:var(--red)}
+.btn:disabled{opacity:.5;cursor:default}
+.kicker{font:800 14px Archivo,sans-serif;color:var(--red);text-transform:uppercase;letter-spacing:.04em;margin-top:18px}
+#pkGoal{font-size:clamp(24px,4vw,34px);font-weight:800;margin-top:4px}
+.word{display:flex;gap:12px;align-items:center;background:var(--soft);border-radius:12px;padding:12px 14px;margin:16px 0 14px}
+.word .lbl{font:800 12px Archivo,sans-serif;color:var(--red);text-transform:uppercase;letter-spacing:.05em}
+.word .de{font:800 19px Archivo,sans-serif}
+.word .es{color:var(--mute)}
+.dots{display:flex;gap:6px;margin:8px 0 12px}
+.dots span{width:28px;height:8px;border-radius:4px;background:var(--line)}
+.dots span.cur{background:var(--red)}
+.dots span.ok{background:var(--ok)}
+.dots span.no{background:#f08a9b}
+.task{border:1px solid var(--line);border-radius:12px;padding:16px;min-height:180px}
+.instr{font-weight:700}
+.instr-es{font-size:15px;color:var(--mute);font-style:italic;margin-bottom:8px}
+.q{font-size:19px;margin:10px 0 12px}
+.opts{display:grid;gap:8px}
+.opts button,.pairs button,.chip,.tf button,.keys button{border:1.5px solid var(--line);background:var(--bg);border-radius:8px;cursor:pointer;min-height:46px;padding:8px 14px;font-size:17px;text-align:left}
+.opts button:hover:not(:disabled),.pairs button:hover:not(:disabled),.chip:hover:not(:disabled){background:var(--soft)}
+button.right,.chip.right{background:var(--okbg)!important;border-color:var(--ok)!important}
+button.wrong,.chip.wrong{background:var(--badbg)!important;border-color:var(--red)!important}
+button.active{border-color:var(--ink);background:var(--soft);font-weight:700}
+.say{border-radius:50%!important;width:46px;height:46px;padding:0!important;font-size:20px;flex:none;border:1.5px solid var(--line);background:var(--bg);cursor:pointer}
+.gapline{font-size:19px;line-height:2.5}
+.gapline input{width:9em;border:0;border-bottom:2px solid var(--red);padding:2px 4px;font:inherit;text-align:center;background:var(--soft);color:var(--ink);border-radius:4px 4px 0 0}
+.gapline input.right{border-color:var(--ok);background:var(--okbg)}
+.gapline input.wrong{background:var(--badbg)}
+.keys{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.keys button{min-width:46px;text-align:center}
+.chips{display:flex;flex-wrap:wrap;gap:8px;min-height:54px;padding:8px;border-radius:8px}
+.chips.target{border:2px dashed var(--line);background:var(--soft);margin-bottom:10px}
+.chip.letter{min-width:46px;text-align:center;font-weight:800}
+.pairs{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px}
+.pairs .col{display:grid;gap:8px;align-content:start}
+.pairs button.sel,.chip.sel{border-color:var(--ink);background:var(--soft)}
+.pairs button.flash{animation:shake .3s;background:var(--badbg)}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:10px}
+.cat{border:2px dashed var(--line);border-radius:10px;padding:8px;min-height:110px;cursor:pointer}
+.cat.armed{border-color:var(--red);background:var(--soft)}
+.cat h3{font-size:16px;text-align:center;margin-bottom:6px}
+.cat .chips{padding:0;min-height:0}
+.tf{display:grid;gap:8px}
+.tf .item{display:flex;gap:8px;align-items:center;flex-wrap:wrap;border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+.tf .item .txt{flex:1 1 220px;font-size:17px}
+.tf button{min-height:40px;font-size:15px}
+.feedback{min-height:26px;margin:14px 0 4px;font-weight:700}
+.feedback.ok{color:var(--ok)}
+.feedback.no{color:var(--red)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.actions .primary{min-height:48px;padding:0 22px;border-radius:8px;border:2px solid var(--red);background:var(--red);color:#fff;font:700 16px Archivo,sans-serif;cursor:pointer}
+.actions .primary:disabled{opacity:.45;cursor:default}
+.actions button:not(.primary){min-height:48px;padding:0 22px;border-radius:8px;border:2px solid var(--red);background:var(--bg);color:var(--red);font:700 16px Archivo,sans-serif;cursor:pointer}
+.finish{text-align:center;padding:20px 10px}
+.finish .stars{font-size:46px;letter-spacing:6px;color:#e0a400}
+.finish .big{font:800 24px Archivo,sans-serif;margin:6px 0}
+#toast{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:8px;font-size:15px;z-index:50}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header class="nav"><div class="in">
+  <a class="back" href="../../#materialien" id="back">← Deutsch-Gym</a>
+  <button class="lang" id="lang" type="button" aria-label="Sprache wechseln / Cambiar idioma"><span data-l="de">DE</span><span data-l="es">ES</span></button>
+</div></header>
+<main>
+  <section id="listView">
+    <h1 id="h1">Übungspakete</h1>
+    <p class="lead" id="lead"></p>
+    <div class="tabs" role="tablist" id="tabs"></div>
+    <p class="count" id="count"></p>
+    <div class="grid" id="grid"></div>
+  </section>
+  <section id="pkView" class="hidden">
+    <div class="top"><button class="btn sec" type="button" id="backList"></button></div>
+    <p class="kicker" id="pkKicker"></p>
+    <h2 id="pkGoal"></h2>
+    <div id="pkBody" style="margin-top:12px"></div>
+  </section>
+</main>
+<div id="toast" class="hidden"></div>
+<script>
+/* =====================================================================
+   ÜBUNGSPAKETE – A1, A2 und B1+ (b1). Neue Pakete einfach am Ende einer Liste anhängen.
+   Dieser Block kann frei bearbeitet werden; die Technik steht weiter unten.
+   ---------------------------------------------------------------------
+   Ein Paket:
+     { t: "Thema", z: "Lernziel (Ich kann …) – wird als Überschrift angezeigt", w: { de: "Wort des Tages", es: "Übersetzung" }, ex: [ Übungen ] }
+
+   Übungstypen (k):
+   mc     Multiple Choice     { k:"mc", q:"Frage", o:["richtig","falsch","falsch"] }
+                              → die ERSTE Option ist richtig (die Reihenfolge wird gemischt)
+                              → mit say:"Text" wird es eine Hörübung (🔊 liest den Text vor)
+   tf     Richtig/Falsch      { k:"tf", q:"Anweisung", s:[["Aussage", true], ["Aussage", false]] }
+   gap    Lückentext          { k:"gap", q:"Ich ___ aus Spanien.", a:[["komme"]] }
+                              → pro ___ eine Liste erlaubter Lösungen, z. B. [["heiße","bin"], ["komme"]]
+   order  Satz bauen          { k:"order", a:"Wie alt bist du?", alt:["andere richtige Reihenfolge"] }
+   pair   Paare zuordnen      { k:"pair", p:[["Hund","perro"], ["Katze","gato"]] }   (3–6 Paare)
+   cat    Sortieren           { k:"cat", c:["Gruppe A","Gruppe B"], items:[["Wort",0], ["Wort",1]] }
+                              → die Zahl ist die Gruppe (0 = erste, 1 = zweite …)
+   word   Buchstabensalat     { k:"word", a:"Katze", h:"el gato" }   (h = Hinweis)
+
+   Für alle Typen optional:  i:"eigene Anweisung"   ie:"Anweisung auf Spanisch (nur Primaria)"
+   Groß-/Kleinschreibung, Satzzeichen und ä/ae, ö/oe, ü/ue, ß/ss werden beim Prüfen nicht gewertet.
+   ===================================================================== */
+const PAKETE = {
+  /* ================= A1 (Einstieg) ================= */
+  a1: [
+    /* Paket 1 */ { t: "Hallo! Wer bist du?", z: "Ich kann mich vorstellen und 4 Grußwörter verwenden.", w: { de: "Guten Morgen!", es: "¡Buenos días!" }, ex: [
+      { k: "mc", say: "Wie geht es dir?", q: "Hör zu. Was hörst du?", o: ["Wie geht es dir?", "Wie heißt du?", "Wo wohnst du?"] },
+      { k: "gap", q: "Hallo! Ich ___ Lukas. Ich ___ aus Spanien.", a: [["heiße", "bin"], ["komme"]] },
+      { k: "pair", p: [["Hallo", "hola"], ["Tschüss", "adiós"], ["Danke", "gracias"], ["Bitte", "por favor"]] },
+      { k: "order", a: "Wie alt bist du?" }
+    ] },
+    /* Paket 2 */ { t: "Zahlen von 1 bis 20", z: "Ich kenne die Zahlen von 1 bis 20.", w: { de: "zwanzig", es: "veinte" }, ex: [
+      { k: "word", a: "zwölf", h: "12" },
+      { k: "tf", q: "Rechne. Richtig oder falsch?", s: [["drei + vier = sieben", true], ["zehn – zwei = neun", false], ["fünf + fünf = zehn", true]] },
+      { k: "cat", c: ["gerade (par)", "ungerade (impar)"], items: [["zwei", 0], ["vier", 0], ["sechs", 0], ["drei", 1], ["neun", 1], ["elf", 1]] },
+      { k: "mc", say: "fünfzehn", q: "Hör zu. Welche Zahl ist das?", o: ["15", "50", "5"] }
+    ] },
+    /* Paket 3 */ { t: "Farben", z: "Ich kann 6 Farben nennen.", w: { de: "bunt", es: "de colores" }, ex: [
+      { k: "mc", q: "Welche Farbe hat eine Banane?", o: ["gelb", "blau", "rot"] },
+      { k: "gap", q: "Der Himmel ist ___. (azul)", a: [["blau"]] },
+      { k: "pair", p: [["rot", "rojo"], ["grün", "verde"], ["schwarz", "negro"], ["weiß", "blanco"]] },
+      { k: "word", a: "braun", h: "marrón" }
+    ] },
+    /* Paket 4 */ { t: "Meine Familie", z: "Ich kann 6 Familienmitglieder nennen und „mein/meine“ benutzen.", w: { de: "die Geschwister", es: "los hermanos" }, ex: [
+      { k: "mc", q: "Die Mutter von meiner Mutter ist meine …", o: ["Oma", "Tante", "Schwester"] },
+      { k: "gap", q: "Das ist ___ Vater. (mi)", a: [["mein"]] },
+      { k: "cat", c: ["männlich ♂", "weiblich ♀"], items: [["der Bruder", 0], ["der Onkel", 0], ["der Opa", 0], ["die Tante", 1], ["die Schwester", 1], ["die Mutter", 1]], ie: "Ordena: ¿hombre o mujer?" },
+      { k: "order", a: "Meine Schwester heißt Lucía." }
+    ] },
+    /* Paket 5 */ { t: "In der Schule", z: "Ich kenne 6 Schulsachen.", w: { de: "das Federmäppchen", es: "el estuche" }, ex: [
+      { k: "pair", p: [["das Heft", "el cuaderno"], ["das Buch", "el libro"], ["die Schere", "las tijeras"], ["der Kuli", "el bolígrafo"]] },
+      { k: "mc", say: "Ich brauche einen Bleistift.", q: "Hör zu. Was braucht das Kind?", o: ["einen Bleistift", "ein Lineal", "eine Schere"] },
+      { k: "gap", q: "Ich habe ___ Radiergummi. (un)", a: [["einen"]] },
+      { k: "word", a: "Tafel", h: "la pizarra" }
+    ] },
+    /* Paket 6 */ { t: "Die Wochentage", z: "Ich kenne die 7 Wochentage.", w: { de: "das Wochenende", es: "el fin de semana" }, ex: [
+      { k: "mc", q: "Welcher Tag kommt nach Dienstag?", o: ["Mittwoch", "Montag", "Freitag"] },
+      { k: "tf", q: "Richtig oder falsch?", s: [["Eine Woche hat sieben Tage.", true], ["Samstag kommt vor Freitag.", false], ["Sonntag ist am Wochenende.", true]] },
+      { k: "gap", q: "Am ___ und am Sonntag habe ich frei. (sábado)", a: [["Samstag", "Sonnabend"]] },
+      { k: "order", a: "Am Montag habe ich Deutsch.", alt: ["Ich habe am Montag Deutsch."] }
+    ] },
+    /* Paket 7 */ { t: "Wie spät ist es?", z: "Ich kann die Uhrzeit sagen (halb, Viertel nach, Viertel vor).", w: { de: "die Uhr", es: "el reloj" }, ex: [
+      { k: "mc", q: "Es ist 8:30 Uhr. Wie sagt man das?", o: ["halb neun", "halb acht", "acht Uhr"] },
+      { k: "pair", p: [["Viertel nach zwei", "2:15"], ["Viertel vor zwei", "1:45"], ["halb drei", "2:30"], ["zwölf Uhr", "12:00"]] },
+      { k: "mc", say: "Es ist Viertel nach sieben.", q: "Hör zu. Wie spät ist es?", o: ["7:15", "6:45", "7:30"] },
+      { k: "order", a: "Wie spät ist es?" }
+    ] },
+    /* Paket 8 */ { t: "Essen und Trinken", z: "Ich kenne 6 Wörter zu Essen und Trinken und kann sagen, was ich gern esse.", w: { de: "das Frühstück", es: "el desayuno" }, ex: [
+      { k: "cat", c: ["essen 🍽️", "trinken 🥤"], items: [["Brot", 0], ["Käse", 0], ["Apfel", 0], ["Milch", 1], ["Saft", 1], ["Wasser", 1]], ie: "¿Se come o se bebe?" },
+      { k: "gap", q: "Ich ___ gern Pizza. (comer)", a: [["esse"]] },
+      { k: "mc", q: "Was trinkst du zum Frühstück?", o: ["Ich trinke Kakao.", "Ich esse Kakao.", "Ich bin Kakao."] },
+      { k: "order", a: "Ich esse gern Nudeln.", alt: ["Nudeln esse ich gern."] }
+    ] },
+    /* Paket 9 */ { t: "Tiere", z: "Ich kenne 5 Tiere und kann „einen/eine“ benutzen.", w: { de: "das Haustier", es: "la mascota" }, ex: [
+      { k: "mc", say: "Miau, miau!", q: "Hör zu. Welches Tier ist das?", o: ["die Katze", "der Hund", "die Kuh"] },
+      { k: "pair", p: [["der Hund", "el perro"], ["das Pferd", "el caballo"], ["der Vogel", "el pájaro"], ["die Maus", "el ratón"]] },
+      { k: "gap", q: "Ich habe ___ Hund und ___ Katze. (un / una)", a: [["einen"], ["eine"]] },
+      { k: "word", a: "Hase", h: "el conejo" }
+    ] },
+    /* Paket 10 */ { t: "Mein Körper", z: "Ich kenne 5 Körperteile und kann sagen, was wehtut.", w: { de: "der Kopf", es: "la cabeza" }, ex: [
+      { k: "mc", q: "Womit hörst du?", o: ["mit den Ohren", "mit den Augen", "mit der Nase"] },
+      { k: "pair", p: [["die Hand", "la mano"], ["das Bein", "la pierna"], ["der Mund", "la boca"], ["das Auge", "el ojo"]] },
+      { k: "gap", q: "Mein Bauch ___ weh. (me duele)", a: [["tut"]] },
+      { k: "order", a: "Ich wasche mir die Hände." }
+    ] },
+    /* Paket 11 */ { t: "Kleidung", z: "Ich kenne 6 Kleidungsstücke.", w: { de: "die Jacke", es: "la chaqueta" }, ex: [
+      { k: "cat", c: ["Sommer ☀️", "Winter ❄️"], items: [["die Badehose", 0], ["die Sandalen", 0], ["das T-Shirt", 0], ["die Mütze", 1], ["der Schal", 1], ["die Handschuhe", 1]], ie: "¿Verano o invierno?" },
+      { k: "gap", q: "Die Hose ist zu ___. (grande)", a: [["groß"]] },
+      { k: "pair", p: [["das T-Shirt", "la camiseta"], ["die Schuhe", "los zapatos"], ["der Rock", "la falda"], ["die Socken", "los calcetines"]] },
+      { k: "order", a: "Ich trage heute eine blaue Jacke.", alt: ["Heute trage ich eine blaue Jacke."] }
+    ] },
+    /* Paket 12 */ { t: "Das Wetter", z: "Ich kann das Wetter mit 4 Wetterwörtern beschreiben.", w: { de: "die Sonne", es: "el sol" }, ex: [
+      { k: "mc", q: "Es regnet. Was brauchst du?", o: ["einen Regenschirm", "eine Sonnenbrille", "einen Ball"] },
+      { k: "mc", say: "Heute ist es kalt und es schneit.", q: "Hör zu. Wie ist das Wetter?", o: ["❄️ kalt und Schnee", "☀️ warm und sonnig", "🌧️ Regen und Wind"] },
+      { k: "pair", p: [["sonnig", "soleado"], ["windig", "ventoso"], ["warm", "cálido"], ["bewölkt", "nublado"]] },
+      { k: "order", a: "Wie ist das Wetter heute?", alt: ["Wie ist heute das Wetter?"] }
+    ] },
+    /* Paket 13 */ { t: "Hobbys", z: "Ich kann 4 Hobbys nennen und sagen, was ich gern mache.", w: { de: "die Freizeit", es: "el tiempo libre" }, ex: [
+      { k: "pair", p: [["schwimmen", "nadar"], ["tanzen", "bailar"], ["malen", "pintar"], ["singen", "cantar"]] },
+      { k: "mc", q: "Welcher Satz ist richtig?", o: ["Ich spiele gern Fußball.", "Ich spielen gern Fußball.", "Ich gern spiele Fußball."] },
+      { k: "gap", q: "Mein Bruder ___ gern Comics. (lee)", a: [["liest"]] },
+      { k: "order", a: "Am Nachmittag spiele ich Gitarre.", alt: ["Ich spiele am Nachmittag Gitarre."] }
+    ] },
+    /* Paket 14 */ { t: "Mein Zuhause", z: "Ich kenne 5 Wörter zum Thema Wohnen und 3 Zimmer.", w: { de: "das Zimmer", es: "la habitación" }, ex: [
+      { k: "cat", c: ["Küche", "Schlafzimmer", "Bad"], items: [["der Herd", 0], ["der Kühlschrank", 0], ["das Bett", 1], ["der Schrank", 1], ["die Dusche", 2], ["das Waschbecken", 2]], ie: "¿En qué habitación está?" },
+      { k: "gap", q: "Wir kochen in der ___. (cocina)", a: [["Küche"]] },
+      { k: "word", a: "Fenster", h: "la ventana" },
+      { k: "order", a: "Mein Zimmer ist klein und hell." }
+    ] },
+    /* Paket 15 */ { t: "In der Stadt", z: "Ich kenne 5 Orte in der Stadt.", w: { de: "der Supermarkt", es: "el supermercado" }, ex: [
+      { k: "mc", q: "Wo kaufst du Brot?", o: ["in der Bäckerei", "in der Apotheke", "im Kino"] },
+      { k: "pair", p: [["der Bahnhof", "la estación"], ["das Krankenhaus", "el hospital"], ["die Kirche", "la iglesia"], ["der Park", "el parque"]] },
+      { k: "tf", q: "Richtig oder falsch?", s: [["Im Kino sieht man Filme.", true], ["In der Apotheke kauft man Schuhe.", false], ["In der Bibliothek gibt es Bücher.", true]] },
+      { k: "order", a: "Wo ist die Post?" }
+    ] },
+    /* Paket 16 */ { t: "Unterwegs", z: "Ich kann sagen, wie ich zur Schule komme (mit dem …).", w: { de: "der Bus", es: "el autobús" }, ex: [
+      { k: "mc", q: "Wie kommst du zur Schule?", o: ["Ich fahre mit dem Fahrrad.", "Ich fahre mit das Fahrrad.", "Ich fahre mit der Fahrrad."] },
+      { k: "gap", q: "Ich fahre mit ___ Bus. (el)", a: [["dem"]] },
+      { k: "pair", p: [["das Auto", "el coche"], ["der Zug", "el tren"], ["das Flugzeug", "el avión"], ["zu Fuß", "a pie"]] },
+      { k: "order", a: "Ich gehe zu Fuß zur Schule.", alt: ["Zur Schule gehe ich zu Fuß."] }
+    ] },
+    /* Paket 17 */ { t: "Monate und Jahreszeiten", z: "Ich kenne die Monate und die 4 Jahreszeiten.", w: { de: "der Sommer", es: "el verano" }, ex: [
+      { k: "mc", q: "Welcher Monat kommt nach März?", o: ["April", "Mai", "Februar"] },
+      { k: "cat", c: ["Winter ❄️", "Sommer ☀️"], items: [["Dezember", 0], ["Januar", 0], ["Februar", 0], ["Juni", 1], ["Juli", 1], ["August", 1]], i: "In Deutschland: Winter oder Sommer?", ie: "En Alemania: ¿invierno o verano?" },
+      { k: "gap", q: "Im ___ ist Weihnachten. (diciembre)", a: [["Dezember"]] },
+      { k: "order", a: "Mein Geburtstag ist im Mai." }
+    ] },
+    /* Paket 18 */ { t: "Berufe", z: "Ich kenne 5 Berufe.", w: { de: "der Beruf", es: "la profesión" }, ex: [
+      { k: "mc", q: "Wer arbeitet im Krankenhaus?", o: ["die Ärztin", "der Bäcker", "die Friseurin"] },
+      { k: "pair", p: [["der Lehrer", "el profesor"], ["die Köchin", "la cocinera"], ["der Polizist", "el policía"], ["die Tierärztin", "la veterinaria"]] },
+      { k: "mc", say: "Ich backe jeden Morgen Brot und Brötchen.", q: "Hör zu. Was ist sein Beruf?", o: ["Bäcker", "Pilot", "Lehrer"] },
+      { k: "order", a: "Ich möchte Pilotin werden." }
+    ] },
+    /* Paket 19 */ { t: "Gefühle", z: "Ich kann 5 Gefühle ausdrücken.", w: { de: "glücklich", es: "feliz" }, ex: [
+      { k: "mc", q: "Ich habe Geburtstag! Ich bin …", o: ["froh 😀", "traurig 😢", "müde 😴"] },
+      { k: "gap", q: "Es ist spät. Ich gehe ins Bett. Ich bin ___. (cansado)", a: [["müde"]] },
+      { k: "pair", p: [["traurig", "triste"], ["wütend", "enfadado"], ["Angst haben", "tener miedo"], ["nervös", "nervioso"]] },
+      { k: "order", a: "Warum bist du traurig?" }
+    ] },
+    /* Paket 20 */ { t: "Mein Tag", z: "Ich kann 4 trennbare Verben im Satz benutzen.", w: { de: "aufstehen", es: "levantarse" }, ex: [
+      { k: "mc", q: "Wann stehst du auf?", o: ["Ich stehe um 7 Uhr auf.", "Ich aufstehe um 7 Uhr.", "Ich stehe um 7 Uhr."] },
+      { k: "pair", p: [["aufstehen", "levantarse"], ["einkaufen", "hacer la compra"], ["anrufen", "llamar por teléfono"], ["fernsehen", "ver la tele"]] },
+      { k: "gap", q: "Am Abend ___ ich fern. (veo la tele)", a: [["sehe"]] },
+      { k: "order", a: "Ich räume mein Zimmer auf." }
+    ] },
+    /* Paket 21 */ { t: "Einkaufen", z: "Ich kann nach dem Preis fragen und 4 Einkaufswörter verwenden.", w: { de: "das Geld", es: "el dinero" }, ex: [
+      { k: "mc", say: "Das Eis kostet zwei Euro fünfzig.", q: "Hör zu. Was kostet das Eis?", o: ["2,50 €", "5,20 €", "2,15 €"] },
+      { k: "pair", p: [["billig", "barato"], ["teuer", "caro"], ["die Kasse", "la caja"], ["die Tüte", "la bolsa"]] },
+      { k: "gap", q: "Ich ___ ein Kilo Äpfel, bitte. (quisiera)", a: [["möchte", "hätte gern"]] },
+      { k: "order", a: "Wie viel kostet die Hose?" }
+    ] },
+    /* Paket 22 */ { t: "Was kannst du?", z: "Ich kann „können“ in allen Personen benutzen.", w: { de: "können", es: "poder / saber" }, ex: [
+      { k: "mc", q: "___ du schwimmen?", o: ["Kannst", "Kann", "Könnt"] },
+      { k: "pair", p: [["ich", "kann"], ["du", "kannst"], ["wir", "können"], ["ihr", "könnt"]] },
+      { k: "gap", q: "Mein Bruder ___ sehr gut kochen.", a: [["kann"]] },
+      { k: "order", a: "Ich kann gut Fußball spielen." }
+    ] },
+    /* Paket 23 */ { t: "Gestern (Perfekt mit haben)", z: "Ich kann 4 Verben im Perfekt mit „haben“ bilden.", w: { de: "gestern", es: "ayer" }, ex: [
+      { k: "mc", q: "Gestern ___ ich Pizza gegessen.", o: ["habe", "bin", "hat"] },
+      { k: "pair", p: [["machen", "gemacht"], ["sehen", "gesehen"], ["kaufen", "gekauft"], ["trinken", "getrunken"]] },
+      { k: "gap", q: "Wir haben im Park Fußball ___. (spielen)", a: [["gespielt"]] },
+      { k: "order", a: "Ich habe gestern ein Buch gelesen.", alt: ["Gestern habe ich ein Buch gelesen."] }
+    ] },
+    /* Paket 24 */ { t: "Unterwegs gewesen (Perfekt mit sein)", z: "Ich weiß, welche Verben das Perfekt mit „sein“ bilden.", w: { de: "die Reise", es: "el viaje" }, ex: [
+      { k: "cat", c: ["haben", "sein"], items: [["gegessen", 0], ["gespielt", 0], ["gelesen", 0], ["gegangen", 1], ["gefahren", 1], ["geflogen", 1]], i: "Perfekt mit haben oder sein?", ie: "¿Con haben o con sein?" },
+      { k: "mc", q: "Am Wochenende ___ wir nach Madrid gefahren.", o: ["sind", "haben", "ist"] },
+      { k: "gap", q: "Lena ___ in den Park gegangen.", a: [["ist"]] },
+      { k: "order", a: "Wir sind ans Meer gefahren." }
+    ] },
+    /* Paket 25 */ { t: "Wo ist die Katze?", z: "Ich kenne 5 Präpositionen für Orte.", w: { de: "unter", es: "debajo de" }, ex: [
+      { k: "pair", p: [["auf", "encima de"], ["neben", "al lado de"], ["vor", "delante de"], ["hinter", "detrás de"]] },
+      { k: "mc", q: "Die Katze schläft ___ dem Tisch. (debajo de)", o: ["unter", "auf", "neben"] },
+      { k: "gap", q: "Das Buch liegt ___ dem Bett. (encima de)", a: [["auf"]] },
+      { k: "order", a: "Der Ball ist hinter der Tür." }
+    ] },
+    /* Paket 26 */ { t: "Feste feiern", z: "Ich kenne 3 Glückwünsche und 4 Wörter zum Thema Feste.", w: { de: "Herzlichen Glückwunsch!", es: "¡Felicidades!" }, ex: [
+      { k: "mc", q: "Was sagt man an Silvester?", o: ["Frohes neues Jahr!", "Frohe Ostern!", "Gute Besserung!"] },
+      { k: "pair", p: [["das Geschenk", "el regalo"], ["die Kerze", "la vela"], ["der Kuchen", "el pastel"], ["die Einladung", "la invitación"]] },
+      { k: "word", a: "Party", h: "la fiesta" },
+      { k: "order", a: "Kommst du zu meiner Party?" }
+    ] },
+    /* Paket 27 */ { t: "Sport", z: "Ich kenne 4 Sportverben und kann sagen, wie oft ich trainiere.", w: { de: "die Mannschaft", es: "el equipo" }, ex: [
+      { k: "mc", q: "Man spielt mit dem Fuß und einem Ball. Das ist …", o: ["Fußball", "Tennis", "Schwimmen"] },
+      { k: "gap", q: "Im Sommer ___ ich jeden Tag im See. (nado)", a: [["schwimme"]] },
+      { k: "pair", p: [["laufen", "correr"], ["gewinnen", "ganar"], ["verlieren", "perder"], ["springen", "saltar"]] },
+      { k: "order", a: "Wir trainieren zweimal pro Woche." }
+    ] },
+    /* Paket 28 */ { t: "Gegenteile", z: "Ich kenne 5 Gegensatzpaare.", w: { de: "das Gegenteil", es: "lo contrario" }, ex: [
+      { k: "mc", q: "Das Gegenteil von „groß“ ist …", o: ["klein", "lang", "alt"] },
+      { k: "pair", i: "Finde die Gegenteile.", ie: "Encuentra los contrarios.", p: [["alt", "jung"], ["schnell", "langsam"], ["laut", "leise"], ["hell", "dunkel"]] },
+      { k: "gap", q: "Der Tee ist nicht kalt, er ist ___.", a: [["heiß", "warm"]] },
+      { k: "order", a: "Mein Opa ist alt, aber sehr fit." }
+    ] },
+    /* Paket 29 */ { t: "Nach dem Weg fragen", z: "Ich kann nach dem Weg fragen und den Weg verstehen.", w: { de: "geradeaus", es: "todo recto" }, ex: [
+      { k: "mc", q: "Entschuldigung, wo ist der Bahnhof?", o: ["Gehen Sie geradeaus und dann links.", "Ich bin zwölf Jahre alt.", "Der Bahnhof ist blau."] },
+      { k: "mc", say: "Geh hier rechts und dann immer geradeaus.", q: "Hör zu. Wohin gehst du zuerst?", o: ["nach rechts ➡️", "nach links ⬅️", "zurück ⬇️"] },
+      { k: "pair", p: [["links", "izquierda"], ["rechts", "derecha"], ["die Ampel", "el semáforo"], ["die Kreuzung", "el cruce"]] },
+      { k: "order", a: "Wie komme ich zum Museum?" }
+    ] },
+    /* Paket 30 */ { t: "Wiederholung", z: "Ich wiederhole: Satzbau, Plural und Perfekt.", w: { de: "Geschafft!", es: "¡Lo has logrado!" }, ex: [
+      { k: "mc", q: "Welcher Satz ist richtig?", o: ["Morgen gehe ich ins Kino.", "Morgen ich gehe ins Kino.", "Morgen gehe ins Kino ich."] },
+      { k: "tf", q: "Richtig oder falsch?", s: [["Der Plural von „Buch“ ist „Bücher“.", true], ["„Tschüss“ sagt man zur Begrüßung.", false], ["Ich bin gestern nach Hause gegangen.", true]] },
+      { k: "gap", q: "Ich habe viel Deutsch ___! (aprendido)", a: [["gelernt"]] },
+      { k: "order", a: "Deutsch macht mir viel Spaß." }
+    ] }
+  ],
+
+  /* ================= A2 (Primaria) ================= */
+  a2: [
+    /* Paket 1 */ { t: "Sich vorstellen", z: "Ich kann W-Fragen stellen und Fragen zu meiner Person beantworten.", w: { de: "sich vorstellen", es: "presentarse" }, ex: [
+      { k: "mc", say: "Hallo, ich bin Jonas. Ich komme aus Österreich, aus Graz, aber ich wohne seit zwei Jahren in Berlin.", q: "Hör zu. Wo wohnt Jonas jetzt?", o: ["in Berlin", "in Graz", "in Wien"] },
+      { k: "pair", i: "Welche Antwort passt zur Frage?", ie: "¿Qué respuesta corresponde a la pregunta?", p: [["Wie heißt du?", "Ich heiße Marta."], ["Wie alt bist du?", "Ich bin elf."], ["Wo wohnst du?", "In Sevilla."], ["Woher kommst du?", "Aus Spanien."], ["Was ist dein Hobby?", "Ich spiele Basketball."], ["Welche Sprachen sprichst du?", "Spanisch und ein bisschen Deutsch."]] },
+      { k: "gap", q: "Hallo, ich ___ Daniel und ich ___ zwölf Jahre alt. Meine Schwester ___ Lucía. Wir ___ in Málaga.", a: [["heiße"], ["bin"], ["heißt"], ["wohnen"]] },
+      { k: "mc", q: "Woher kommst du?", o: ["Aus Valencia, aber ich wohne jetzt in Madrid.", "In Valencia, aber ich komme jetzt nach Madrid.", "Nach Valencia, aber ich wohne aus Madrid."] },
+      { k: "order", a: "Welche Sprachen sprichst du außer Spanisch?" }
+    ] },
+    /* Paket 2 */ { t: "Meine Familie", z: "Ich kann über meine Familie sprechen und „sein“ und „ihr“ richtig verwenden.", w: { de: "die Verwandten", es: "los parientes" }, ex: [
+      { k: "mc", q: "Das ist Paula. ___ Bruder heißt Tom.", o: ["Ihr", "Sein", "Ihre"] },
+      { k: "gap", q: "Mein Onkel hat zwei Kinder. ___ Tochter heißt Eva und ___ Sohn heißt Max. Eva ist meine ___. (prima)", a: [["Seine"], ["sein"], ["Cousine", "Kusine"]] },
+      { k: "pair", p: [["die Eltern", "los padres"], ["die Großeltern", "los abuelos"], ["der Neffe", "el sobrino"], ["die Nichte", "la sobrina"], ["der Schwager", "el cuñado"], ["das Einzelkind", "hijo único"]] },
+      { k: "tf", q: "Lies: Lara ist 12. Ihr Bruder Ben ist 16, ihre Schwester Mia ist 8. Ihre Mutter ist Ärztin, ihr Vater ist Koch.", s: [["Lara ist die älteste Schwester.", false], ["Ben ist älter als Lara.", true], ["Laras Vater arbeitet in einer Küche.", true], ["Mia ist die Jüngste.", true]] },
+      { k: "order", a: "Meine Großeltern wohnen in einem kleinen Dorf." }
+    ] },
+    /* Paket 3 */ { t: "Mein Alltag", z: "Ich kann meinen Tagesablauf mit trennbaren Verben beschreiben.", w: { de: "der Alltag", es: "la vida cotidiana" }, ex: [
+      { k: "cat", c: ["trennbar", "nicht trennbar"], items: [["aufstehen", 0], ["einkaufen", 0], ["fernsehen", 0], ["anrufen", 0], ["besuchen", 1], ["verstehen", 1], ["bekommen", 1], ["erzählen", 1]], ie: "¿Verbo separable o no separable?" },
+      { k: "gap", q: "Ich ___ um halb sieben ___. (levantarse) Am Nachmittag ___ ich mit meiner Mutter ___. (hacer la compra) Am Abend ___ ich ___. (ver la tele)", a: [["stehe"], ["auf"], ["kaufe"], ["ein"], ["sehe"], ["fern"]] },
+      { k: "mc", q: "Welcher Satz ist richtig?", o: ["Der Film fängt um acht Uhr an.", "Der Film anfängt um acht Uhr.", "Der Film fängt an um acht Uhr."] },
+      { k: "mc", say: "Ich stehe um Viertel vor sieben auf, frühstücke schnell und fahre um halb acht mit dem Bus zur Schule.", q: "Hör zu. Wann fährt das Kind zur Schule?", o: ["um 7:30 Uhr", "um 6:45 Uhr", "um 7:15 Uhr"] },
+      { k: "order", a: "Am Wochenende räume ich mein Zimmer auf.", alt: ["Ich räume am Wochenende mein Zimmer auf."] }
+    ] },
+    /* Paket 4 */ { t: "Schulregeln: müssen und dürfen", z: "Ich kann Regeln mit „müssen“, „dürfen“ und „nicht dürfen“ ausdrücken.", w: { de: "die Hausordnung", es: "las normas del colegio" }, ex: [
+      { k: "mc", q: "Im Unterricht ___ man das Handy nicht benutzen. Das ist verboten.", o: ["darf", "muss", "will"] },
+      { k: "gap", q: "Wir ___ jeden Tag Hausaufgaben machen. Du ___ in der Pause nicht im Klassenzimmer bleiben. ___ ich bitte auf die Toilette gehen?", a: [["müssen"], ["darfst"], ["Darf", "Kann"]] },
+      { k: "pair", p: [["Mathe", "Matemáticas"], ["Erdkunde", "Geografía"], ["Sport", "Educación física"], ["Kunst", "Plástica"], ["Musik", "Música"], ["Biologie", "Biología"]] },
+      { k: "tf", q: "Lies: In unserer Schule müssen alle um 8 Uhr da sein. In der Pause dürfen wir auf den Hof gehen, aber wir dürfen dort nicht Fußball spielen. Kaugummi ist verboten.", s: [["Man darf in der Pause auf den Hof.", true], ["Fußball spielen ist in der Pause erlaubt.", false], ["Man darf Kaugummi kauen.", false], ["Der Unterricht beginnt um 8 Uhr.", true]] },
+      { k: "order", a: "Wir müssen morgen unser Deutschbuch mitbringen." }
+    ] },
+    /* Paket 5 */ { t: "Essen: Mengen und „kein“", z: "Ich kann 6 Mengenangaben benutzen und „kein/keine“ richtig verwenden.", w: { de: "die Zutaten", es: "los ingredientes" }, ex: [
+      { k: "pair", p: [["eine Tafel", "Schokolade"], ["ein Kilo", "Kartoffeln"], ["eine Scheibe", "Brot"], ["ein Becher", "Joghurt"], ["eine Dose", "Thunfisch"], ["ein Liter", "Milch"]] },
+      { k: "mc", q: "Hast du noch Milch? – Nein, ich habe ___ Milch mehr.", o: ["keine", "nicht", "kein"] },
+      { k: "cat", i: "Das ist kein … oder keine …?", ie: "¿kein o keine?", c: ["kein", "keine"], items: [["Apfel", 0], ["Saft", 0], ["Brot", 0], ["Ei", 0], ["Banane", 1], ["Milch", 1], ["Suppe", 1], ["Nudeln", 1]] },
+      { k: "gap", q: "Ich esse ___ Fleisch, ich bin Vegetarierin. Ich trinke auch ___ Cola. Aber ich esse ___ gern Obst!", a: [["kein"], ["keine"], ["sehr"]] },
+      { k: "mc", say: "Für den Kuchen brauchen wir drei Eier, zweihundert Gramm Zucker und einen halben Liter Milch.", q: "Hör zu. Wie viel Milch brauchen wir?", o: ["einen halben Liter", "zwei Liter", "zweihundert Gramm"] }
+    ] },
+    /* Paket 6 */ { t: "Kleidung und Akkusativ", z: "Ich kann sagen, was ich trage – mit einen, eine, ein.", w: { de: "anprobieren", es: "probarse" }, ex: [
+      { k: "cat", i: "Ich brauche einen, eine oder ein …?", ie: "¿einen, eine o ein?", c: ["einen", "eine", "ein"], items: [["Rock", 0], ["Pullover", 0], ["Mantel", 0], ["Jacke", 1], ["Hose", 1], ["Mütze", 1], ["Kleid", 2], ["Hemd", 2]] },
+      { k: "gap", q: "Heute trage ich ___ Jeans, ___ T-Shirt und ___ Jacke. Im Winter brauche ich auch ___ Schal.", a: [["eine"], ["ein"], ["eine"], ["einen"]] },
+      { k: "mc", q: "Wie gefällt dir der Pullover? – Er ist schön, aber ___ teuer. Ich kaufe ihn nicht.", o: ["zu", "sehr zu", "viel"] },
+      { k: "tf", q: "Lies: Im Geschäft. „Die Schuhe passen nicht, sie sind zu klein. Haben Sie die Schuhe eine Nummer größer?“", s: [["Die Schuhe sind zu groß.", false], ["Die Person möchte größere Schuhe.", true], ["Die Person kauft die Schuhe sofort.", false]] },
+      { k: "order", a: "Kann ich die blaue Hose anprobieren?" }
+    ] },
+    /* Paket 7 */ { t: "Wohnen", z: "Ich kenne 5 Wörter zum Thema Wohnen und sage mit Dativ, wo etwas steht.", w: { de: "die Wohnung", es: "el piso" }, ex: [
+      { k: "pair", p: [["der Flur", "el pasillo"], ["der Keller", "el sótano"], ["das Wohnzimmer", "el salón"], ["der Balkon", "el balcón"], ["das Regal", "la estantería"], ["der Teppich", "la alfombra"]] },
+      { k: "cat", i: "In welchem Raum steht das normalerweise?", ie: "¿En qué habitación está normalmente?", c: ["Küche", "Bad", "Wohnzimmer"], items: [["der Herd", 0], ["der Kühlschrank", 0], ["die Spülmaschine", 0], ["die Dusche", 1], ["die Badewanne", 1], ["das Waschbecken", 1], ["das Sofa", 2], ["der Sessel", 2], ["der Fernseher", 2]] },
+      { k: "mc", q: "Wo ist die Lampe? – Sie hängt über ___ Tisch.", o: ["dem", "den", "der"] },
+      { k: "gap", q: "Das Sofa steht neben ___ Fenster. Der Teppich liegt vor ___ Sofa. Die Bilder hängen an ___ Wand.", a: [["dem"], ["dem"], ["der"]] },
+      { k: "order", a: "Mein Schreibtisch steht direkt am Fenster." }
+    ] },
+    /* Paket 8 */ { t: "Perfekt mit „haben“", z: "Ich kann über gestern erzählen – Perfekt mit „haben“, regelmäßig und unregelmäßig.", w: { de: "am Wochenende", es: "el fin de semana" }, ex: [
+      { k: "pair", p: [["lesen", "gelesen"], ["schreiben", "geschrieben"], ["essen", "gegessen"], ["trinken", "getrunken"], ["kaufen", "gekauft"], ["besuchen", "besucht"]] },
+      { k: "gap", q: "Am Samstag ___ ich meine Oma ___. (besuchen) Wir ___ Kuchen ___. (essen)", a: [["habe"], ["besucht"], ["haben"], ["gegessen"]] },
+      { k: "tf", q: "Ist das Partizip richtig?", s: [["schlafen → geschlafen", true], ["machen → gemachen", false], ["finden → gefunden", true], ["spielen → gespielt", true], ["sehen → gesieht", false]] },
+      { k: "mc", say: "Gestern habe ich zuerst Hausaufgaben gemacht und dann mit meinem Bruder Fußball gespielt.", q: "Hör zu. Was hat das Kind zuerst gemacht?", o: ["Hausaufgaben", "Fußball gespielt", "ferngesehen"] },
+      { k: "order", a: "Was hast du am Wochenende gemacht?" }
+    ] },
+    /* Paket 9 */ { t: "Perfekt mit „sein“", z: "Ich weiß, wann man das Perfekt mit „sein“ bildet (Bewegung, Veränderung).", w: { de: "unterwegs", es: "de camino" }, ex: [
+      { k: "cat", c: ["haben", "sein"], items: [["gegessen", 0], ["gelernt", 0], ["geschlafen", 0], ["gekauft", 0], ["gefahren", 1], ["gelaufen", 1], ["aufgestanden", 1], ["geblieben", 1]], ie: "¿Perfekt con haben o con sein?" },
+      { k: "mc", q: "Wann ___ du heute aufgestanden?", o: ["bist", "hast", "ist"] },
+      { k: "gap", q: "In den Ferien ___ wir nach Deutschland geflogen. Wir ___ viel gewandert und ___ jeden Tag Eis gegessen.", a: [["sind"], ["sind"], ["haben"]] },
+      { k: "tf", q: "Lies: Tim ist um sieben aufgestanden. Er hat gefrühstückt und ist dann zur Schule gelaufen. Nach der Schule ist er zu Hause geblieben.", s: [["Tim ist mit dem Bus gefahren.", false], ["Tim hat gefrühstückt.", true], ["Nach der Schule hat Tim Freunde besucht.", false]] },
+      { k: "order", a: "Letzten Sommer sind wir mit dem Zug nach Wien gefahren.", alt: ["Wir sind letzten Sommer mit dem Zug nach Wien gefahren."] }
+    ] },
+    /* Paket 10 */ { t: "Dativ: mir, dir, ihm, ihr", z: "Ich kann „gefallen“, „schmecken“, „helfen“ und „gehören“ mit Dativ-Pronomen benutzen.", w: { de: "Das gefällt mir!", es: "¡Me gusta!" }, ex: [
+      { k: "mc", q: "Die Pizza schmeckt ___ sehr gut.", o: ["mir", "mich", "ich"] },
+      { k: "pair", p: [["ich", "mir"], ["du", "dir"], ["er", "ihm"], ["sie", "ihr"], ["wir", "uns"], ["ihr", "euch"]] },
+      { k: "gap", q: "Kannst du ___ helfen? (a mí) Das Buch gehört ___. (a él) Wie geht es ___? (a ti)", a: [["mir"], ["ihm"], ["dir"]] },
+      { k: "tf", q: "Richtig oder falsch?", s: [["Ich helfe dich.", false], ["Der Film gefällt uns.", true], ["Gehört das Handy ihr?", true], ["Wie geht es euch?", true]] },
+      { k: "order", a: "Wie gefällt dir mein neuer Rucksack?" }
+    ] },
+    /* Paket 11 */ { t: "Vergleichen", z: "Ich kann vergleichen: größer als, so groß wie, am größten.", w: { de: "vergleichen", es: "comparar" }, ex: [
+      { k: "pair", p: [["gut", "besser"], ["viel", "mehr"], ["gern", "lieber"], ["groß", "größer"], ["alt", "älter"], ["hoch", "höher"]] },
+      { k: "mc", q: "Mein Bruder ist älter ___ ich.", o: ["als", "wie", "dann"] },
+      { k: "gap", q: "Ein Elefant ist ___ als eine Maus. (grande) Der Gepard ist am ___. (rápido) Ich bin so groß ___ mein Vater.", a: [["größer"], ["schnellsten"], ["wie"]] },
+      { k: "tf", q: "Lies: Anna ist 1,50 m groß, Ben ist 1,60 m und Carla ist 1,50 m groß.", s: [["Anna ist so groß wie Carla.", true], ["Ben ist am kleinsten.", false], ["Carla ist kleiner als Ben.", true], ["Anna ist größer als Ben.", false]] },
+      { k: "order", a: "Im Sommer ist es in Sevilla heißer als in Berlin." }
+    ] },
+    /* Paket 12 */ { t: "Das Datum", z: "Ich kann das Datum sagen: am ersten Mai, am dritten Oktober.", w: { de: "der Geburtstag", es: "el cumpleaños" }, ex: [
+      { k: "mc", q: "Wann hast du Geburtstag? (12.5.)", o: ["Am zwölften Mai.", "Am zwölf Mai.", "Im zwölften Mai."] },
+      { k: "pair", p: [["am 1.", "ersten"], ["am 3.", "dritten"], ["am 7.", "siebten"], ["am 2.", "zweiten"], ["am 20.", "zwanzigsten"], ["am 31.", "einunddreißigsten"]] },
+      { k: "gap", q: "Weihnachten ist am ___ Dezember. (25.) Silvester ist am ___ Dezember. (31.)", a: [["fünfundzwanzigsten"], ["einunddreißigsten"]] },
+      { k: "cat", c: ["Frühling", "Sommer", "Herbst", "Winter"], i: "In Europa: Welche Jahreszeit ist das?", ie: "En Europa: ¿qué estación es?", items: [["März", 0], ["April", 0], ["Juli", 1], ["August", 1], ["Oktober", 2], ["November", 2], ["Januar", 3], ["Februar", 3]] },
+      { k: "mc", say: "Mein Geburtstag ist am dritten März.", q: "Hör zu. Wann ist der Geburtstag?", o: ["3.3.", "13.3.", "3.5."] }
+    ] },
+    /* Paket 13 */ { t: "Gesundheit", z: "Ich kann sagen, was mir wehtut, und Tipps im Imperativ verstehen.", w: { de: "Gute Besserung!", es: "¡Que te mejores!" }, ex: [
+      { k: "gap", q: "Mein Kopf ___ weh. Meine Zähne ___ weh. Ich habe auch ___. (fiebre)", a: [["tut"], ["tun"], ["Fieber"]] },
+      { k: "pair", p: [["die Halsschmerzen", "el dolor de garganta"], ["die Bauchschmerzen", "el dolor de barriga"], ["der Husten", "la tos"], ["der Schnupfen", "los mocos"], ["die Tablette", "la pastilla"], ["die Apotheke", "la farmacia"]] },
+      { k: "mc", q: "Ich habe Halsschmerzen. – ___ einen Tee mit Honig!", o: ["Trink", "Trinkst", "Trinken"] },
+      { k: "tf", q: "Lies: Lukas hat seit gestern Fieber und Husten. Die Ärztin sagt: „Bleib drei Tage im Bett und trink viel Wasser. Geh nicht in die Schule.“", s: [["Lukas ist seit einer Woche krank.", false], ["Lukas soll viel trinken.", true], ["Lukas darf morgen in die Schule gehen.", false]] },
+      { k: "order", a: "Ich kann heute nicht kommen, weil ich krank bin." }
+    ] },
+    /* Paket 14 */ { t: "In der Stadt", z: "Ich kann sagen, wohin ich gehe: zum Arzt, zur Schule, nach Hause, zu Oma.", w: { de: "die Haltestelle", es: "la parada" }, ex: [
+      { k: "mc", q: "Ich gehe ___ Bäckerei.", o: ["zur", "zum", "nach"] },
+      { k: "cat", c: ["zum", "zur"], items: [["Arzt", 0], ["Bahnhof", 0], ["Supermarkt", 0], ["Kino", 0], ["Apotheke", 1], ["Post", 1], ["Schule", 1], ["Bank", 1]], ie: "¿zum o zur?" },
+      { k: "gap", q: "Nach der Schule fahre ich ___ Hause. Am Wochenende bin ich oft ___ meiner Oma. Ich fahre ___ dem Fahrrad.", a: [["nach"], ["bei"], ["mit"]] },
+      { k: "mc", say: "Gehen Sie hier geradeaus, an der Ampel links und dann die zweite Straße rechts. Die Apotheke ist neben der Bank.", q: "Hör zu. Wo ist die Apotheke?", o: ["neben der Bank", "an der Ampel", "gegenüber vom Bahnhof"] },
+      { k: "order", a: "Wie komme ich am besten zum Bahnhof?" }
+    ] },
+    /* Paket 15 */ { t: "Bitten und Aufforderungen", z: "Ich kann Bitten im Imperativ formulieren (du, ihr, Sie).", w: { de: "Bitte!", es: "¡Por favor!" }, ex: [
+      { k: "pair", p: [["du kommst", "Komm!"], ["ihr kommt", "Kommt!"], ["Sie kommen", "Kommen Sie!"], ["du isst", "Iss!"], ["du bist leise", "Sei leise!"], ["du nimmst", "Nimm!"]] },
+      { k: "mc", q: "Paul, ___ bitte das Fenster ___!", o: ["mach … auf", "machst … auf", "macht … auf"] },
+      { k: "gap", q: "Kinder, ___ eure Bücher! (öffnen) Herr Müller, ___ Sie bitte Platz! (nehmen) Lena, ___ nicht so laut! (sein)", a: [["öffnet"], ["nehmen"], ["sei"]] },
+      { k: "tf", q: "Ist der Imperativ richtig?", s: [["Lies den Text!", true], ["Esst du dein Brot!", false], ["Seid bitte pünktlich!", true], ["Hilf mir bitte!", true]] },
+      { k: "order", a: "Ruf mich bitte heute Abend an!" }
+    ] },
+    /* Paket 16 */ { t: "Hobbys: gern, lieber, am liebsten", z: "Ich kann Vorlieben ausdrücken: gern, lieber, am liebsten.", w: { de: "am liebsten", es: "lo que más me gusta" }, ex: [
+      { k: "mc", q: "Ich spiele gern Tennis, aber ___ spiele ich Fußball.", o: ["lieber", "gerner", "mehr gern"] },
+      { k: "gap", q: "Ich lese gern, ich male ___, aber am ___ tanze ich.", a: [["lieber"], ["liebsten"]] },
+      { k: "pair", p: [["Schach spielen", "jugar al ajedrez"], ["klettern", "escalar"], ["zeichnen", "dibujar"], ["reiten", "montar a caballo"], ["Skateboard fahren", "ir en monopatín"], ["ein Instrument spielen", "tocar un instrumento"]] },
+      { k: "mc", say: "Ich schwimme gern, ich fahre lieber Rad, aber am liebsten spiele ich Gitarre.", q: "Hör zu. Was macht die Person am liebsten?", o: ["Gitarre spielen", "Rad fahren", "schwimmen"] },
+      { k: "order", a: "Was machst du in deiner Freizeit am liebsten?" }
+    ] },
+    /* Paket 17 */ { t: "Gründe nennen mit „weil“", z: "Ich kann mit „weil“ begründen – das Verb steht am Ende.", w: { de: "weil", es: "porque" }, ex: [
+      { k: "mc", q: "Ich bin müde, weil ich zu spät …", o: ["ins Bett gegangen bin.", "bin ins Bett gegangen.", "gegangen ins Bett bin."] },
+      { k: "pair", i: "Welche Satzteile passen zusammen?", ie: "¿Qué partes de la frase van juntas?", p: [["Ich trage eine Jacke,", "weil es kalt ist."], ["Ich esse einen Apfel,", "weil ich Hunger habe."], ["Ich gehe zum Arzt,", "weil ich krank bin."], ["Ich lache,", "weil der Film lustig ist."], ["Ich trinke Wasser,", "weil ich Durst habe."]] },
+      { k: "gap", q: "Ich komme nicht mit, weil ich keine Zeit ___. Paula ist froh, weil sie heute Geburtstag ___.", a: [["habe"], ["hat"]] },
+      { k: "tf", q: "Steht das Verb richtig?", s: [["…, weil ich krank bin.", true], ["…, weil ich bin krank.", false], ["…, weil er keine Hausaufgaben gemacht hat.", true], ["…, weil sie kann nicht kommen.", false]] },
+      { k: "order", a: "Ich lerne Deutsch, weil ich nach Deutschland reisen möchte." }
+    ] },
+    /* Paket 18 */ { t: "Meinung mit „dass“", z: "Ich kann meine Meinung mit „Ich finde, dass …“ und „Ich glaube, dass …“ sagen.", w: { de: "die Meinung", es: "la opinión" }, ex: [
+      { k: "mc", q: "Ich finde, dass Hausaufgaben …", o: ["wichtig sind.", "sind wichtig.", "ist wichtig."] },
+      { k: "gap", q: "Ich weiß, ___ du recht hast. Mama sagt, ___ wir um acht zu Hause sein müssen.", a: [["dass"], ["dass"]] },
+      { k: "cat", c: ["Verb am Ende", "Verb auf Position 2"], items: [["Ich finde, dass Sport Spaß macht.", 0], ["…, weil ich müde bin.", 0], ["Ich weiß, dass du recht hast.", 0], ["Heute gehe ich ins Kino.", 1], ["Morgen haben wir frei.", 1], ["Am Montag schreiben wir einen Test.", 1]], ie: "¿Dónde está el verbo?" },
+      { k: "tf", q: "Lies: „Ich finde, dass Handys in der Schule verboten sein sollen“, sagt Elif. Jan sagt: „Ich glaube, dass Handys beim Lernen helfen.“", s: [["Elif findet Handys in der Schule gut.", false], ["Jan denkt, dass man mit dem Handy lernen kann.", true], ["Beide haben die gleiche Meinung.", false]] },
+      { k: "order", a: "Ich glaube, dass morgen die Sonne scheint." }
+    ] },
+    /* Paket 19 */ { t: "Früher: „war“ und „hatte“", z: "Ich kann über früher sprechen mit „war“ und „hatte“.", w: { de: "früher", es: "antes" }, ex: [
+      { k: "pair", p: [["ich bin", "ich war"], ["du bist", "du warst"], ["er hat", "er hatte"], ["wir haben", "wir hatten"], ["ihr seid", "ihr wart"], ["du hast", "du hattest"]] },
+      { k: "gap", q: "Als Kind ___ ich einen Hund. Er ___ sehr lieb. Wir ___ viel Spaß zusammen.", a: [["hatte"], ["war"], ["hatten"]] },
+      { k: "mc", q: "Wo ___ du gestern? Ich habe dich angerufen.", o: ["warst", "war", "hattest"] },
+      { k: "tf", q: "Lies: Früher war meine Stadt klein. Es gab keinen Supermarkt, aber wir hatten einen großen Park. Heute gibt es drei Supermärkte und keinen Park mehr.", s: [["Früher gab es einen Supermarkt.", false], ["Früher hatte die Stadt einen Park.", true], ["Heute ist der Park noch da.", false]] },
+      { k: "order", a: "Letztes Jahr hatte ich eine sehr nette Lehrerin.", alt: ["Ich hatte letztes Jahr eine sehr nette Lehrerin."] }
+    ] },
+    /* Paket 20 */ { t: "Modalverben im Präteritum", z: "Ich kann sagen, was ich früher konnte, musste, wollte und durfte.", w: { de: "konnte", es: "podía" }, ex: [
+      { k: "pair", p: [["können", "konnte"], ["müssen", "musste"], ["wollen", "wollte"], ["dürfen", "durfte"], ["sollen", "sollte"], ["mögen", "mochte"]] },
+      { k: "gap", q: "Gestern ___ ich nicht kommen, weil ich für den Test lernen ___. (poder / tener que)", a: [["konnte"], ["musste"]] },
+      { k: "mc", q: "Als Kind ___ ich nicht allein in den Park gehen. Meine Eltern haben es verboten.", o: ["durfte", "wollte", "musste"] },
+      { k: "mc", say: "Früher wollte ich Astronaut werden, aber ich konnte nicht gut rechnen.", q: "Hör zu. Was konnte die Person nicht gut?", o: ["rechnen", "schwimmen", "lesen"] },
+      { k: "order", a: "Mit sechs Jahren konnte ich schon Fahrrad fahren." }
+    ] },
+    /* Paket 21 */ { t: "Reflexive Verben", z: "Ich kann reflexive Verben mit mich, dich, sich, uns, euch benutzen.", w: { de: "sich freuen", es: "alegrarse" }, ex: [
+      { k: "mc", q: "Ich freue ___ auf die Ferien.", o: ["mich", "mir", "sich"] },
+      { k: "pair", p: [["ich wasche", "mich"], ["du wäschst", "dich"], ["er wäscht", "sich"], ["wir waschen", "uns"], ["ihr wascht", "euch"]] },
+      { k: "gap", q: "Morgens wasche ich ___ und ziehe ___ an. Mein Bruder duscht ___ immer sehr lange.", a: [["mich"], ["mich"], ["sich"]] },
+      { k: "tf", q: "Richtig oder falsch?", s: [["Wir treffen uns um drei.", true], ["Er interessiert mich für Musik.", false], ["Beeil dich!", true], ["Ich setze sich hier hin.", false]] },
+      { k: "order", a: "Interessierst du dich für Fußball?" }
+    ] },
+    /* Paket 22 */ { t: "Redewendungen", z: "Ich kenne 4 Redewendungen und weiß, wann man sie benutzt.", w: { de: "Ich drücke dir die Daumen!", es: "¡Cruzo los dedos por ti!" }, ex: [
+      { k: "pair", p: [["Ich drücke dir die Daumen!", "¡Mucha suerte!"], ["Ich bin fix und fertig.", "Estoy agotado."], ["Das ist mir Wurst.", "Me da igual."], ["Ich verstehe nur Bahnhof.", "No entiendo nada."]] },
+      { k: "mc", q: "Deine Freundin hat morgen eine Prüfung. Was sagst du?", o: ["Ich drücke dir die Daumen!", "Das ist mir Wurst.", "Ich verstehe nur Bahnhof."] },
+      { k: "mc", q: "Nach dem Sporttag bist du sehr müde. Du sagst: „Ich bin …“", o: ["fix und fertig.", "Wurst.", "Bahnhof."] },
+      { k: "gap", q: "Mathe ist so schwer, ich verstehe nur ___! Pizza oder Pasta? Das ist mir ___.", a: [["Bahnhof"], ["Wurst", "egal"]] },
+      { k: "tf", q: "Passt die Redewendung?", s: [["Dein Freund hat Geburtstag: „Ich drücke dir die Daumen!“", false], ["Nach 10 km Laufen: „Ich bin fix und fertig.“", true], ["Du verstehst eine Erklärung nicht: „Ich verstehe nur Bahnhof.“", true]] }
+    ] },
+    /* Paket 23 */ { t: "Einkaufen: welcher? dieser!", z: "Ich kann im Geschäft mit „welcher“ fragen und mit „dieser“ antworten.", w: { de: "die Größe", es: "la talla" }, ex: [
+      { k: "mc", q: "___ Jacke gefällt dir? – Diese hier.", o: ["Welche", "Welcher", "Welches"] },
+      { k: "gap", q: "Welcher Pullover ist billiger? – ___ hier. Welches T-Shirt nimmst du? – ___ rote.", a: [["Dieser", "Der"], ["Das", "Dieses"]] },
+      { k: "pair", i: "Welche Antwort passt?", ie: "¿Qué respuesta corresponde?", p: [["Welche Größe haben Sie?", "Größe M, bitte."], ["Was kostet die Hose?", "39 Euro."], ["Kann ich mit Karte zahlen?", "Ja, natürlich."], ["Haben Sie das auch in Blau?", "Nein, leider nur in Schwarz."], ["Wo ist die Umkleidekabine?", "Dort hinten links."]] },
+      { k: "mc", say: "Die Jacke kostet normalerweise achtzig Euro, aber heute ist sie zwanzig Euro billiger.", q: "Hör zu. Was kostet die Jacke heute?", o: ["60 Euro", "80 Euro", "20 Euro"] },
+      { k: "order", a: "Haben Sie diese Schuhe eine Nummer größer?" }
+    ] },
+    /* Paket 24 */ { t: "Bedingungen mit „wenn“", z: "Ich kann Bedingungen mit „wenn“ ausdrücken.", w: { de: "wenn", es: "si / cuando" }, ex: [
+      { k: "mc", q: "Wenn es morgen regnet, …", o: ["gehen wir ins Kino.", "wir gehen ins Kino.", "ins Kino wir gehen."] },
+      { k: "pair", i: "Welche Satzteile passen zusammen?", ie: "¿Qué partes de la frase van juntas?", p: [["Wenn ich Hunger habe,", "esse ich ein Brot."], ["Wenn ich müde bin,", "gehe ich ins Bett."], ["Wenn es heiß ist,", "gehen wir schwimmen."], ["Wenn ich krank bin,", "bleibe ich zu Hause."], ["Wenn ich Geld habe,", "kaufe ich ein Buch."]] },
+      { k: "gap", q: "Wenn du Lust ___, kannst du mitkommen. Wenn es schneit, ___ wir einen Schneemann.", a: [["hast"], ["bauen"]] },
+      { k: "tf", q: "Ist der Satz richtig?", s: [["Wenn ich Zeit habe, ich komme.", false], ["Wenn das Wetter schön ist, gehen wir raus.", true], ["Ich rufe dich an, wenn ich zu Hause bin.", true]] },
+      { k: "order", a: "Wenn ich Zeit habe, besuche ich dich.", alt: ["Ich besuche dich, wenn ich Zeit habe."] }
+    ] },
+    /* Paket 25 */ { t: "Geschenke: wem? was?", z: "Ich kann sagen, wem ich was schenke (Dativ und Akkusativ).", w: { de: "das Geschenk", es: "el regalo" }, ex: [
+      { k: "mc", q: "Ich schenke ___ Mutter Blumen.", o: ["meiner", "meine", "meinem"] },
+      { k: "cat", i: "Wem? dem, der oder den?", ie: "¿A quién? ¿dem, der o den?", c: ["dem", "der", "den (Plural)"], items: [["Vater", 0], ["Lehrer", 0], ["Kind", 0], ["Mutter", 1], ["Freundin", 1], ["Oma", 1], ["Kindern", 2], ["Eltern", 2]] },
+      { k: "gap", q: "Zum Geburtstag schenke ich ___ Bruder ein Spiel und ___ Schwester ein Buch. Meinen Großeltern schenke ich ___ Foto.", a: [["meinem"], ["meiner"], ["ein"]] },
+      { k: "mc", say: "Ich schenke meinem Opa einen Kalender und meiner Oma eine Kerze.", q: "Hör zu. Was bekommt die Oma?", o: ["eine Kerze", "einen Kalender", "Blumen"] },
+      { k: "order", a: "Was schenkst du deiner Freundin zum Geburtstag?" }
+    ] },
+    /* Paket 26 */ { t: "Berufe und Zukunft", z: "Ich kann sagen, was ich werden möchte und warum.", w: { de: "der Traumberuf", es: "la profesión soñada" }, ex: [
+      { k: "pair", i: "Was machen diese Personen?", ie: "¿Qué hacen estas personas?", p: [["Die Tierärztin", "hilft kranken Tieren."], ["Der Koch", "arbeitet in einem Restaurant."], ["Die Pilotin", "fliegt Flugzeuge."], ["Der Mechaniker", "repariert Autos."], ["Die Journalistin", "schreibt Artikel."], ["Der Gärtner", "pflegt Pflanzen."]] },
+      { k: "gap", q: "Ich möchte Ärztin ___, weil ich Menschen helfen ___.", a: [["werden"], ["möchte", "will"]] },
+      { k: "mc", q: "Was ist die weibliche Form von „der Lehrer“?", o: ["die Lehrerin", "die Lehrerinnen", "die Lehrerine"] },
+      { k: "mc", say: "Ich arbeite in einem Krankenhaus, aber ich bin keine Ärztin. Ich helfe den Patienten und gebe ihnen Medikamente.", q: "Hör zu. Welchen Beruf hat die Frau?", o: ["Krankenpflegerin", "Ärztin", "Apothekerin"] },
+      { k: "order", a: "Später möchte ich als Programmiererin arbeiten." }
+    ] },
+    /* Paket 27 */ { t: "Wie oft?", z: "Ich kann sagen, wie oft ich etwas mache: nie, selten, manchmal, oft, immer.", w: { de: "manchmal", es: "a veces" }, ex: [
+      { k: "pair", p: [["nie", "nunca"], ["selten", "pocas veces"], ["manchmal", "a veces"], ["oft", "a menudo"], ["immer", "siempre"], ["jeden Tag", "cada día"]] },
+      { k: "mc", q: "Ich sehe fast nie fern, also ___.", o: ["selten", "oft", "immer"] },
+      { k: "gap", q: "Ich chatte ___ Tag mit meinen Freunden. ___ Woche habe ich zweimal Training.", a: [["jeden"], ["Jede", "Pro"]] },
+      { k: "tf", q: "Lies: Mia spielt jeden Tag eine Stunde am Handy. Am Wochenende sieht sie manchmal einen Film. Bücher liest sie nie.", s: [["Mia liest oft Bücher.", false], ["Mia benutzt täglich ihr Handy.", true], ["Mia sieht jeden Tag Filme.", false]] },
+      { k: "order", a: "Wie oft spielst du in der Woche Computerspiele?", alt: ["Wie oft spielst du Computerspiele in der Woche?"] }
+    ] },
+    /* Paket 28 */ { t: "Ferien: wo? wohin?", z: "Ich kann sagen, wohin ich fahre (Akkusativ) und wo ich bin (Dativ).", w: { de: "die Ferien", es: "las vacaciones" }, ex: [
+      { k: "cat", c: ["Wohin? (Akkusativ)", "Wo? (Dativ)"], items: [["in die Berge", 0], ["ans Meer", 0], ["in den Wald", 0], ["nach Italien", 0], ["in den Bergen", 1], ["am Meer", 1], ["im Wald", 1], ["in Italien", 1]], ie: "¿A dónde? o ¿dónde?" },
+      { k: "mc", q: "Im Sommer fahren wir ___ Meer.", o: ["ans", "am", "im"] },
+      { k: "gap", q: "Wir waren eine Woche ___ Strand. Dann sind wir ___ die Berge gefahren.", a: [["am"], ["in"]] },
+      { k: "mc", say: "In den Ferien fahre ich mit meinen Eltern nach Österreich. Wir wohnen in einem Hotel in den Bergen und wandern jeden Tag.", q: "Hör zu. Was machen sie jeden Tag?", o: ["wandern", "schwimmen", "Ski fahren"] },
+      { k: "order", a: "In den Sommerferien fahren wir ans Meer.", alt: ["Wir fahren in den Sommerferien ans Meer."] }
+    ] },
+    /* Paket 29 */ { t: "Adjektive nach der, die, das", z: "Ich kann Adjektive nach dem bestimmten Artikel richtig enden lassen (-e oder -en).", w: { de: "der rote Ball", es: "la pelota roja" }, ex: [
+      { k: "mc", q: "Ich mag den ___ Hund.", o: ["kleinen", "kleine", "kleiner"] },
+      { k: "cat", c: ["-e", "-en"], items: [["der neu__ Lehrer", 0], ["die nett__ Frau", 0], ["das klein__ Kind", 0], ["die alt__ Bücher", 1], ["mit dem neu__ Fahrrad", 1], ["den groß__ Hund", 1]], ie: "¿Termina en -e o en -en?" },
+      { k: "gap", q: "Der ___ Pullover ist schön. (rojo) Ich kaufe die ___ Hose. (negro) Das Buch liegt auf dem ___ Tisch. (grande)", a: [["rote"], ["schwarze"], ["großen"]] },
+      { k: "tf", q: "Richtig oder falsch?", s: [["Ich sehe den roten Bus.", true], ["Die neuen Schuhe sind bequem.", true], ["Das große Haus gefällt mir.", true], ["Ich wohne in der kleine Stadt.", false]] },
+      { k: "order", a: "Wem gehört die blaue Jacke?" }
+    ] },
+    /* Paket 30 */ { t: "Großes Finale", z: "Ich wiederhole: Perfekt, Dativ, Nebensätze und Modalverben.", w: { de: "Geschafft!", es: "¡Lo has logrado!" }, ex: [
+      { k: "mc", q: "Welcher Satz ist richtig?", o: ["Gestern bin ich mit meiner Freundin ins Kino gegangen.", "Gestern ich bin mit meiner Freundin ins Kino gegangen.", "Gestern bin ich mit meine Freundin ins Kino gegangen."] },
+      { k: "pair", i: "Welche Grammatik ist das?", ie: "¿Qué gramática es?", p: [["Ich bin gefahren.", "Perfekt"], ["Ich musste lernen.", "Modalverb im Präteritum"], ["…, weil ich müde bin.", "Nebensatz"], ["Hilf mir!", "Imperativ"], ["Er ist größer als ich.", "Komparativ"]] },
+      { k: "tf", q: "Richtig oder falsch?", s: [["Ich konnte gestern nicht kommen.", true], ["Das Buch gehört mich.", false], ["Ich finde, dass Deutsch Spaß macht.", true], ["Wenn ich Zeit habe, ich lese.", false]] },
+      { k: "gap", q: "Ich ___ viel Deutsch gelernt! Ich bin stolz, weil ich jeden Tag geübt ___.", a: [["habe"], ["habe"]] },
+      { k: "order", a: "Deutsch macht mir viel Spaß, weil ich jeden Tag etwas Neues lerne." }
+    ] }
+  ],
+
+  /* ================= B1+ (Secundaria) ================= */
+  b1: [
+    /* Paket 1 */ { t: "Gründe nennen: weil, da, denn, deshalb", z: "Ich kann Gründe mit weil, da, denn und deshalb nennen und die Wortstellung beachten.", w: { de: "die Begründung", es: "la justificación" }, ex: [
+      { k: "mc", q: "Ich bin heute nicht zur Schule gegangen, ___ ich hatte Fieber.", o: ["denn", "weil", "deshalb"] },
+      { k: "gap", q: "Er ist zu spät gekommen, ___ er den Bus verpasst hat. Er hat den Bus verpasst, ___ ist er zu spät gekommen. Er ist zu spät gekommen, ___ sein Wecker hat nicht geklingelt.", a: [["weil", "da"], ["deshalb", "darum", "deswegen", "daher"], ["denn"]] },
+      { k: "cat", i: "Was passiert mit dem Verb nach diesem Wort?", c: ["Verb am Ende", "Verb auf Position 2", "Position 0 (keine Änderung)"], items: [["weil", 0], ["da", 0], ["obwohl", 0], ["deshalb", 1], ["trotzdem", 1], ["außerdem", 1], ["denn", 2], ["aber", 2], ["und", 2]] },
+      { k: "tf", q: "Ist der Satz korrekt?", s: [["Ich bleibe zu Hause, denn ich bin krank.", true], ["Ich bin krank, deshalb ich bleibe zu Hause.", false], ["Weil ich krank bin, bleibe ich zu Hause.", true], ["Ich bleibe zu Hause, weil ich bin krank.", false]] },
+      { k: "order", a: "Da es stark geregnet hatte, wurde das Spiel abgesagt.", alt: ["Das Spiel wurde abgesagt, da es stark geregnet hatte."] }
+    ] },
+    /* Paket 2 */ { t: "Meinungen mit „dass“", z: "Ich kann meine Meinung mit 5 anspruchsvollen „dass“-Ausdrücken formulieren.", w: { de: "die Überzeugung", es: "la convicción" }, ex: [
+      { k: "mc", q: "Es ist mir wichtig, ___ alle in der Klasse respektiert werden.", o: ["dass", "das", "was"] },
+      { k: "pair", p: [["Ich bin davon überzeugt, dass …", "Estoy convencido de que …"], ["Es kommt darauf an, ob …", "Depende de si …"], ["Ich bezweifle, dass …", "Dudo que …"], ["Es ist kein Wunder, dass …", "No es de extrañar que …"], ["Ich gehe davon aus, dass …", "Doy por hecho que …"]] },
+      { k: "gap", q: "Ich bin davon überzeugt, ___ wir das schaffen. Es ist kein Wunder, ___ er müde ist. Das Buch, ___ du mir geliehen hast, ist super.", a: [["dass"], ["dass"], ["das"]] },
+      { k: "tf", q: "Lies: „Ich halte es für sinnvoll, dass Schüler ein Praktikum machen. Allerdings bezweifle ich, dass zwei Wochen ausreichen.“", s: [["Die Person findet Praktika sinnlos.", false], ["Die Person meint, zwei Wochen sind vielleicht zu kurz.", true], ["Die Person ist sicher, dass zwei Wochen genug sind.", false]] },
+      { k: "order", a: "Ich bezweifle, dass die Prüfung so einfach sein wird." }
+    ] },
+    /* Paket 3 */ { t: "als, wenn oder wann?", z: "Ich kann als, wenn und wann sicher unterscheiden.", w: { de: "die Kindheit", es: "la infancia" }, ex: [
+      { k: "mc", q: "___ ich letztes Jahr in Hamburg war, habe ich meine Brieffreundin getroffen.", o: ["Als", "Wenn", "Wann"] },
+      { k: "cat", c: ["als", "wenn", "wann"], items: [["… ich 2019 in Berlin war, …", 0], ["… wir gestern ankamen, …", 0], ["Jedes Mal, … es regnet, …", 1], ["… du morgen Zeit hast, …", 1], ["Weißt du, … der Zug kommt?", 2], ["Ich frage mich, … die Ferien beginnen.", 2]] },
+      { k: "gap", q: "Immer ___ ich meine Oma besuchte, backte sie Kuchen. ___ ich zehn war, zogen wir um. Ich weiß nicht, ___ der Film anfängt.", a: [["wenn"], ["Als"], ["wann"]] },
+      { k: "mc", say: "Wenn ich als Kind krank war, hat meine Mutter mir immer Hühnersuppe gekocht.", q: "Hör zu. Wie oft hat die Mutter Suppe gekocht?", o: ["jedes Mal, wenn das Kind krank war", "nur einmal", "jeden Sonntag"] },
+      { k: "order", a: "Als ich die Nachricht hörte, konnte ich es kaum glauben.", alt: ["Ich konnte es kaum glauben, als ich die Nachricht hörte."] }
+    ] },
+    /* Paket 4 */ { t: "Erzählen im Präteritum", z: "Ich kenne 10 unregelmäßige Verben im Präteritum und kann eine Geschichte erzählen.", w: { de: "damals", es: "en aquel entonces" }, ex: [
+      { k: "pair", p: [["gehen", "ging"], ["denken", "dachte"], ["bringen", "brachte"], ["wissen", "wusste"], ["verlieren", "verlor"], ["treffen", "traf"]] },
+      { k: "gap", q: "Gestern ___ ich in die Stadt. (gehen) Ich ___ eine alte Freundin (treffen) und wir ___ zusammen Kaffee. (trinken) Leider ___ ich danach meinen Schlüssel. (verlieren)", a: [["ging"], ["traf"], ["tranken"], ["verlor"]] },
+      { k: "tf", q: "Ist das Präteritum richtig?", s: [["schwimmen → schwamm", true], ["helfen → helfte", false], ["rennen → rannte", true], ["ziehen → zog", true], ["schreiben → schreibte", false]] },
+      { k: "mc", say: "Als Kind wohnte ich auf dem Land. Wir hatten zwei Pferde, und jeden Morgen fütterte ich sie vor der Schule.", q: "Hör zu. Was machte die Person jeden Morgen?", o: ["Sie fütterte die Pferde.", "Sie ritt zur Schule.", "Sie fuhr in die Stadt."] },
+      { k: "order", a: "Plötzlich klingelte das Telefon und alle sahen mich an." }
+    ] },
+    /* Paket 5 */ { t: "Konjunktiv II: Wünsche und irreale Bedingungen", z: "Ich kann Wünsche und irreale Bedingungen in Gegenwart und Vergangenheit ausdrücken.", w: { de: "der Wunsch", es: "el deseo" }, ex: [
+      { k: "pair", p: [["ich bin", "ich wäre"], ["ich habe", "ich hätte"], ["ich kann", "ich könnte"], ["ich muss", "ich müsste"], ["ich darf", "ich dürfte"], ["ich weiß", "ich wüsste"]] },
+      { k: "gap", q: "Wenn ich mehr Zeit ___, ___ ich ein Instrument lernen. Wenn ich du ___, ___ ich mich entschuldigen.", a: [["hätte"], ["würde"], ["wäre"], ["würde"]] },
+      { k: "mc", q: "„Ich habe die Prüfung nicht bestanden.“ – Was wünschst du dir im Nachhinein?", o: ["Hätte ich doch mehr gelernt!", "Würde ich doch mehr lernen!", "Hatte ich doch mehr gelernt!"] },
+      { k: "tf", q: "Ist der Satz korrekt?", s: [["Wenn ich reich wäre, würde ich ein Haus kaufen.", true], ["Wenn ich hätte Zeit, würde ich kommen.", false], ["Hätte ich das gewusst, wäre ich früher gekommen.", true], ["Ich wünschte, ich kann fliegen.", false]] },
+      { k: "order", a: "Wenn ich das gewusst hätte, wäre ich zu Hause geblieben.", alt: ["Ich wäre zu Hause geblieben, wenn ich das gewusst hätte."] }
+    ] },
+    /* Paket 6 */ { t: "Höflich bitten und Ratschläge geben", z: "Ich kann höfliche Bitten und Ratschläge mit Konjunktiv II formulieren.", w: { de: "der Ratschlag", es: "el consejo" }, ex: [
+      { k: "mc", q: "___ Sie mir bitte sagen, wo der Bahnhof ist?", o: ["Könnten", "Können würden", "Konnten"] },
+      { k: "pair", p: [["Ich rate dir, …", "Te aconsejo …"], ["An deiner Stelle …", "Yo que tú …"], ["Wie wäre es mit …?", "¿Qué tal si …?"], ["Es wäre besser, wenn …", "Sería mejor si …"], ["Versuch doch mal, …", "Intenta …"]] },
+      { k: "gap", q: "Du ___ mehr schlafen. (deberías) An deiner ___ würde ich mit dem Lehrer sprechen. Es ___ besser, wenn du früher anfängst.", a: [["solltest"], ["Stelle"], ["wäre"]] },
+      { k: "tf", q: "Ist das ein höflicher Ratschlag?", s: [["Du solltest vielleicht weniger Kaffee trinken.", true], ["Trink weniger Kaffee, sofort!", false], ["Wie wäre es, wenn du einen Spaziergang machst?", true]] },
+      { k: "order", a: "An deiner Stelle würde ich mich bei ihr entschuldigen." }
+    ] },
+    /* Paket 7 */ { t: "Passiv im Präsens", z: "Ich kann Prozesse im Passiv beschreiben und Aktivsätze ins Passiv umformen.", w: { de: "hergestellt", es: "fabricado" }, ex: [
+      { k: "mc", q: "In Spanien ___ viel Olivenöl produziert.", o: ["wird", "ist", "hat"] },
+      { k: "pair", i: "Aktiv → Passiv", p: [["Man repariert das Auto.", "Das Auto wird repariert."], ["Man repariert die Autos.", "Die Autos werden repariert."], ["Der Arzt untersucht mich.", "Ich werde vom Arzt untersucht."], ["Man lädt uns ein.", "Wir werden eingeladen."]] },
+      { k: "gap", q: "Der Müll ___ jeden Dienstag abgeholt. Die Briefe ___ morgens verteilt. In diesem Restaurant ___ nur frisch gekocht.", a: [["wird"], ["werden"], ["wird"]] },
+      { k: "mc", say: "Schokolade wird aus Kakaobohnen, Zucker und Milch hergestellt. Zuerst werden die Bohnen geröstet, danach werden sie gemahlen.", q: "Hör zu. Was passiert zuerst?", o: ["Die Bohnen werden geröstet.", "Die Bohnen werden gemahlen.", "Die Milch wird gekocht."] },
+      { k: "order", a: "Das Museum wird jeden Tag um zehn Uhr geöffnet.", alt: ["Jeden Tag wird das Museum um zehn Uhr geöffnet."] }
+    ] },
+    /* Paket 8 */ { t: "Relativsätze", z: "Ich kann Relativsätze im Nominativ, Akkusativ, Dativ und Genitiv bilden.", w: { de: "dessen / deren", es: "cuyo / cuya" }, ex: [
+      { k: "mc", q: "Das ist die Lehrerin, ___ Unterricht mir am besten gefällt.", o: ["deren", "die", "dessen"] },
+      { k: "pair", p: [["Der Mann, ___ ich helfe …", "dem"], ["Die Stadt, in ___ ich wohne …", "der"], ["Das Buch, ___ ich lese …", "das"], ["Die Freunde, mit ___ ich spiele …", "denen"], ["Der Junge, ___ Vater Arzt ist …", "dessen"]] },
+      { k: "gap", q: "Kennst du den Film, ___ gerade im Kino läuft? Das ist die Freundin, für ___ ich ein Geschenk gekauft habe. Wie heißt das Café, in ___ wir uns getroffen haben?", a: [["der"], ["die"], ["dem"]] },
+      { k: "mc", say: "Der Mann, dessen Hund gestern weggelaufen ist, hat ihn heute im Park wiedergefunden.", q: "Hör zu. Was ist passiert?", o: ["Der Hund wurde wiedergefunden.", "Der Mann ist weggelaufen.", "Der Hund wurde verkauft."] },
+      { k: "order", a: "Die Frau, mit der ich gesprochen habe, ist meine Nachbarin." }
+    ] },
+    /* Paket 9 */ { t: "Adjektivendungen", z: "Ich kann Adjektivendungen nach bestimmtem, unbestimmtem und ohne Artikel bilden.", w: { de: "die Endung", es: "la terminación" }, ex: [
+      { k: "mc", q: "Wir haben ein ___ Wochenende verbracht.", o: ["schönes", "schöne", "schönen"] },
+      { k: "cat", c: ["-e", "-en", "-er", "-es"], items: [["eine nett__ Frau", 0], ["der neu__ Film", 0], ["mit dem alt__ Auto", 1], ["die rot__ Äpfel", 1], ["ein groß__ Garten", 2], ["mit kalt__ Milch", 2], ["ein klein__ Kind", 3], ["frisch__ Brot", 3]] },
+      { k: "gap", q: "Ich wünsche mir ein ___ Fahrrad. (nuevo) Wir wohnen in einer ___ Wohnung. (pequeña) Er trinkt gern ___ Kaffee. (negro)", a: [["neues"], ["kleinen"], ["schwarzen"]] },
+      { k: "tf", q: "Ist die Endung korrekt?", s: [["Ich habe einen guten Freund.", true], ["Das ist ein interessantes Buch.", true], ["Wir sprechen mit den neue Schülern.", false], ["Bei schlechtem Wetter bleiben wir drinnen.", true]] },
+      { k: "order", a: "Wir haben in einem kleinen italienischen Restaurant gegessen." }
+    ] },
+    /* Paket 10 */ { t: "Verben mit Präpositionen", z: "Ich kenne 8 Verben mit festen Präpositionen.", w: { de: "sich kümmern um", es: "ocuparse de" }, ex: [
+      { k: "pair", p: [["denken", "an"], ["träumen", "von"], ["Angst haben", "vor"], ["sich ärgern", "über"], ["sich kümmern", "um"], ["sich beschäftigen", "mit"]] },
+      { k: "mc", q: "Ich warte schon seit einer Stunde ___ dich!", o: ["auf", "für", "an"] },
+      { k: "gap", q: "Ich interessiere mich ___ Geschichte. Wir haben lange ___ das Problem diskutiert. Hast du schon ___ deine Mutter gedacht?", a: [["für"], ["über"], ["an"]] },
+      { k: "tf", q: "Richtig oder falsch?", s: [["Ich freue mich auf die Ferien. (sie kommen noch)", true], ["Ich freue mich über das Geschenk. (ich habe es bekommen)", true], ["Sie hat Angst von Spinnen.", false], ["Er nimmt an dem Kurs teil.", true]] },
+      { k: "order", a: "Ich habe mich sehr über deine Nachricht gefreut." }
+    ] },
+    /* Paket 11 */ { t: "Woran? Daran!", z: "Ich kann Fragen mit wo(r)- stellen, mit da(r)- antworten und weiß, wann man „an wen?“ fragt.", w: { de: "darüber", es: "sobre eso" }, ex: [
+      { k: "mc", q: "___ denkst du? – An meine Prüfung.", o: ["Woran", "Worüber", "Wofür"] },
+      { k: "pair", p: [["an", "daran"], ["für", "dafür"], ["mit", "damit"], ["über", "darüber"], ["auf", "darauf"], ["von", "davon"]] },
+      { k: "gap", q: "___ ärgerst du dich? – Über den Lärm. Freust du dich auf die Party? – Ja, ich freue mich sehr ___. Ich habe keine Lust ___, heute aufzuräumen.", a: [["Worüber"], ["darauf"], ["dazu"]] },
+      { k: "tf", q: "Person oder Sache – ist die Frage richtig?", s: [["An wen denkst du? – An meinen Opa.", true], ["Woran denkst du? – An meinen Opa.", false], ["Wofür interessierst du dich? – Für Politik.", true]] },
+      { k: "order", a: "Worüber habt ihr euch gestern so lange unterhalten?" }
+    ] },
+    /* Paket 12 */ { t: "Infinitiv mit zu, um … zu, ohne … zu", z: "Ich weiß, wann man „zu“ braucht, und kann um … zu, ohne … zu, statt … zu benutzen.", w: { de: "versuchen", es: "intentar" }, ex: [
+      { k: "mc", q: "Ich lerne Deutsch, ___ in Österreich zu studieren.", o: ["um", "damit", "für"] },
+      { k: "cat", i: "Braucht der Satz „zu“?", c: ["mit zu", "ohne zu"], items: [["Ich habe vor, … reisen.", 0], ["Es ist schwer, … verstehen.", 0], ["Ich vergesse oft, … trinken.", 0], ["Ich muss … arbeiten.", 1], ["Wir wollen … essen.", 1], ["Lass mich … schlafen!", 1]] },
+      { k: "gap", q: "Er ging aus dem Haus, ohne die Tür ab___schließen. Statt ___ lernen, hat sie den ganzen Tag gespielt.", a: [["zu"], ["zu"]] },
+      { k: "tf", q: "Ist der Satz korrekt?", s: [["Er ging, ohne sich zu verabschieden.", true], ["Ich möchte morgen ins Kino zu gehen.", false], ["Es macht Spaß, mit Freunden zu kochen.", true]] },
+      { k: "order", a: "Ich versuche, jeden Tag mindestens zehn Minuten Deutsch zu sprechen." }
+    ] },
+    /* Paket 13 */ { t: "Gegensätze: obwohl, trotzdem, trotz", z: "Ich kann Gegensätze mit obwohl, trotzdem und trotz ausdrücken.", w: { de: "obwohl", es: "aunque" }, ex: [
+      { k: "mc", q: "___ des schlechten Wetters sind wir wandern gegangen.", o: ["Trotz", "Obwohl", "Trotzdem"] },
+      { k: "gap", q: "___ es kalt war, sind wir schwimmen gegangen. Es war kalt. ___ sind wir schwimmen gegangen. ___ der Kälte sind wir schwimmen gegangen.", a: [["Obwohl"], ["Trotzdem"], ["Trotz"]] },
+      { k: "pair", i: "Welche Satzteile passen zusammen?", p: [["Obwohl sie wenig Zeit hat,", "hilft sie mir immer."], ["Weil der Zug Verspätung hatte,", "kam ich zu spät."], ["Ich habe viel gelernt,", "trotzdem war die Prüfung schwer."], ["Es war sehr heiß,", "deshalb sind wir schwimmen gegangen."]] },
+      { k: "tf", q: "Ist der Satz korrekt?", s: [["Obwohl ich müde bin, lerne ich weiter.", true], ["Ich bin müde, trotzdem ich lerne weiter.", false], ["Trotz meiner Müdigkeit lerne ich weiter.", true]] },
+      { k: "order", a: "Obwohl ich kaum geschlafen hatte, fühlte ich mich fit.", alt: ["Ich fühlte mich fit, obwohl ich kaum geschlafen hatte."] }
+    ] },
+    /* Paket 14 */ { t: "Vorzeitigkeit: Plusquamperfekt", z: "Ich kann mit nachdem, bevor und als die richtige Zeitenfolge bilden.", w: { de: "vorher", es: "antes" }, ex: [
+      { k: "mc", q: "Nachdem ich gegessen ___, ging ich spazieren.", o: ["hatte", "habe", "war"] },
+      { k: "pair", p: [["ich esse", "ich hatte gegessen"], ["ich gehe", "ich war gegangen"], ["ich schreibe", "ich hatte geschrieben"], ["ich fahre", "ich war gefahren"], ["ich stehe auf", "ich war aufgestanden"]] },
+      { k: "gap", q: "Bevor wir losfuhren, ___ wir alles eingepackt. Nachdem sie die Prüfung bestanden ___, feierte sie mit Freunden. Als ich ankam, ___ der Zug schon abgefahren.", a: [["hatten"], ["hatte"], ["war"]] },
+      { k: "tf", q: "Lies: Nachdem Paul die Hausaufgaben gemacht hatte, rief er Tom an. Tom war aber schon ins Bett gegangen.", s: [["Paul machte zuerst die Hausaufgaben.", true], ["Tom ging nach dem Anruf ins Bett.", false], ["Tom lag schon im Bett, als Paul anrief.", true]] },
+      { k: "order", a: "Nachdem sie angekommen war, rief sie sofort ihre Mutter an." }
+    ] },
+    /* Paket 15 */ { t: "Zukunft und Vermutungen", z: "Ich kann Pläne und Vermutungen mit „werden“ und Modalwörtern ausdrücken.", w: { de: "wahrscheinlich", es: "probablemente" }, ex: [
+      { k: "mc", q: "Wo ist Tom? – Er ___ wohl noch im Stau stehen.", o: ["wird", "würde", "ist"] },
+      { k: "cat", i: "Wie sicher ist das?", c: ["sehr sicher", "unsicher"], items: [["bestimmt", 0], ["sicher", 0], ["zweifellos", 0], ["garantiert", 0], ["vielleicht", 1], ["eventuell", 1], ["möglicherweise", 1], ["unter Umständen", 1]] },
+      { k: "gap", q: "In zehn Jahren ___ ich hoffentlich Ärztin sein. Morgen ___ es bestimmt regnen. Die Kinder ___ wohl schon schlafen.", a: [["werde"], ["wird"], ["werden"]] },
+      { k: "tf", q: "Richtig oder falsch?", s: [["„Er wird jetzt wohl zu Hause sein.“ ist eine Vermutung.", true], ["„Ich werde dich morgen anrufen.“ ist eine Vermutung über die Gegenwart.", false], ["„Sie wird wohl krank sein.“ bedeutet: Ich vermute, sie ist krank.", true]] },
+      { k: "order", a: "Ich nehme an, dass er den Termin vergessen hat." }
+    ] },
+    /* Paket 16 */ { t: "Genitiv und Präpositionen mit Genitiv", z: "Ich kann den Genitiv und 6 Präpositionen mit Genitiv benutzen.", w: { de: "wegen", es: "debido a" }, ex: [
+      { k: "mc", q: "___ der Ferien arbeite ich in einem Café.", o: ["Während", "Wegen", "Statt"] },
+      { k: "pair", p: [["während", "durante"], ["trotz", "a pesar de"], ["wegen", "debido a"], ["statt", "en lugar de"], ["innerhalb", "dentro de"], ["außerhalb", "fuera de"]] },
+      { k: "gap", q: "Wegen ___ Streiks fuhren keine Züge. (la huelga) Das ist das Fahrrad ___ Bruders. (de mi) Trotz ___ Regens gingen wir raus. (la lluvia)", a: [["des"], ["meines"], ["des"]] },
+      { k: "tf", q: "Ist der Satz korrekt (Standardsprache)?", s: [["Das ist das Auto meines Vaters.", true], ["Die Farbe des Hauses ist grün.", true], ["Das ist der Name meine Lehrerin.", false], ["Während des Films hat er geschlafen.", true]] },
+      { k: "order", a: "Innerhalb einer Woche müssen wir die Bewerbung abschicken." }
+    ] },
+    /* Paket 17 */ { t: "Medien und Internet", z: "Ich kenne 6 Wörter zum Thema Medien und kann einen kurzen Sachtext verstehen.", w: { de: "die Nachricht", es: "la noticia / el mensaje" }, ex: [
+      { k: "pair", p: [["herunterladen", "descargar"], ["teilen", "compartir"], ["posten", "publicar"], ["sich anmelden", "iniciar sesión"], ["das Passwort", "la contraseña"], ["der Datenschutz", "la protección de datos"]] },
+      { k: "mc", q: "Was sind „Fake News“?", o: ["absichtlich falsche Nachrichten", "ganz neue Nachrichten", "Nachrichten aus dem Ausland"] },
+      { k: "gap", q: "Ich habe das Foto auf Instagram ___. (compartido) Man sollte sein Passwort niemals weiter___. (dar a otros)", a: [["geteilt"], ["geben"]] },
+      { k: "tf", q: "Lies: Laut einer Studie verbringen Jugendliche in Deutschland durchschnittlich über drei Stunden täglich online. Am meisten nutzen sie Messenger-Dienste und Videoplattformen.", s: [["Jugendliche sind im Durchschnitt weniger als zwei Stunden online.", false], ["Messenger werden häufig genutzt.", true], ["Laut der Studie schauen Jugendliche kaum Videos.", false]] },
+      { k: "order", a: "Viele Jugendliche verbringen zu viel Zeit in sozialen Netzwerken." }
+    ] },
+    /* Paket 18 */ { t: "Umwelt und Klima", z: "Ich kenne 6 Wörter zum Thema Umwelt und kann Vorschläge im Konjunktiv II machen.", w: { de: "der Müll", es: "la basura" }, ex: [
+      { k: "cat", i: "Gut oder schlecht für die Umwelt?", c: ["gut 🌱", "schlecht 🏭"], items: [["mit dem Fahrrad fahren", 0], ["Müll trennen", 0], ["Second-Hand-Kleidung kaufen", 0], ["Leitungswasser trinken", 0], ["Plastiktüten kaufen", 1], ["das Licht anlassen", 1], ["kurze Strecken fliegen", 1], ["Lebensmittel wegwerfen", 1]] },
+      { k: "pair", p: [["der Klimawandel", "el cambio climático"], ["die Umwelt", "el medio ambiente"], ["recyceln", "reciclar"], ["verschwenden", "desperdiciar"], ["die Erderwärmung", "el calentamiento global"], ["erneuerbare Energien", "energías renovables"]] },
+      { k: "gap", q: "Wir müssen mehr Energie ___ (ahorrar) und weniger Plastik ___. (usar) Alte Flaschen kann man ___. (reciclar)", a: [["sparen"], ["benutzen", "verwenden", "verbrauchen"], ["recyceln"]] },
+      { k: "mc", say: "Seit letztem Jahr fahre ich nur noch mit dem Fahrrad zur Arbeit. Das ist gesünder, billiger und besser für das Klima.", q: "Hör zu. Welchen Vorteil nennt die Person NICHT?", o: ["Es ist schneller.", "Es ist gesünder.", "Es ist billiger."] },
+      { k: "order", a: "Wenn jeder weniger Fleisch essen würde, wäre das gut für das Klima." }
+    ] },
+    /* Paket 19 */ { t: "Bewerbung und Arbeit", z: "Ich kenne 6 Wörter rund um die Bewerbung und kann formelle Sätze schreiben.", w: { de: "das Praktikum", es: "las prácticas" }, ex: [
+      { k: "mc", q: "Wie endet ein formeller Brief?", o: ["Mit freundlichen Grüßen", "Liebe Grüße", "Bis bald"] },
+      { k: "pair", p: [["der Lebenslauf", "el currículum"], ["das Vorstellungsgespräch", "la entrevista de trabajo"], ["die Stellenanzeige", "la oferta de empleo"], ["die Erfahrung", "la experiencia"], ["der Arbeitgeber", "el empleador"], ["die Bewerbung", "la solicitud"]] },
+      { k: "gap", q: "Ich ___ mich um die Stelle als Kellner. (solicito) Ich habe Ihre Anzeige im Internet ___. (leído) Über eine Einladung zu einem Vorstellungsgespräch ___ ich mich sehr freuen.", a: [["bewerbe"], ["gelesen"], ["würde"]] },
+      { k: "tf", q: "Passt der Satz in eine formelle Bewerbung?", s: [["Hey, ich will den Job!", false], ["Ich verfüge über gute Englischkenntnisse.", true], ["Ich bin teamfähig und zuverlässig.", true], ["Schreib mir mal zurück!", false]] },
+      { k: "order", a: "Hiermit bewerbe ich mich um einen Praktikumsplatz in Ihrem Unternehmen." }
+    ] },
+    /* Paket 20 */ { t: "Reisen", z: "Ich kenne 6 Reisewörter, verstehe Durchsagen und frage höflich nach.", w: { de: "die Unterkunft", es: "el alojamiento" }, ex: [
+      { k: "mc", say: "Achtung bitte: Der Zug nach München hat circa zwanzig Minuten Verspätung. Wir bitten um Ihr Verständnis.", q: "Hör zu. Was ist los?", o: ["Der Zug kommt später.", "Der Zug fällt aus.", "Der Zug fährt von einem anderen Gleis."] },
+      { k: "pair", p: [["die Abfahrt", "la salida"], ["die Ankunft", "la llegada"], ["die Verspätung", "el retraso"], ["umsteigen", "hacer transbordo"], ["die Rückfahrkarte", "el billete de ida y vuelta"], ["das Gleis", "la vía"]] },
+      { k: "gap", q: "Ich möchte ein Zimmer für zwei Nächte ___. (reservar) Ist das Frühstück im Preis ___? (incluido)", a: [["reservieren", "buchen"], ["inbegriffen", "enthalten", "inklusive"]] },
+      { k: "tf", q: "Lies: Unser Zug hatte 40 Minuten Verspätung. Deshalb haben wir den Anschluss in Frankfurt verpasst und mussten zwei Stunden warten.", s: [["Der Zug kam pünktlich an.", false], ["Sie mussten in Frankfurt umsteigen.", true], ["Sie haben sofort den nächsten Zug bekommen.", false]] },
+      { k: "order", a: "Könnten Sie mir bitte sagen, wann der nächste Zug nach Salzburg fährt?" }
+    ] },
+    /* Paket 21 */ { t: "Gesundheit", z: "Ich kann beim Arzt Beschwerden beschreiben und einen Beipackzettel verstehen.", w: { de: "Gute Besserung!", es: "¡Que te mejores!" }, ex: [
+      { k: "mc", q: "Beim Arzt: „Was fehlt Ihnen?“ bedeutet …", o: ["Welche Beschwerden haben Sie?", "Was haben Sie vergessen?", "Was möchten Sie kaufen?"] },
+      { k: "pair", p: [["das Fieber", "la fiebre"], ["der Husten", "la tos"], ["das Rezept", "la receta"], ["sich erkälten", "resfriarse"], ["verschreiben", "recetar"], ["die Nebenwirkung", "el efecto secundario"]] },
+      { k: "gap", q: "Ich habe mir beim Fußball den Fuß ___. (torcido) Die Ärztin hat mir ein Medikament ___. (recetado)", a: [["verstaucht", "verletzt"], ["verschrieben"]] },
+      { k: "tf", q: "Lies den Beipackzettel: Nehmen Sie dreimal täglich eine Tablette nach dem Essen. Nicht zusammen mit Alkohol einnehmen. Für Kinder unter 12 Jahren nicht geeignet.", s: [["Man nimmt die Tabletten vor dem Essen.", false], ["Pro Tag nimmt man drei Tabletten.", true], ["Das Medikament ist für Zehnjährige geeignet.", false]] },
+      { k: "order", a: "Sie sollten sich ein paar Tage ausruhen und viel trinken." }
+    ] },
+    /* Paket 22 */ { t: "Redewendungen", z: "Ich kenne 6 deutsche Redewendungen und kann sie passend einsetzen.", w: { de: "Ich drücke dir die Daumen!", es: "¡Cruzo los dedos por ti!" }, ex: [
+      { k: "mc", q: "„Das ist mir Wurst.“ bedeutet …", o: ["Das ist mir egal.", "Ich habe Hunger.", "Das schmeckt gut."] },
+      { k: "pair", p: [["die Nase voll haben", "estar harto"], ["Schwein haben", "tener suerte"], ["ins Fettnäpfchen treten", "meter la pata"], ["Tomaten auf den Augen haben", "no ver lo evidente"], ["jemandem auf den Wecker gehen", "sacar de quicio a alguien"], ["die Daumen drücken", "desear suerte"]] },
+      { k: "mc", q: "„Da haben wir den Salat!“ bedeutet …", o: ["Jetzt haben wir ein Problem.", "Das Essen ist fertig.", "Wir essen gesund."] },
+      { k: "gap", q: "Ich verstehe nur ___. Du gehst mir echt auf den ___!", a: [["Bahnhof"], ["Wecker", "Keks", "Geist", "Senkel"]] },
+      { k: "order", a: "Jetzt geht es um die Wurst." }
+    ] },
+    /* Paket 23 */ { t: "Folge und Zweck: deshalb, sodass, damit", z: "Ich kann Folgen und Ziele mit deshalb, sodass und damit ausdrücken.", w: { de: "die Folge", es: "la consecuencia" }, ex: [
+      { k: "mc", q: "Ich spreche langsam, ___ alle mich verstehen.", o: ["damit", "deshalb", "trotzdem"] },
+      { k: "pair", i: "Was drückt das Wort aus?", p: [["deshalb", "Folge (consecuencia)"], ["weil", "Grund (causa)"], ["obwohl", "Gegengrund (concesión)"], ["damit", "Ziel (finalidad)"]] },
+      { k: "gap", q: "Es regnete stark, ___ wir zu Hause blieben. (de modo que) Ich war krank, ___ konnte ich nicht kommen. (por eso)", a: [["sodass", "so dass"], ["deshalb", "darum", "deswegen", "daher"]] },
+      { k: "tf", q: "Ist der Satz korrekt?", s: [["Ich lerne viel, damit ich die Prüfung bestehe.", true], ["Ich lerne viel, um ich die Prüfung bestehe.", false], ["Er war müde, sodass er früh schlafen ging.", true]] },
+      { k: "order", a: "Ich habe verschlafen, deshalb habe ich den Bus verpasst." }
+    ] },
+    /* Paket 24 */ { t: "Je … desto", z: "Ich kann Zusammenhänge mit „je … desto/umso“ ausdrücken.", w: { de: "je … desto", es: "cuanto más … más" }, ex: [
+      { k: "mc", q: "Je mehr ich übe, ___ besser spreche ich.", o: ["desto", "je", "als"] },
+      { k: "pair", i: "Grundform und Komparativ", p: [["gut", "besser"], ["viel", "mehr"], ["gern", "lieber"], ["hoch", "höher"], ["nah", "näher"], ["teuer", "teurer"]] },
+      { k: "gap", q: "Je länger ich warte, ___ nervöser werde ich. Je ___ man liest, desto größer wird der Wortschatz. (más)", a: [["desto", "umso"], ["mehr"]] },
+      { k: "tf", q: "Lies: Je älter mein Opa wird, desto mehr Zeit verbringt er im Garten.", s: [["Mit dem Alter ist der Opa weniger im Garten.", false], ["Mit dem Alter verbringt er mehr Zeit im Garten.", true]] },
+      { k: "order", a: "Je mehr ich übe, desto sicherer fühle ich mich beim Sprechen." }
+    ] },
+    /* Paket 25 */ { t: "Indirekte Fragen", z: "Ich kann höfliche indirekte Fragen mit ob und W-Wort stellen.", w: { de: "ob", es: "si (pregunta indirecta)" }, ex: [
+      { k: "mc", q: "Weißt du, ___ der Zug pünktlich ist?", o: ["ob", "dass", "wenn"] },
+      { k: "pair", p: [["Wann kommt er?", "… wann er kommt."], ["Kommt er?", "… ob er kommt."], ["Wo wohnt sie?", "… wo sie wohnt."], ["Hat sie Zeit?", "… ob sie Zeit hat."], ["Wie viel kostet das?", "… wie viel das kostet."]] },
+      { k: "gap", q: "Können Sie mir sagen, wo der Bahnhof ___? Ich weiß nicht, ___ er heute kommt. (si) Wissen Sie, wann der Laden ___? (abre)", a: [["ist"], ["ob"], ["öffnet", "aufmacht"]] },
+      { k: "tf", q: "Ist der Satz korrekt?", s: [["Weißt du, wo er wohnt?", true], ["Ich frage mich, warum ist er so traurig.", false], ["Können Sie mir sagen, ob es hier WLAN gibt?", true]] },
+      { k: "order", a: "Ich frage mich, warum er sich nicht gemeldet hat." }
+    ] },
+    /* Paket 26 */ { t: "Passiv: Vergangenheit und Modalverben", z: "Ich kann das Passiv im Präteritum, Perfekt und mit Modalverben bilden.", w: { de: "erfinden", es: "inventar" }, ex: [
+      { k: "mc", q: "Das Telefon ___ 1876 erfunden.", o: ["wurde", "wird", "hatte"] },
+      { k: "pair", p: [["Man baut das Haus.", "Das Haus wird gebaut."], ["Man baute das Haus.", "Das Haus wurde gebaut."], ["Man muss das Haus bauen.", "Das Haus muss gebaut werden."], ["Man hat das Haus gebaut.", "Das Haus ist gebaut worden."]] },
+      { k: "gap", q: "Das Rathaus ___ 1890 gebaut. Die Hausaufgaben müssen bis Freitag gemacht ___. Der Dieb ist gestern ___ worden. (detenido)", a: [["wurde"], ["werden"], ["verhaftet", "festgenommen"]] },
+      { k: "mc", say: "Der Fernseher wurde 1926 zum ersten Mal öffentlich vorgeführt. Seitdem wurde er ständig weiterentwickelt.", q: "Hör zu. Was passierte 1926?", o: ["Der Fernseher wurde zum ersten Mal öffentlich gezeigt.", "Der Fernseher wurde verboten.", "Der erste Farbfernseher wurde verkauft."] },
+      { k: "order", a: "Die Brücke musste wegen der Schäden gesperrt werden." }
+    ] },
+    /* Paket 27 */ { t: "Nomen-Verb-Verbindungen", z: "Ich kenne 8 Nomen-Verb-Verbindungen.", w: { de: "eine Entscheidung treffen", es: "tomar una decisión" }, ex: [
+      { k: "mc", q: "eine Frage …", o: ["stellen", "machen", "geben"] },
+      { k: "pair", p: [["Rücksicht", "nehmen"], ["Bescheid", "sagen"], ["eine Rolle", "spielen"], ["einen Vorschlag", "machen"], ["in Frage", "kommen"], ["zur Verfügung", "stehen"]] },
+      { k: "gap", q: "Bis morgen muss ich eine Entscheidung ___. Kannst du mir ___ geben, wenn du ankommst?", a: [["treffen"], ["Bescheid"]] },
+      { k: "tf", q: "Ist die Verbindung korrekt?", s: [["eine Frage stellen", true], ["eine Entscheidung machen", false], ["Kritik üben", true], ["Abschied nehmen", true]] },
+      { k: "order", a: "Er hat sich große Mühe gegeben, aber es hat nicht geklappt." }
+    ] },
+    /* Paket 28 */ { t: "Wortbildung: -ung, -heit, -keit", z: "Ich kann Nomen mit -ung, -heit und -keit bilden.", w: { de: "die Freiheit", es: "la libertad" }, ex: [
+      { k: "cat", i: "Welche Endung bekommt das Nomen?", c: ["-ung", "-heit", "-keit"], items: [["wohnen", 0], ["lösen", 0], ["bilden", 0], ["gesund", 1], ["frei", 1], ["krank", 1], ["freundlich", 2], ["möglich", 2], ["schwierig", 2]] },
+      { k: "gap", q: "Aus „möglich“ wird die ___. Aus „entscheiden“ wird die ___. Aus „sicher“ wird die ___.", a: [["Möglichkeit"], ["Entscheidung"], ["Sicherheit"]] },
+      { k: "mc", q: "Welches Wort ist KEIN Nomen?", o: ["freundlich", "die Freundschaft", "die Freundlichkeit"] },
+      { k: "word", a: "Gesundheit", h: "la salud" },
+      { k: "order", a: "Die Lösung dieser Aufgabe ist nicht einfach." }
+    ] },
+    /* Paket 29 */ { t: "Diskutieren", z: "Ich kann in einer Diskussion zustimmen, widersprechen und abwägen.", w: { de: "einerseits … andererseits", es: "por un lado … por otro" }, ex: [
+      { k: "mc", q: "Wie widersprichst du höflich?", o: ["Da bin ich anderer Meinung.", "Das ist Quatsch!", "Du hast keine Ahnung."] },
+      { k: "pair", p: [["Ich stimme dir zu.", "Estoy de acuerdo contigo."], ["Das sehe ich anders.", "Lo veo de otra manera."], ["Da hast du recht.", "Tienes razón."], ["Ich bin mir nicht sicher.", "No estoy seguro."], ["Das kommt darauf an.", "Depende."]] },
+      { k: "gap", q: "Meiner ___ nach sollte die Schule später beginnen. ___ ist das Handy praktisch, andererseits macht es süchtig.", a: [["Meinung"], ["Einerseits"]] },
+      { k: "tf", q: "Ist das Zustimmung?", s: [["Da hast du völlig recht.", true], ["Das sehe ich ganz anders.", false], ["Genau meine Meinung!", true], ["Da muss ich dir widersprechen.", false]] },
+      { k: "order", a: "Einerseits ist das Handy praktisch, andererseits macht es süchtig." }
+    ] },
+    /* Paket 30 */ { t: "Finale: Alles im Mix", z: "Ich wiederhole die wichtigste B1-Grammatik.", w: { de: "durchhalten", es: "perseverar" }, ex: [
+      { k: "mc", q: "Welcher Satz ist korrekt?", o: ["Obwohl es schwer war, habe ich durchgehalten.", "Obwohl es war schwer, habe ich durchgehalten.", "Obwohl es schwer war, ich habe durchgehalten."] },
+      { k: "pair", i: "Welche Grammatik ist das?", p: [["Das Haus wurde gebaut.", "Passiv"], ["Ich hätte gern mehr Zeit.", "Konjunktiv II"], ["Der Mann, dem ich helfe …", "Relativsatz"], ["Nachdem ich gegessen hatte, …", "Plusquamperfekt"], ["Obwohl es regnete, …", "Konzessivsatz"]] },
+      { k: "gap", q: "Wenn ich mehr Zeit ___, würde ich noch mehr lesen. Das ist die Schule, ___ Direktorin sehr nett ist. Nachdem ich alle Übungen beendet ___, war ich stolz.", a: [["hätte"], ["deren"], ["hatte"]] },
+      { k: "tf", q: "Ist der Satz korrekt?", s: [["Wegen des Regens fiel das Konzert aus.", true], ["Ich weiß nicht, ob er kommt.", true], ["Das Haus wurde im Jahr 2000 gebaut worden.", false], ["Ich freue mich darauf, dich zu sehen.", true]] },
+      { k: "order", a: "Ich bin stolz darauf, dass ich es geschafft habe." }
+    ] }
+  ]
+};
+/* ===== Ende der Übungspakete ===== */
+</script>
+<script>
+(() => {
+  "use strict";
+  const $ = id => document.getElementById(id);
+  const isStr = v => typeof v === "string";
+  // ---------- Hilfen ----------
+  function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
+  function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+  function shuffleDiff(a, same) { if (a.length < 2) return a.slice(); for (let k = 0; k < 20; k++) { const s = shuffle(a); if (!same(s)) return s; } return a.slice().reverse(); }
+  function norm(s) {
+    return String(s || "").toLowerCase().replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/ß/g, "ss")
+      .replace(/[.,!?;:¿¡"„“…]/g, "").replace(/\s+/g, " ").trim();
+  }
+  function toast(t) { const e = $("toast"); e.textContent = t; e.classList.remove("hidden"); clearTimeout(toast.t); toast.t = setTimeout(() => e.classList.add("hidden"), 2500); }
+  const pick = a => a[Math.floor(Math.random() * a.length)];
+
+
+  // Vorlesen (Sprachausgabe des Geräts)
+  let deVoice = null;
+  function pickVoice() { try { const v = speechSynthesis.getVoices(); deVoice = v.find(x => /^de(-|_)DE/i.test(x.lang)) || v.find(x => /^de/i.test(x.lang)) || null; } catch (e) {} }
+  if ("speechSynthesis" in window) { pickVoice(); try { speechSynthesis.onvoiceschanged = pickVoice; } catch (e) {} }
+  function speak(text, slow) {
+    if (!("speechSynthesis" in window)) { toast("Vorlesen wird auf diesem Gerät nicht unterstützt."); return; }
+    try {
+      speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text); u.lang = "de-DE"; if (deVoice) u.voice = deVoice; u.rate = slow ? 0.7 : 0.95;
+      speechSynthesis.speak(u);
+    } catch (e) {}
+  }
+  function sayBtn(text) { const b = el("button", "say", "🔊"); b.type = "button"; b.title = "Anhören (zweimal tippen = langsam)"; let slow = false; b.onclick = () => { speak(text, slow); slow = !slow; }; return b; }
+
+
+  const INSTR = {
+    mc: ["Wähle die richtige Antwort.", "Elige la respuesta correcta."],
+    mcSay: ["Hör zu und wähle.", "Escucha y elige."],
+    tf: ["Richtig oder falsch?", "¿Verdadero o falso?"],
+    gap: ["Ergänze die Lücken.", "Completa los huecos."],
+    order: ["Bilde den Satz. Tippe die Wörter in der richtigen Reihenfolge an.", "Forma la frase. Toca las palabras en el orden correcto."],
+    pair: ["Finde die Paare. Tippe links, dann rechts.", "Encuentra las parejas. Toca a la izquierda y luego a la derecha."],
+    cat: ["Sortiere. Tippe ein Wort an, dann die passende Gruppe.", "Ordena. Toca una palabra y luego el grupo correcto."],
+    word: ["Buchstabensalat: Bilde das Wort.", "Letras desordenadas: forma la palabra."]
+  };
+
+  const RENDER = {
+    mc(ex, api) {
+      const head = el("div"); head.style.cssText = "display:flex;gap:10px;align-items:center";
+      if (ex.say) head.append(sayBtn(ex.say));
+      head.append(el("div", "q", ex.q || "")); api.box.append(head);
+      const opts = el("div", "opts");
+      const list = shuffle((ex.o || []).map((t, i) => ({ t, ok: i === 0 })));
+      list.forEach(o => {
+        const b = el("button", "", o.t); b.type = "button";
+        b.onclick = () => {
+          opts.querySelectorAll("button").forEach((x, j) => { x.disabled = true; if (list[j].ok) x.classList.add("right"); });
+          if (!o.ok) b.classList.add("wrong");
+          api.done(o.ok, o.ok ? null : "Richtig ist: " + list.find(x => x.ok).t);
+        };
+        opts.append(b);
+      });
+      api.box.append(opts);
+      if (ex.say) setTimeout(() => speak(ex.say), 300);
+    },
+
+    tf(ex, api) {
+      if (ex.q) api.box.append(el("div", "q", ex.q));
+      const wrap = el("div", "tf"); const answers = []; const rows = [];
+      const chk = checkBtn(); chk.disabled = true;
+      (ex.s || []).forEach(([txt], i) => {
+        const it = el("div", "item"); it.append(el("div", "txt", txt));
+        const yes = el("button", "small", "richtig ✓"), no = el("button", "small", "falsch ✗"); yes.type = no.type = "button";
+        const set = v => { answers[i] = v; yes.classList.toggle("active", v === true); no.classList.toggle("active", v === false); chk.disabled = answers.filter(x => x !== undefined).length < ex.s.length; };
+        yes.onclick = () => set(true); no.onclick = () => set(false);
+        it.append(yes, no); wrap.append(it); rows.push([yes, no]);
+      });
+      api.box.append(wrap); api.act.append(chk);
+      chk.onclick = () => {
+        let all = true;
+        rows.forEach(([yes, no], i) => {
+          const v = ex.s[i][1]; yes.disabled = no.disabled = true; yes.classList.remove("active"); no.classList.remove("active");
+          (v ? yes : no).classList.add("right");
+          if (answers[i] !== v) { (answers[i] ? yes : no).classList.add("wrong"); all = false; }
+        });
+        api.done(all, all ? null : "Schau dir die grünen Lösungen an.");
+      };
+    },
+
+    gap(ex, api) {
+      const parts = String(ex.q || "").split("___");
+      const line = el("div", "gapline"); const inputs = []; let lastInput = null;
+      const chk = checkBtn();
+      parts.forEach((p, i) => {
+        line.append(document.createTextNode(p));
+        if (i < parts.length - 1) {
+          const inp = el("input"); inp.type = "text"; inp.autocomplete = "off"; inp.spellcheck = false; inp.setAttribute("autocapitalize", "off"); inp.setAttribute("autocorrect", "off");
+          inp.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); const nx = inputs[inputs.indexOf(inp) + 1]; if (nx) nx.focus(); else chk.click(); } });
+          inp.addEventListener("focus", () => { lastInput = inp; });
+          inputs.push(inp); line.append(inp);
+        }
+      });
+      api.box.append(line);
+      const keys = el("div", "keys");
+      ["ä", "ö", "ü", "ß", "Ä", "Ö", "Ü"].forEach(ch => {
+        const k = el("button", "small", ch); k.type = "button";
+        k.addEventListener("mousedown", e => e.preventDefault());
+        k.onclick = () => { const t = lastInput || inputs[0]; if (!t || t.disabled) return; const s = t.selectionStart ?? t.value.length, e2 = t.selectionEnd ?? s; t.value = t.value.slice(0, s) + ch + t.value.slice(e2); t.focus(); t.setSelectionRange(s + 1, s + 1); };
+        keys.append(k);
+      });
+      api.box.append(keys); api.act.append(chk);
+      chk.onclick = () => {
+        let all = true; const sol = [];
+        inputs.forEach((inp, i) => {
+          const okList = ((ex.a || [])[i] || []);
+          const right = okList.map(norm).includes(norm(inp.value));
+          inp.disabled = true; inp.classList.add(right ? "right" : "wrong");
+          if (!right) all = false;
+          sol.push(okList[0] || "");
+        });
+        keys.remove();
+        api.done(all, all ? null : "Lösung: " + sol.join(" · "));
+      };
+      setTimeout(() => inputs[0] && inputs[0].focus(), 50);
+    },
+
+    order(ex, api) {
+      const words = String(ex.a || "").split(/\s+/).filter(Boolean);
+      const accepted = [ex.a].concat(ex.alt || []).map(norm);
+      const target = el("div", "chips target"), pool = el("div", "chips");
+      const chk = checkBtn(); chk.disabled = true;
+      shuffleDiff(words, s => accepted.includes(norm(s.join(" ")))).forEach(w => {
+        const c = el("button", "chip", w); c.type = "button";
+        c.onclick = () => { (c.parentNode === pool ? target : pool).append(c); chk.disabled = pool.children.length > 0; };
+        pool.append(c);
+      });
+      if (ex.say) api.box.append(sayBtn(ex.say));
+      api.box.append(target, pool); api.act.append(chk);
+      chk.onclick = () => {
+        const built = [...target.children].map(c => c.textContent).join(" ");
+        const ok = accepted.includes(norm(built));
+        [...target.children].forEach(c => { c.disabled = true; c.classList.add(ok ? "right" : "wrong"); });
+        api.done(ok, ok ? null : "Richtig ist: " + ex.a);
+      };
+    },
+
+    pair(ex, api) {
+      const pairs = (ex.p || []).map((p, i) => ({ l: p[0], r: p[1], i }));
+      const wrap = el("div", "pairs"), L = el("div", "col"), Rc = el("div", "col");
+      let sel = null, mistakes = 0, matched = 0;
+      shuffle(pairs).forEach(p => { const b = el("button", "", p.l); b.type = "button"; b._i = p.i; L.append(b); });
+      shuffleDiff(pairs, s => s.every((p, k) => L.children[k]._i === p.i)).forEach(p => { const b = el("button", "", p.r); b.type = "button"; b._i = p.i; Rc.append(b); });
+      const flash = b => { b.classList.add("flash"); setTimeout(() => b.classList.remove("flash"), 320); };
+      L.addEventListener("click", e => { const b = e.target.closest("button"); if (!b || b.disabled) return; [...L.children].forEach(x => x.classList.remove("sel")); sel = b; b.classList.add("sel"); });
+      Rc.addEventListener("click", e => {
+        const b = e.target.closest("button"); if (!b || b.disabled) return;
+        if (!sel) { flash(b); toast("Tippe zuerst links."); return; }
+        if (sel._i === b._i) {
+          [sel, b].forEach(x => { x.disabled = true; x.classList.remove("sel"); x.classList.add("right"); }); sel = null; matched++;
+          if (matched === pairs.length) api.done(mistakes <= 1, mistakes <= 1 ? null : "Geschafft – mit " + mistakes + " Fehlversuchen.");
+        } else { mistakes++; flash(b); }
+      });
+      wrap.append(L, Rc); api.box.append(wrap);
+    },
+
+    cat(ex, api) {
+      const items = Array.isArray(ex.items) ? ex.items : [];
+      if (ex.q) api.box.append(el("div", "q", ex.q));
+      const pool = el("div", "chips"); let sel = null;
+      const chk = checkBtn(); chk.disabled = true;
+      shuffle(items).forEach(([w, c]) => { const ch = el("button", "chip", w); ch.type = "button"; ch._c = c; pool.append(ch); });
+      const cats = el("div", "cats"); const boxes = [];
+      function update() { boxes.forEach(b => b.classList.toggle("armed", !!sel)); chk.disabled = pool.children.length > 0; }
+      (ex.c || []).forEach((name, ci) => {
+        const box = el("div", "cat"); box.append(el("h3", "", name)); const inner = el("div", "chips"); box.append(inner); box._inner = inner; box._ci = ci;
+        box.onclick = e => {
+          if (box._locked) return;
+          const chip = e.target.closest(".chip");
+          if (chip && chip.parentNode === inner && !sel) { pool.append(chip); update(); return; } // zurücklegen
+          if (sel) { inner.append(sel); sel.classList.remove("sel"); sel = null; update(); }
+        };
+        boxes.push(box); cats.append(box);
+      });
+      pool.addEventListener("click", e => {
+        const ch = e.target.closest(".chip"); if (!ch) return;
+        [...pool.children].forEach(x => x.classList.remove("sel"));
+        sel = ch === sel ? null : ch; if (sel) sel.classList.add("sel"); update();
+      });
+      api.box.append(pool, cats); api.act.append(chk);
+      chk.onclick = () => {
+        let wrong = 0;
+        boxes.forEach(b => { b._locked = true; b.classList.remove("armed"); [...b._inner.children].forEach(ch => { const ok = ch._c === b._ci; ch.classList.add(ok ? "right" : "wrong"); if (!ok) { wrong++; ch.textContent += " → " + ex.c[ch._c]; } ch.disabled = true; }); });
+        api.done(wrong === 0, wrong === 0 ? null : wrong + (wrong === 1 ? " Wort ist" : " Wörter sind") + " in der falschen Gruppe.");
+      };
+    },
+
+    word(ex, api) {
+      const word = String(ex.a || "");
+      const letters = [...word.toUpperCase()];
+      const q = el("div"); q.style.cssText = "display:flex;gap:10px;align-items:center;margin:8px 0 12px";
+      q.append(sayBtn(word)); if (ex.h) { const h = el("div", "q", "Hinweis: " + ex.h); h.style.margin = "0"; q.append(h); }
+      const target = el("div", "chips target"), pool = el("div", "chips");
+      const chk = checkBtn(); chk.disabled = true;
+      shuffleDiff(letters, s => s.join("") === letters.join("")).forEach(ch => {
+        const c = el("button", "chip letter", ch); c.type = "button";
+        c.onclick = () => { (c.parentNode === pool ? target : pool).append(c); chk.disabled = pool.children.length > 0; };
+        pool.append(c);
+      });
+      api.box.append(q, target, pool); api.act.append(chk);
+      chk.onclick = () => {
+        const built = [...target.children].map(c => c.textContent).join("");
+        const ok = built === letters.join("");
+        [...target.children].forEach(c => { c.disabled = true; c.classList.add(ok ? "right" : "wrong"); });
+        api.done(ok, ok ? null : "Richtig ist: " + word);
+      };
+    }
+  };
+
+
+  function checkBtn(label) { const b = el("button", "primary", label || "Prüfen"); b.type = "button"; return b; }
+
+  // ---------- Seite ----------
+  const LV = { a1: "A1", a2: "A2", b1: "B1+" };
+  const UI = {
+    de: { lead: "Kurze Übungspakete mit je einem Lernziel: etwa 5 Minuten, direkt im Browser, mit Auswertung.", paket: "Paket", count: (n, d) => n + " Pakete · " + d + " erledigt", back: "← Alle Pakete", word: "Schlüsselwort", done: "Paket geschafft!", perfect: "Perfekt!", res: (s, n) => s + " von " + n + " Aufgaben richtig.", again: "Nochmal üben", next: "Nächstes Paket →", list: "Alle Pakete", goal: "Lernziel ✓" },
+    es: { lead: "Paquetes cortos de ejercicios, cada uno con un objetivo: unos 5 minutos, en el navegador y con evaluación.", paket: "Paquete", count: (n, d) => n + " paquetes · " + d + " hechos", back: "← Todos los paquetes", word: "Palabra clave", done: "¡Paquete completado!", perfect: "¡Perfecto!", res: (s, n) => s + " de " + n + " tareas correctas.", again: "Repetir", next: "Siguiente paquete →", list: "Todos los paquetes", goal: "Objetivo ✓" }
+  };
+  let L = "de";
+  try { L = localStorage.getItem("dg-lang") || ((navigator.language || "").toLowerCase().startsWith("es") ? "es" : "de"); } catch (e) {}
+  let level = "a1";
+  try { const s = localStorage.getItem("dg-pakete-level"); if (LV[s]) level = s; } catch (e) {}
+
+  function getProg() { try { return JSON.parse(localStorage.getItem("dg-pakete") || "{}") || {}; } catch (e) { return {}; } }
+  function setProg(lv, n, s, total) {
+    const p = getProg(); p[lv] = p[lv] || {}; const old = p[lv][n];
+    if (!old || s > old.s) p[lv][n] = { s, n: total };
+    try { localStorage.setItem("dg-pakete", JSON.stringify(p)); } catch (e) {}
+  }
+  function stars(s, n) { if (!n) return 0; const r = s / n; return r >= 1 ? 3 : r >= 0.7 ? 2 : 1; }
+
+  function renderList() {
+    const t = UI[L];
+    $("lead").textContent = t.lead;
+    const tabs = $("tabs"); tabs.textContent = "";
+    for (const k of Object.keys(LV)) {
+      const b = el("button", "tab", LV[k]); b.type = "button"; b.setAttribute("role", "tab"); b.setAttribute("aria-selected", k === level);
+      b.onclick = () => { level = k; try { localStorage.setItem("dg-pakete-level", k); } catch (e) {} history.replaceState(null, "", "#" + k); renderList(); };
+      tabs.append(b);
+    }
+    const list = PAKETE[level] || [], prog = getProg()[level] || {};
+    $("count").textContent = t.count(list.length, Object.keys(prog).length);
+    const grid = $("grid"); grid.textContent = "";
+    list.forEach((p, i) => {
+      const n = i + 1, b = el("button", "pk"); b.type = "button";
+      const pr = prog[n]; if (pr) b.classList.add("done");
+      b.append(el("span", "no", LV[level] + " · " + t.paket + " " + n), el("h3", "", p.z || p.t), el("span", "th", p.t), el("span", "st", pr ? "★".repeat(stars(pr.s, pr.n)) : ""));
+      b.onclick = () => { location.hash = level + "-" + n; };
+      grid.append(b);
+    });
+  }
+
+  let run = null;
+  function openPk(lv, n) {
+    const data = (PAKETE[lv] || [])[n - 1]; if (!data) { showList(); return; }
+    level = lv;
+    run = { lv, n, data, idx: 0, results: [] };
+    $("listView").classList.add("hidden"); $("pkView").classList.remove("hidden");
+    $("backList").textContent = UI[L].back;
+    $("pkKicker").textContent = LV[lv] + " · " + UI[L].paket + " " + n + " · " + data.t;
+    $("pkGoal").textContent = "🎯 " + (data.z || data.t);
+    document.title = (data.z || data.t) + " | Deutsch-Gym";
+    window.scrollTo(0, 0);
+    showStep();
+  }
+  function showList() {
+    run = null; try { speechSynthesis.cancel(); } catch (e) {}
+    $("pkView").classList.add("hidden"); $("listView").classList.remove("hidden");
+    document.title = "Übungspakete A1, A2, B1+ | Deutsch-Gym";
+    renderList();
+  }
+  function wordCard(w) {
+    const c = el("div", "word");
+    const t = el("div"); t.append(el("div", "lbl", UI[L].word), el("div", "de", w.de || ""), el("div", "es", w.es || ""));
+    c.append(sayBtn(w.de || ""), t); return c;
+  }
+  function showStep() {
+    const body = $("pkBody"); body.textContent = "";
+    const { data } = run;
+    if (run.idx >= data.ex.length) { finish(body); return; }
+    if (run.idx === 0 && data.w) body.append(wordCard(data.w));
+    const dots = el("div", "dots");
+    data.ex.forEach((_, i) => { const s = el("span"); if (i === run.idx) s.className = "cur"; else if (i < run.idx) s.className = run.results[i] ? "ok" : "no"; dots.append(s); });
+    body.append(dots);
+    const ex = data.ex[run.idx];
+    const box = el("div", "task"); body.append(box);
+    const fb = el("div", "feedback"); const act = el("div", "actions");
+    const kind = ex.k === "mc" && ex.say ? "mcSay" : ex.k;
+    const ins = INSTR[kind] || ["", ""];
+    box.append(el("div", "instr", isStr(ex.i) ? ex.i : ins[0]));
+    if (run.lv !== "b1" || L === "es") { const es = isStr(ex.ie) ? ex.ie : (isStr(ex.i) ? "" : ins[1]); if (es) box.append(el("div", "instr-es", es)); }
+    const api = {
+      box, fb, act,
+      done(ok, msg) {
+        run.results[run.idx] = !!ok;
+        fb.className = "feedback " + (ok ? "ok" : "no");
+        fb.textContent = msg || (ok ? pick(["Super!", "Richtig!", "Toll gemacht!", "Prima!", "Klasse!"]) : "Leider nicht ganz.");
+        act.textContent = "";
+        const nx = el("button", "primary", run.idx + 1 < run.data.ex.length ? "Weiter →" : "Fertig!"); nx.type = "button";
+        nx.onclick = () => { run.idx++; showStep(); };
+        act.append(nx); nx.focus();
+      }
+    };
+    const R = RENDER[ex.k];
+    if (R) R(ex, api); else box.append(el("p", "", "Unbekannter Übungstyp: " + ex.k));
+    body.append(fb, act);
+  }
+  function finish(body) {
+    const t = UI[L], n = run.data.ex.length, s = run.results.filter(Boolean).length;
+    setProg(run.lv, run.n, s, n);
+    const f = el("div", "finish");
+    f.append(el("div", "stars", "★".repeat(stars(s, n)) + "☆".repeat(3 - stars(s, n))),
+      el("div", "big", s === n ? t.perfect + " " + t.done : t.done),
+      el("p", "", t.res(s, n)),
+      el("p", "", t.goal + " " + (run.data.z || "")));
+    const a = el("div", "actions"); a.style.justifyContent = "center"; a.style.marginTop = "14px";
+    const again = el("button", "", t.again); again.type = "button"; again.onclick = () => openPk(run.lv, run.n);
+    a.append(again);
+    if (run.n < PAKETE[run.lv].length) { const nx = el("button", "primary", t.next); nx.type = "button"; const lv = run.lv, nn = run.n + 1; nx.onclick = () => { location.hash = lv + "-" + nn; }; a.append(nx); }
+    const back = el("button", "", t.list); back.type = "button"; back.onclick = () => { location.hash = run.lv; }; a.append(back);
+    f.append(a); body.append(f);
+  }
+
+  // Adresse: #a2 (Liste) oder #a2-7 (Paket 7)
+  function route() {
+    const m = /^#(a1|a2|b1)(?:-(\d+))?$/.exec(location.hash);
+    if (m) { level = m[1]; if (m[2]) { openPk(m[1], +m[2]); return; } }
+    showList();
+  }
+  window.addEventListener("hashchange", route);
+  $("backList").onclick = () => { location.hash = level; };
+
+  function setLang(l) {
+    L = l; document.documentElement.lang = l;
+    try { localStorage.setItem("dg-lang", l); } catch (e) {}
+    $("lang").querySelectorAll("span").forEach(s => s.classList.toggle("on", s.dataset.l === l));
+    $("h1").textContent = l === "es" ? "Paquetes de ejercicios" : "Übungspakete";
+    $("back").textContent = "← Deutsch-Gym";
+    if (run) { $("backList").textContent = UI[L].back; showStep(); } else renderList();
+  }
+  $("lang").onclick = () => setLang(L === "es" ? "de" : "es");
+  setLang(L);
+  route();
+})();
+</script>
+</body>
+</html>

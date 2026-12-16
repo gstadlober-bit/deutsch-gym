@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LearningView en español</title>
+<meta name="claude:search" content="Guía rápida en español para usar LearningView, una plataforma escolar con la interfaz en alemán. Muestra con dibujos dónde están las tareas y el calendario, cómo abrir una tarea y un pequeño diccionario alemán–español. Pensada para familias y niños de primaria; diseño rojo y blanco de flip alemán.">
+<link href="../fonts/fonts.css" rel="stylesheet">
+<link rel="icon" href="../img/symbol-flip-aleman.svg" type="image/svg+xml">
+<meta name="description" content="Guía rápida en español para LearningView: dónde están las tareas, dónde está el calendario y qué significan las palabras en alemán.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141215);--ink:light-dark(#1b1a1d,#f3f0ee);--red:light-dark(#c8102e,#a50d26);--red2:light-dark(#9e0c24,#7d0a1d);--soft:light-dark(#f6f1ee,#1f1c20);--line:light-dark(#e4dcd8,#35303a);--mute:light-dark(#5b5560,#b8b0b6);--sun:#ffd23f;--lv:#0a87d4;--lv2:#0670b2;--pur:#7a1fa2;--card:light-dark(#ffffff,#24202a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;letter-spacing:-.02em;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,5vw,52px);font-weight:800}
+h2{font-size:clamp(28px,3.6vw,40px);font-weight:800}
+h3{font-size:20px;font-weight:700}
+p{margin:0}a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(36px,5vw,64px) max(5vw,16px)}
+.soft{background:var(--soft)}
+.nav{position:sticky;top:0;z-index:5;background:var(--red);color:#fff;padding:10px max(5vw,16px)}
+.nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px}
+.logo{display:flex;align-items:center;margin-right:auto;text-decoration:none}
+.logo img{display:block;height:36px;width:auto}
+.nav nav{display:flex;flex-wrap:wrap;gap:2px}
+.nav nav a{text-decoration:none;padding:10px;border-radius:6px;font-weight:600;font-size:16px}
+.nav nav a:hover,.nav nav a:focus-visible{background:var(--red2);outline:none}
+.hero{background:var(--red);color:#fff;padding-top:clamp(20px,3vw,40px)}
+.hero .lead{font-size:clamp(18px,2vw,21px);max-width:44ch;margin-top:14px}
+.hero ol.steps li::before{background:#fff;color:var(--red)}
+.hero .meta{font-size:15px;opacity:.9;margin-top:10px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:start}
+@media(max-width:860px){.cols{grid-template-columns:minmax(0,1fr)}}
+.intro{max-width:62ch;margin:12px 0 24px;color:var(--mute)}
+ol.steps{list-style:none;padding:0;margin:0;display:grid;gap:14px;counter-reset:s}
+ol.steps li{counter-increment:s;display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:start}
+ol.steps li::before{content:counter(s);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--red);color:#fff;font:800 19px Archivo,sans-serif}
+.de{font-weight:700;background:light-dark(#fff3c4,#4a3d10);border-radius:4px;padding:0 5px;white-space:nowrap}
+.note{margin-top:20px;padding:14px 16px;border-radius:10px;background:var(--card);border:1px solid var(--line);font-size:16px}
+.note b{color:var(--red)}
+
+/* --- dibujos de LearningView --- */
+.screen{border-radius:14px;overflow:hidden;box-shadow:0 14px 40px rgba(0,0,0,.25);background:light-dark(#f3f4f7,#1c1d22);color:#1b1a1d;border:3px solid #fff}
+.bar{background:var(--lv);color:#fff;display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));align-items:start;gap:10px 4px;padding:12px}
+.course{grid-column:1/-1;display:flex;align-items:center;gap:8px;max-width:220px;padding:6px 8px;border-radius:8px;font-weight:700;font-size:15px}
+.course i{width:30px;height:30px;border-radius:6px;background:var(--lv);opacity:.35;display:block;flex:none}
+.ico{display:grid;justify-items:center;gap:4px;text-align:center;padding:6px 2px;border-radius:10px;position:relative}
+.ico svg{width:30px;height:30px}
+.ico b{font:700 13px/1.15 "Source Sans 3",sans-serif}
+.ico small{font-size:12px;line-height:1.1;opacity:.85}
+.ico.hot{background:#fff;color:var(--lv2);outline:3px solid var(--sun);outline-offset:-1px}
+.ico.hot::after{content:attr(data-n);position:absolute;top:-4px;right:12px;background:var(--red);color:#fff;font:800 12px/20px Archivo,sans-serif;min-width:20px;border-radius:10px;padding:0 4px}
+.course.hot{background:#fff;color:var(--lv2);outline:3px solid var(--sun)}
+.body{padding:14px;display:grid;gap:8px;color:light-dark(#1b1a1d,#eee)}
+.row{background:light-dark(#fff,#2a2b31);border-radius:8px;padding:10px 12px;font-weight:700;font-size:15px;display:flex;gap:10px;align-items:center}
+.row::before{content:"›";color:var(--mute);font-size:20px;line-height:1}
+.row.m{color:#1d6fd0}.row.d{color:var(--pur)}.row.n{color:#2b8a3e}
+.row span{font-weight:400;color:var(--mute);margin-left:auto;font-size:14px}
+.chat{justify-self:end;display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--mute)}
+.chat svg{width:34px;height:34px;padding:6px;border-radius:8px;background:var(--lv);color:#fff}
+.legend{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:16px;font-size:15px}
+.legend span{display:flex;align-items:center;gap:8px}
+.legend i{width:18px;height:18px;border-radius:5px;background:#fff;outline:3px solid var(--sun);display:block}
+
+/* camino de la tarea */
+.path{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:8px}
+@media(max-width:700px){.path{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.path div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;display:grid;gap:8px;align-content:start}
+.path em{font-style:normal;font:800 14px Archivo,sans-serif;color:var(--red)}
+.path .tile{border-radius:8px;color:#fff;background:var(--pur);font-weight:700;font-size:14px;padding:10px;min-height:64px;display:grid;align-content:end}
+.path .tile.t{width:64px;height:64px;min-height:0;display:grid;place-items:center;padding:0}
+.path .tile.t svg{width:44px;height:44px}
+
+/* ventana de una tarea */
+.task{background:var(--card);border-radius:14px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.18);border:1px solid var(--line)}
+.task header{background:var(--pur);color:#fff;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:12px 14px;font-weight:700}
+.task header .t{margin-right:auto}
+.task header span{background:rgba(255,255,255,.2);border-radius:6px;padding:2px 8px;font-size:14px}
+.task .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:14px;padding:14px}
+@media(max-width:560px){.task .in{grid-template-columns:minmax(0,1fr)}}
+.task .txt{border:2px dashed var(--line);border-radius:10px;padding:12px;font-size:15px;color:var(--mute)}
+.task ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.task li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:center;font-size:15px}
+.task li i{width:28px;height:28px;border-radius:6px;background:var(--pur);display:block}
+.task li b{display:block;line-height:1.2}
+.task li small{color:var(--mute);display:block;line-height:1.2}
+.task li.hot i{background:var(--red)}
+.task .st{grid-column:1/-1;font-size:14px;color:var(--mute);border-top:1px solid var(--line);padding-top:10px}
+
+/* calendario */
+.cal{background:var(--card);border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.18);border:1px solid var(--line);padding:14px;position:relative}
+.cal .top{display:flex;align-items:center;gap:10px;font:800 18px Archivo,sans-serif;margin-bottom:10px}
+.cal .top svg{width:24px;height:24px;color:var(--lv)}
+.cal .top span{margin-left:auto;font:600 14px "Source Sans 3",sans-serif;color:var(--lv)}
+.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;font-size:13px}
+.grid b{text-align:center;padding:4px;background:light-dark(#e8f3fb,#1d3346);border-radius:4px}
+.grid div{min-height:52px;border:1px solid var(--line);border-radius:4px;padding:3px 5px;color:var(--mute)}
+.grid div.on{outline:3px solid var(--sun);outline-offset:-2px;background:light-dark(#fffbe6,#3a3214);color:var(--ink);font-weight:700}
+.grid div i{display:block;margin-top:4px;height:14px;border-radius:3px;background:var(--pur)}
+.pop{margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;box-shadow:0 8px 24px rgba(0,0,0,.2);font-size:14px;display:grid;gap:6px;max-width:230px}
+.pop b{font-size:13px;color:var(--mute)}
+.pop span{background:var(--lv);color:#fff;font-weight:700;border-radius:6px;padding:6px 10px;justify-self:start}
+
+
+/* diccionario */
+.dict{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px 24px}
+.dict div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:8px 0}
+.dict div b{font-family:Archivo,sans-serif}
+.dict div span{color:var(--mute);text-align:right}
+.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.tips div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;display:grid;gap:6px;align-content:start}
+.tips h3{color:var(--red)}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:8px;font-weight:700;text-decoration:none;font-family:Archivo,sans-serif;background:var(--red);color:#fff;margin-top:22px}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+footer{background:var(--red);color:#fff;font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+@media print{.nav{position:static}.screen,.task,.cal{box-shadow:none}.band{padding:20px 12px}section{break-inside:avoid}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M8.5 3h7l-1 6 3.5 3.5V14h-12v-1.5L9.5 9z M12 14v7" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+    <symbol id="i-port" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="10" r="2.6" fill="currentColor"/><path d="M8 17c1-3 7-3 8 0" fill="currentColor"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="4" y="8" width="12" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 8V5a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1h-3" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 10h18M8 3v4M16 3v4M7 14h2M11 14h2M15 14h2M7 17.5h2M11 17.5h2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-act" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.6-5.9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M20 3.5V8h-4.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 8v4.5l3 2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H10l-5 4v-4H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z" fill="currentColor"/><path d="M9 11h6M9 14h6M9 17h4" stroke="#7a1fa2" stroke-width="1.6"/></symbol>
+  </defs>
+</svg>
+
+<header class="nav"><div class="wrap">
+  <a class="logo" href="../"><img src="../img/logo-flip-aleman-weiss.svg" alt="flip alemán"></a>
+  <nav><a href="#barra">La barra</a><a href="#tareas">Tareas</a><a href="#calendario">Calendario</a><a href="#palabras">Palabras</a></nav>
+</div></header>
+
+<section class="band hero" id="barra"><div class="wrap cols">
+  <div>
+    <h1>LearningView en español: lo más importante</h1>
+    <p class="lead">LearningView está solo en alemán. Esta guía muestra con dibujos dónde están las tareas y dónde está el calendario. Para familias y niños de primaria.</p>
+    <p class="meta">Guía no oficial de flip alemán, diciembre de 2026. Cada curso puede verse un poco distinto.</p>
+    <ol class="steps" style="margin-top:26px">
+      <li><p>Arriba hay una <b>barra azul</b>. Ahí están casi todos los botones.</p></li>
+      <li><p>La <b>chincheta</b> lleva a tus <b>tareas pendientes</b>.</p></li>
+      <li><p>La <b>hoja con cuadritos</b> abre tu <b>calendario</b>.</p></li>
+    </ol>
+  </div>
+  <figure style="margin:0">
+    <div class="screen" role="img" aria-label="Dibujo de la barra azul de LearningView con sus botones explicados en español">
+      <div class="bar">
+        <div class="course hot"><i></i><span>Mi curso<br><small style="font-weight:400">„Meine Kurse“</small></span></div>
+        <div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" fill="#ffe14d"/></svg><b>Mis notas</b><small>Notizen</small></div>
+        <div class="ico hot" data-n="7"><svg><use href="#i-pin"/></svg><b>Tareas pendientes</b><small>Offene Aufgaben</small></div>
+        <div class="ico"><svg><use href="#i-port"/></svg><b>Mi portafolio</b><small>Portfolio</small></div>
+        <div class="ico"><svg><use href="#i-copy"/></svg><b>Más</b><small>según el curso</small></div>
+        <div class="ico hot" data-n="!"><svg><use href="#i-cal"/></svg><b>Calendario</b><small>Kalender</small></div>
+        <div class="ico"><svg><use href="#i-act"/></svg><b>Novedades</b><small>Aktivitäten</small></div>
+      </div>
+      <div class="body">
+        <div class="row" style="justify-content:space-between">Aktuelles <span>Noticias del profe</span></div>
+        <div class="row m">Mathematik · …</div>
+        <div class="row d">Deutsch · …</div>
+        <div class="row n">Natur &amp; Technik · …</div>
+        <div class="chat">Chat <svg><use href="#i-chat"/></svg></div>
+      </div>
+    </div>
+    <figcaption class="legend"><span><i></i>Lo más importante</span><span>Los números rojos dicen cuántas cosas hay nuevas.</span></figcaption>
+  </figure>
+</div></section>
+
+<section class="band" id="entrar"><div class="wrap cols">
+  <div>
+    <h2>Entrar a LearningView</h2>
+    <p class="intro">Abre <a href="https://learningview.org/app" rel="noopener">learningview.org/app</a> en el navegador o usa la app. Aparece la ventana <span class="de">Anmelden</span> (iniciar sesión).</p>
+    <ol class="steps">
+      <li><p><span class="de">Login und Passwort</span>: escribe tu usuario y tu contraseña.</p></li>
+      <li><p><span class="de">Code-Karte</span>: si tienes una tarjeta con código QR, muéstrala a la cámara.</p></li>
+      <li><p>Arriba a la izquierda, en <span class="de">Meine Kurse</span> (mis cursos), elige el curso correcto.</p></li>
+    </ol>
+    <p class="note"><b>Importante:</b> no pulses <span class="de">Neues Konto erstellen</span> (crear cuenta nueva). Si no puedes entrar, pide ayuda al profesor. Para conseguir la contraseña del curso de alemán, escribe a Gerold Stadlober.</p>
+  </div>
+  <div class="screen" style="background:var(--lv);padding:22px" role="img" aria-label="Dibujo de la ventana para iniciar sesión">
+    <div style="background:#fff;border-radius:12px;padding:18px;display:grid;gap:12px;color:#1b1a1d">
+      <div style="font:800 20px Archivo,sans-serif">Anmelden <small style="font:400 15px 'Source Sans 3';color:#5b5560">= iniciar sesión</small></div>
+      <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px">
+        <div style="border:2px solid #7cc4ef;border-radius:10px;padding:12px;outline:3px solid var(--sun)"><b>Login und Passwort</b><br><small>usuario y contraseña</small></div>
+        <div style="border:2px solid #7cc4ef;border-radius:10px;padding:12px;outline:3px solid var(--sun)"><b>Code-Karte</b><br><small>tarjeta con código QR</small></div>
+      </div>
+      <div style="border:1px solid #c7ccd3;border-radius:8px;padding:10px;text-align:center;font-size:15px"><b>Mit Microsoft-Konto anmelden</b><br><small>solo si el profe lo dice</small></div>
+      <div style="text-align:center;font-size:15px;color:#9e0c24"><s>Neues Konto erstellen</s><br><small>no lo uses</small></div>
+    </div>
+    <p style="color:#fff;text-align:center;margin-top:12px;font-size:15px"><b>Auf diesem Gerät angemeldet bleiben</b> = no cerrar la sesión en este aparato</p>
+  </div>
+</div></section>
+
+<section class="band soft" id="tareas"><div class="wrap">
+  <h2>¿Dónde están mis tareas?</h2>
+  <p class="intro">Hay dos caminos. El más rápido es la chincheta.</p>
+  <div class="cols">
+    <div>
+      <h3>Camino rápido: la chincheta</h3>
+      <ol class="steps" style="margin-top:14px">
+        <li><p>Pulsa la <b>chincheta</b> en la barra azul. El número rojo dice cuántas tareas tienes pendientes.</p></li>
+        <li><p>Se abre la lista <span class="de">Offene Aufgaben</span> (tareas pendientes). Pulsa una tarea para abrirla.</p></li>
+        <li><p>Mira también <span class="de">Aktuelles</span> (novedades): ahí el profe deja avisos y tareas para hoy.</p></li>
+      </ol>
+    </div>
+    <div>
+      <h3>Camino largo: por las carpetas</h3>
+      <p style="margin-top:14px">Pulsa una materia y sigue entrando, como en carpetas:</p>
+      <div class="path" role="img" aria-label="Camino: curso, área, unidad, tarea">
+        <div><em>1 · Kurs</em><span>el curso</span><div class="tile" style="background:var(--lv)">Lernatelier</div></div>
+        <div><em>2 · Lernbereich</em><span>la materia</span><div class="tile" style="background:#fff;color:var(--pur);border:2px solid var(--pur)">Deutsch · …</div></div>
+        <div><em>3 · Lerneinheit</em><span>la unidad</span><div class="tile">Tema 1</div></div>
+        <div><em>4 · Aufgabe</em><span>la tarea</span><div class="tile t"><svg><use href="#i-doc"/></svg></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cols" style="margin-top:clamp(32px,5vw,56px)">
+    <div>
+      <h3>Dentro de una tarea</h3>
+      <p style="margin-top:10px">La tarea se abre en una ventana. A la izquierda está lo que hay que hacer. A la derecha están los botones.</p>
+      <ol class="steps" style="margin-top:14px">
+        <li><p>Lee la tarea completa. Arriba dice cuánto tiempo necesitas (<span class="de">15 min</span>) y el nivel (<span class="de">Niveau</span>).</p></li>
+        <li><p>Haz la tarea y entrégala con el primer botón (texto, foto, audio o archivo).</p></li>
+        <li><p>Abajo ves el estado. <span class="de">warte auf Korrektur</span> = el profe todavía tiene que corregir.</p></li>
+      </ol>
+    </div>
+    <div class="task" role="img" aria-label="Dibujo de una tarea abierta con sus botones traducidos">
+      <header><span class="t">Título de la tarea</span><span>⏱ 15 min</span><span>Niveau 2</span><span>✕</span></header>
+      <div class="in">
+        <div class="txt">Aquí está lo que tienes que hacer. Lee todo con calma.</div>
+        <ul>
+          <li class="hot"><i></i><span><b>Text / Foto / Audio</b><small>entregar tu trabajo</small></span></li>
+          <li><i></i><span><b>Lehrer:in fragen</b><small>preguntar al profe</small></span></li>
+          <li class="hot"><i></i><span><b>im Kalender eintragen</b><small>poner en el calendario</small></span></li>
+          <li><i></i><span><b>zum Portfolio</b><small>guardar en el portafolio</small></span></li>
+          <li><i></i><span><b>Zurücksetzen</b><small>borrar y empezar de nuevo</small></span></li>
+        </ul>
+        <p class="st">Status: <b>warte auf Korrektur</b> · esperando corrección</p>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="calendario"><div class="wrap cols">
+  <div>
+    <h2>¿Dónde está el calendario?</h2>
+    <p class="intro">Si tu profe lo activó, el calendario está en la barra azul. Sirve para planear qué tarea haces cada día.</p>
+    <ol class="steps">
+      <li><p>Pulsa la <b>hoja con cuadritos</b> en la barra azul. Se abre <span class="de">Mein Kalender</span> (mi calendario).</p></li>
+      <li><p>Con las flechas cambias de mes. <span class="de">dieser Monat</span> = este mes.</p></li>
+      <li><p>Pulsa un día y luego <span class="de">Aufgaben hinzufügen</span> (añadir tareas).</p></li>
+      <li><p>Marca la tarea y pulsa <span class="de">Auswählen</span> (elegir). Ya está en ese día.</p></li>
+    </ol>
+    <p class="note"><b>Otro camino:</b> dentro de una tarea, pulsa <span class="de">im Kalender eintragen</span> y elige el día.</p>
+  </div>
+  <div class="cal" role="img" aria-label="Dibujo del calendario de LearningView con un día marcado">
+    <div class="top"><svg><use href="#i-cal"/></svg>Mein Kalender<span>‹ dieser Monat ›</span></div>
+    <div class="grid">
+      <b>Mo</b><b>Di</b><b>Mi</b><b>Do</b><b>Fr</b>
+      <div>3</div><div>4</div><div>5</div><div>6</div><div>7</div>
+      <div>10</div><div>11<i></i></div><div class="on">12<i></i></div><div>13</div><div>14</div>
+      <div>17</div><div>18</div><div>19</div><div>20</div><div>21</div>
+    </div>
+    <p style="font-size:14px;color:var(--mute);margin-top:8px">Mo lunes · Di martes · Mi miércoles · Do jueves · Fr viernes</p>
+    <div class="pop"><b>Mittwoch, 12.</b><span>+ Aufgaben hinzufügen</span>añadir tareas a este día</div>
+  </div>
+</div></section>
+
+<section class="band soft" id="palabras"><div class="wrap">
+  <h2>Pequeño diccionario</h2>
+  <p class="intro">Las palabras en alemán que más vas a ver en LearningView.</p>
+  <div class="dict" id="dict"></div>
+</div></section>
+
+<section class="band" id="ayuda"><div class="wrap">
+  <h2>Consejos para las familias</h2>
+  <div class="tips" style="margin-top:22px">
+    <div><h3>Primero juntos</h3><p>Las primeras veces, sentaos juntos. El niño enseña dónde están sus tareas y tú miras.</p></div>
+    <div><h3>Mirar los números rojos</h3><p>Un número rojo en la barra azul significa que hay algo nuevo: tareas, respuestas o avisos.</p></div>
+    <div><h3>Traducir la página</h3><p>En el navegador Chrome, el botón derecho y <b>Traducir al español</b> ayuda a entender textos largos. Los botones a veces no se traducen.</p></div>
+    <div><h3>¿No aparece una tarea?</h3><p>Revisa arriba a la izquierda si está elegido el curso correcto. Si sigue sin aparecer, pregunta al profe.</p></div>
+  </div>
+  <a class="btn" href="https://learningview.org/app" rel="noopener">Abrir LearningView</a>
+</div></section>
+
+<footer class="band" style="padding-block:24px"><div class="wrap">
+  <span>flip alemán · guía no oficial, basada en la guía alemana de LearningView para estudiantes</span>
+  <a href="../">Volver a flip alemán</a>
+</div></footer>
+
+<script>
+{
+const W=[["Aufgabe","tarea"],["Offene Aufgaben","tareas pendientes"],["erledigt","terminado"],["abgeben","entregar"],["Kalender","calendario"],["Kurs / Meine Kurse","curso / mis cursos"],["Aktuelles","novedades"],["Lernbereich","materia"],["Lerneinheit","unidad"],["Anmelden / Abmelden","entrar / salir"],["Passwort","contraseña"],["Lehrer:in fragen","preguntar al profe"],["Korrektur","corrección"],["Rückmeldung","comentario del profe"],["überarbeiten","corregir y mejorar"],["hinzufügen","añadir"],["Auswählen","elegir"],["Abbrechen","cancelar"],["Speichern","guardar"],["Schließen","cerrar"],["Suchbegriff","buscar"],["Notizen","notas"],["Aktivitäten","novedades, actividad"],["Niveau","nivel"]];
+document.getElementById('dict').innerHTML=W.map(([d,e])=>`<div><b>${d}</b><span>${e}</span></div>`).join('');
+}
+</script>
+</body>
+</html>

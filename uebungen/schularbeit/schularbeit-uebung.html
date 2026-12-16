@@ -519,4 +519,5 @@ var head=document.querySelector("header.top");head.parentNode.insertBefore(nav,h
 var pn=document.createElement("div");pn.className="tabs-pn";var p=document.createElement("button");p.type="button";p.className="btn";p.textContent="← Zurück";var n=document.createElement("button");n.type="button";n.className="btn primary";n.textContent="Weiter →";pn.appendChild(p);pn.appendChild(n);
 secs[secs.length-1].parentNode.insertBefore(pn,secs[secs.length-1].nextSibling);
 var cur=0;function show(i){cur=i;secs.forEach(function(s,j){s.style.display=j===i?"":"none";});bs.forEach(function(b,j){b.classList.toggle("on",j===i);});p.disabled=i===0;n.disabled=i===secs.length-1;window.scrollTo(0,0);}
-p.onclick=function(){show(cur-1);};n.onclick=function(){show(cur+1);};show(0);})();</script></body></html>
+p.onclick=function(){show(cur-1);};n.onclick=function(){show(cur+1);};show(0);})();</script><script data-goatcounter="https://DEINCODE.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>

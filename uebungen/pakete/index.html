@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Übungspakete A1 bis C1 | Deutsch-Gym</title>
+<title>Übungspakete A1 bis C1 | flip alemán</title>
 <meta name="description" content="Kurze Übungspakete mit je einem Lernziel: Multiple Choice, Hörübungen, Lückentexte, Satzbau, Zuordnen und Sortieren. Niveau A1, A2, B1+, B2 und C1.">
 <link href="../../fonts/fonts.css" rel="stylesheet">
 <style>
@@ -102,7 +102,7 @@ button.active{border-color:var(--ink);background:var(--soft);font-weight:700}
 </head>
 <body>
 <header class="nav"><div class="in">
-  <a class="back" href="../../#materialien" id="back">← Deutsch-Gym</a>
+  <a class="back" href="../../#materialien" id="back">← flip alemán</a>
   <button class="lang" id="lang" type="button" aria-label="Sprache wechseln / Cambiar idioma"><span data-l="de">DE</span><span data-l="es">ES</span></button>
 </div></header>
 <main>
@@ -389,14 +389,14 @@ button.active{border-color:var(--ink);background:var(--soft);font-weight:700}
     $("backList").textContent = UI[L].back;
     $("pkKicker").textContent = LV[lv] + " · " + UI[L].paket + " " + n + " · " + data.t;
     $("pkGoal").textContent = "🎯 " + (data.z || data.t);
-    document.title = (data.z || data.t) + " | Deutsch-Gym";
+    document.title = (data.z || data.t) + " | flip alemán";
     window.scrollTo(0, 0);
     showStep();
   }
   function showList() {
     run = null; try { speechSynthesis.cancel(); } catch (e) {}
     $("pkView").classList.add("hidden"); $("listView").classList.remove("hidden");
-    document.title = "Übungspakete A1 bis C1 | Deutsch-Gym";
+    document.title = "Übungspakete A1 bis C1 | flip alemán";
     renderList();
   }
   function wordCard(w) {
@@ -465,7 +465,7 @@ button.active{border-color:var(--ink);background:var(--soft);font-weight:700}
     try { localStorage.setItem("dg-lang", l); } catch (e) {}
     $("lang").querySelectorAll("span").forEach(s => s.classList.toggle("on", s.dataset.l === l));
     $("h1").textContent = l === "es" ? "Paquetes de ejercicios" : "Übungspakete";
-    $("back").textContent = "← Deutsch-Gym";
+    $("back").textContent = "← flip alemán";
     if (run) { $("backList").textContent = UI[L].back; showStep(); } else renderList();
   }
   $("lang").onclick = () => setLang(L === "es" ? "de" : "es");

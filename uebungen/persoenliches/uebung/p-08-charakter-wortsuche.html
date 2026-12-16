@@ -486,7 +486,7 @@ wrap.appendChild(head);
 if(!EXAM&&EX.hasTokens!==false)wrap.appendChild($("p","howto","Ziehe die Kärtchen an die richtige Stelle – oder tippe zuerst ein Kärtchen und dann die Lücke an. Ein Kärtchen in einer Lücke kannst du antippen und woanders hinlegen."));
 EX.sections.forEach(function(cfg){var el=$("section","sec");if(cfg.h)el.appendChild($("h2",null,cfg.h));if(cfg.intro)el.appendChild($("p","intro",cfg.intro));if(cfg.note)el.appendChild($("div","note",cfg.note));
   var sec={cfg:cfg,el:el};T[cfg.type](cfg,el,sec);sections.push(sec);wrap.appendChild(el);});
-var banner=$("div","done-banner");wrap.appendChild(banner);if(EX.home){wrap.appendChild($("p","home-link",'<a href="'+EX.home+'" target="_blank" rel="noopener">🏋️ Mehr Übungen im Deutsch-Gym</a>'));}
+var banner=$("div","done-banner");wrap.appendChild(banner);if(EX.home){wrap.appendChild($("p","home-link",'<a href="'+EX.home+'" target="_blank" rel="noopener">🏋️ Mehr Übungen bei flip alemán</a>'));}
 var bar=$("div","bar");var bi=$("div","bar-in");bar.appendChild(bi);document.body.appendChild(bar);
 var score=$("span","score","");bi.appendChild(score);
 var checkable=sections.filter(function(s){return s.check;});

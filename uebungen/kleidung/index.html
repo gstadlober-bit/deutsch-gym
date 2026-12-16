@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Kleidung und Accessoires – Übungen | Deutsch-Gym</title>
+<title>Kleidung und Accessoires – Übungen | flip alemán</title>
 <meta name="description" content="Zwei Online-Übungen zum Wortschatz Kleidung und Accessoires: Lückensätze und Verkehrte Welt.">
 <link href="../../fonts/fonts.css" rel="stylesheet">
 <style>
@@ -41,7 +41,7 @@ h1{font-size:clamp(28px,5vw,42px);font-weight:800}
 </head>
 <body>
 <header class="nav"><div class="in">
-  <a class="back" href="../../#materialien" id="back">← Deutsch-Gym</a>
+  <a class="back" href="../../#materialien" id="back">← flip alemán</a>
   <button class="lang" id="lang" type="button" aria-label="Sprache wechseln / Cambiar idioma"><span data-l="de">DE</span><span data-l="es">ES</span></button>
 </div></header>
 <main>
@@ -78,8 +78,8 @@ const EX={
  luecke:{tab:["1 Lückensätze","1 Frases con huecos"],lead:["Welches Wort passt in die Lücke? Wähle die richtige Antwort.","¿Qué palabra encaja en el hueco? Elige la respuesta correcta."],data:MC1,gap:true},
  welt:{tab:["2 Verkehrte Welt","2 Mundo al revés"],lead:["Welcher Satz oder welches Wort ist richtig? Wähle die richtige Antwort.","¿Qué frase o palabra es correcta? Elige la respuesta correcta."],data:MC4,gap:false}
 };
-const T={de:{check:"Prüfen",again:"Neu starten",score:(n,t)=>n+" von "+t+" richtig"+(n===t?" – super!":""),back:"← Deutsch-Gym"},
-         es:{check:"Comprobar",again:"Empezar de nuevo",score:(n,t)=>n+" de "+t+" correctas"+(n===t?" – ¡genial!":""),back:"← Deutsch-Gym"}};
+const T={de:{check:"Prüfen",again:"Neu starten",score:(n,t)=>n+" von "+t+" richtig"+(n===t?" – super!":""),back:"← flip alemán"},
+         es:{check:"Comprobar",again:"Empezar de nuevo",score:(n,t)=>n+" de "+t+" correctas"+(n===t?" – ¡genial!":""),back:"← flip alemán"}};
 let L="de";
 try{L=localStorage.getItem("dg-lang")||((navigator.language||"").toLowerCase().startsWith("es")?"es":"de");}catch(e){}
 const I=()=>L==="es"?1:0;
@@ -121,7 +121,7 @@ function setLang(l){
   L=l;document.documentElement.lang=l;
   try{localStorage.setItem("dg-lang",l)}catch(e){}
   document.querySelectorAll(".lang span").forEach(s=>s.classList.toggle("on",s.dataset.l===l));
-  document.title=(l==="es"?"Ropa y accesorios – ejercicios":"Kleidung und Accessoires – Übungen")+" | Deutsch-Gym";
+  document.title=(l==="es"?"Ropa y accesorios – ejercicios":"Kleidung und Accessoires – Übungen")+" | flip alemán";
   $("#h1").textContent=l==="es"?"Ropa y accesorios":"Kleidung und Accessoires";
   tabs();build();
 }

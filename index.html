@@ -74,6 +74,10 @@ p{margin:0}
 .card a{margin-top:auto;font-weight:700;color:var(--red);text-decoration:none}
 .card a:hover{text-decoration:underline}
 .links{margin-top:auto;display:flex;flex-wrap:wrap;gap:6px 18px}.links a{margin-top:0}
+.card.hide{display:none}
+.more{display:flex;justify-content:center;margin-top:20px}
+.more button{min-height:48px;padding:0 24px;border-radius:24px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);font:700 16px "Source Sans 3",sans-serif;cursor:pointer}
+.more button:hover{background:var(--ink);color:var(--bg)}
 .empty{padding:32px;text-align:center;color:var(--mute);border:1.5px dashed var(--line);border-radius:12px;margin-top:24px}
 .note{font-size:14px;color:var(--mute);margin-top:14px}
 .apps{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-top:28px;align-items:stretch}
@@ -178,7 +182,8 @@ html[lang=de] .ans p[lang=de]{order:-1}
   </div>
   <div class="chips" id="types"></div>
   <div class="grid" id="list"></div>
-  <p class="note" data-es="Los paquetes de ejercicios A1, A2 y B1+, los ejercicios de «Persönliches» y los ejercicios y las tarjetas de «Kleidung und Accessoires» ya funcionan. Los demás materiales son ejemplos.">Die Übungspakete A1, A2 und B1+, die Übungen zu „Persönliches“ sowie die Übungen und Lernkarten zu „Kleidung und Accessoires“ funktionieren schon. Alle anderen Materialien sind noch Beispieleinträge.</p>
+  <div class="more" id="more" hidden><button type="button" id="moreBtn"></button></div>
+  <p class="note"><span data-es="Cada paquete de ejercicios tiene un objetivo y dura unos 5 minutos. Todos los paquetes por nivel:">Jedes Übungspaket hat ein Lernziel und dauert etwa 5 Minuten. Alle Pakete nach Niveau:</span> <a href="uebungen/pakete/" data-es="Paquetes de ejercicios A1–C1">Übungspakete A1–C1</a></p>
 </div></section>
 
 <section class="band" id="apps"><div class="wrap">
@@ -229,40 +234,33 @@ html[lang=de] .ans p[lang=de]{order:-1}
   <div><h3>Deutsch-Gym</h3><p style="opacity:.85" data-es="Materiales y apps para aprender alemán.">Materialien und Apps für Deutschlernende.</p></div>
   <div><h3 data-es="Páginas">Seiten</h3><a href="#learningview">LearningView</a><a href="#lernweg" data-es="Ruta">Lernweg</a><a href="#materialien" data-es="Materiales">Materialien</a><a href="#apps">Apps</a></div>
   <div><h3 data-es="Contacto">Kontakt</h3><a href="mailto:gstadlober@gmail.com">gstadlober@gmail.com</a><a href="https://learningview.org" rel="noopener">LearningView</a><a href="#impressum">Impressum</a></div>
-</div><div class="wrap"><div id="impressum" style="margin-top:28px;opacity:.8;font-size:15px"><h3>Impressum</h3><p data-es="Divulgación según § 25 de la Ley de Medios de Austria: Gerold Stadlober, propietario y editor. Contacto: gstadlober@gmail.com. Sitio web privado y sin fines comerciales con materiales para la clase de alemán.">Offenlegung gemäß § 25 Mediengesetz: Gerold Stadlober, Medieninhaber und Herausgeber. Kontakt: gstadlober@gmail.com. Private, nicht-kommerzielle Website mit Lernmaterialien für den Deutschunterricht.</p><p style="margin-top:8px" data-es="Esta página no usa cookies ni carga contenidos de terceros. El entrenador de artículos y Chunky guardan tu progreso solo en tu navegador.">Diese Seite setzt keine Cookies und lädt keine Inhalte von Drittanbietern. Der Artikeltrainer und Chunky speichern den Lernstand nur lokal in deinem Browser.</p></div><small data-es="Los materiales de «Kleidung und Accessoires» ya están disponibles; los demás son ejemplos.">Die Materialien zu „Kleidung und Accessoires“ sind schon verfügbar, alle anderen sind noch Beispieleinträge.</small></div></footer>
+</div><div class="wrap"><div id="impressum" style="margin-top:28px;opacity:.8;font-size:15px"><h3>Impressum</h3><p data-es="Divulgación según § 25 de la Ley de Medios de Austria: Gerold Stadlober, propietario y editor. Contacto: gstadlober@gmail.com. Sitio web privado y sin fines comerciales con materiales para la clase de alemán.">Offenlegung gemäß § 25 Mediengesetz: Gerold Stadlober, Medieninhaber und Herausgeber. Kontakt: gstadlober@gmail.com. Private, nicht-kommerzielle Website mit Lernmaterialien für den Deutschunterricht.</p><p style="margin-top:8px" data-es="Esta página no usa cookies ni carga contenidos de terceros. El entrenador de artículos y Chunky guardan tu progreso solo en tu navegador.">Diese Seite setzt keine Cookies und lädt keine Inhalte von Drittanbietern. Der Artikeltrainer und Chunky speichern den Lernstand nur lokal in deinem Browser.</p></div><small data-es="Todos los materiales se pueden usar gratis en clase.">Alle Materialien können kostenlos im Unterricht verwendet werden.</small></div></footer>
 
+<script src="uebungen/pakete/pakete.js"></script>
 <script>
 {
 const levels=[["A1",["Einstieg","Inicio"],["Sich vorstellen, Zahlen, Alltag","Presentarse, números, vida diaria"]],["A2",["Grundlagen","Básico"],["Einkaufen, Wege, Vergangenheit","Compras, direcciones, pasado"]],["B1",["Selbstständig","Independiente"],["Meinung sagen, Briefe, Arbeit","Opinar, cartas, trabajo"]],["B2",["Sicher","Seguro"],["Diskussion, Texte, Grammatik vertieft","Debate, textos, gramática a fondo"]],["C1",["Fortgeschritten","Avanzado"],["Fachtexte, Stil, Prüfungen","Textos técnicos, estilo, exámenes"]]];
 const types={Alle:"Todos",Grammatik:"Gramática",Wortschatz:"Vocabulario",Lesen:"Lectura",Hören:"Comprensión auditiva",Schreiben:"Escritura"};
 const QZ=[["Grundwortschatz","Vocabulario básico","https://quizlet.com/at/1237595212/es-gw-einkaufen-kleidung-und-accessoires-flash-cards/?i=dr29&x=1jqt"],["Aufbauwortschatz","Vocabulario avanzado","https://quizlet.com/at/1237596040/es-aw-einkaufen-kleidung-und-accessoires-flash-cards/?i=dr29&x=1jqt"]];
 const items=[
-["A1","Wortschatz","Übungspakete A1: 30 Lernziele",["30 kurze Pakete mit je einem Lernziel: Grüßen, Zahlen, Farben, Familie, Uhrzeit und mehr. Hörübungen, Lückentexte, Satzbau und Zuordnen, mit Auswertung.","30 paquetes cortos, cada uno con un objetivo: saludar, números, colores, familia, la hora y más. Comprensión auditiva, huecos, frases y parejas, con evaluación."],"uebungen/pakete/#a1"],
-["A2","Grammatik","Übungspakete A2: 30 Lernziele",["30 kurze Pakete mit je einem Lernziel: Perfekt, Dativ, Modalverben, weil, dass, wenn, Redewendungen und mehr. Mit Auswertung.","30 paquetes cortos, cada uno con un objetivo: Perfekt, dativo, verbos modales, weil, dass, wenn, expresiones y más. Con evaluación."],"uebungen/pakete/#a2"],
-[["B1","B2"],"Grammatik","Übungspakete B1+: 30 Lernziele",["30 kurze Pakete mit je einem Lernziel: Konjunktiv II, Passiv, Relativsätze, Konnektoren, Bewerbung, Diskussion und mehr. Mit Auswertung.","30 paquetes cortos, cada uno con un objetivo: Konjunktiv II, pasiva, oraciones de relativo, conectores, solicitud de empleo, debate y más. Con evaluación."],"uebungen/pakete/#b1"],
 [["A2","B1"],"Wortschatz","Persönliches: 10 Übungen",["Familie, Charakter, Aussehen, Herkunft, Religion und Freizeit: Lückensätze, Kreuzworträtsel, Wortsuche, Satzpuzzle und mehr. Jeweils als Übung und als Prüfung.","Familia, carácter, aspecto, origen, religión y tiempo libre: huecos, crucigrama, sopa de letras, frases desordenadas y más. Cada uno como ejercicio y como examen."],"uebungen/persoenliches/"],
 [["A2","B1"],"Hören","Lied der Woche: Namika – Lieblingsmensch",["Musikvideo auf YouTube und 3 Aufgaben zum Text und Wortschatz, mit Auswertung.","Videoclip en YouTube y 3 tareas sobre la letra y el vocabulario, con evaluación."],"uebungen/lied-der-woche/"],
 ["B1","Wortschatz","Kleidung und Accessoires: Lückensätze",["12 Sätze mit Auswahlantworten, direkt im Browser, mit Auswertung.","12 frases con respuestas para elegir, directamente en el navegador y con evaluación."],"uebungen/kleidung/#luecke"],
 ["B1","Wortschatz","Kleidung und Accessoires: Verkehrte Welt",["8 Fragen: Welcher Satz ist richtig? Mit Auswertung.","8 preguntas: ¿qué frase es correcta? Con evaluación."],"uebungen/kleidung/#welt"],
-["B1","Wortschatz","Quizlet: Kleidung und Accessoires",["Lernkarten zum Wortschatz, getrennt nach Grund- und Aufbauwortschatz. Öffnet Quizlet.","Tarjetas de vocabulario, separadas en básico y avanzado. Se abre Quizlet."],QZ],
-["A2","Hören","Im Café bestellen",["Kurzer Dialog mit Fragen zum Ankreuzen.","Diálogo corto con preguntas para marcar."]],
-["A2","Grammatik","Das Perfekt mit haben und sein",["Erklärung, Beispiele und 20 Übungssätze.","Explicación, ejemplos y 20 oraciones de práctica."]],
-["A2","Lesen","Ein Wochenende in Wien",["Lesetext mit Wortliste und Verständnisfragen.","Texto con lista de palabras y preguntas de comprensión."]],
-["A2","Wortschatz","Wohnen und Möbel",["Vokabelliste mit Artikeln, auch als Quizlet-Set.","Lista de vocabulario con artículos, también en Quizlet."]],
-["B1","Schreiben","Eine Beschwerde schreiben",["Musterbrief und Redemittel.","Carta modelo y expresiones útiles."]],
-["B1","Grammatik","Nebensätze mit weil und obwohl",["Satzbau-Puzzle und Übungen.","Rompecabezas de oraciones y ejercicios."]],
-["B1","Hören","Radiobeitrag: Freiwilligenarbeit",["Audio mit Arbeitsblatt.","Audio con hoja de trabajo."]],
-["B2","Grammatik","Passiv in allen Zeiten",["Übersicht und Umformungsübungen.","Resumen y ejercicios de transformación."]],
-["B2","Lesen","Kommentar zur Digitalisierung",["Text mit Aufgaben im Prüfungsformat.","Texto con tareas en formato de examen."]],
-["C1","Schreiben","Erörterung aufbauen",["Gliederung, Redemittel und Beispieltext.","Estructura, expresiones y texto de ejemplo."]],
-["C1","Wortschatz","Nomen-Verb-Verbindungen",["Liste mit Übungen zum Zuordnen.","Lista con ejercicios para relacionar."]]];
+["B1","Wortschatz","Quizlet: Kleidung und Accessoires",["Lernkarten zum Wortschatz, getrennt nach Grund- und Aufbauwortschatz. Öffnet Quizlet.","Tarjetas de vocabulario, separadas en básico y avanzado. Se abre Quizlet."],QZ]];
+/* Übungspakete aus uebungen/pakete/pakete.js: jedes Paket wird eine eigene Kachel */
+const PKLV={a1:"A1",a2:"A2",b1:"B1",b2:"B2",c1:"C1"};
+if(typeof PAKETE==="object")for(const k of Object.keys(PKLV))(PAKETE[k]||[]).forEach((p,i)=>{
+  const t=p.typ&&types[p.typ]?p.typ:/Wörter|Wort|Vokabel|Redewendung|Ausdrück|kenne|Zahlen|Farben/i.test(p.z)?"Wortschatz":"Grammatik";
+  items.push([PKLV[k],t,p.z,["Paket "+(i+1)+": "+p.t+" · "+p.ex.length+" Übungen mit Auswertung","Paquete "+(i+1)+": "+p.t+" · "+p.ex.length+" ejercicios con evaluación"],"uebungen/pakete/#"+k+"-"+(i+1)]);
+});
 const apps=[["#c8102e","dd",["Artikeltrainer","Entrenador de artículos"],["der, die oder das: Nomen mit dem richtigen Artikel üben.","der, die o das: practica los sustantivos con el artículo correcto."],"artikeltrainer/",["Artikeltrainer öffnen","Abrir el entrenador"]],["#1d3a8f","¡!",["Chunky","Chunky"],["Spanische Alltagssätze auf Deutsch: Karteikarten, Quiz und Übersicht.","Frases cotidianas en español y su traducción al alemán: tarjetas, quiz y resumen."],"chunky/",["Chunky öffnen","Abrir Chunky"]],["#13804a","hat",["Perfekt-Trainer","Entrenador del Perfekt"],["Unregelmäßige Verben im Perfekt (und Präteritum) üben, mit Merkwörtern und Abzeichen.","Practica el Perfekt de los verbos irregulares, con trucos para recordar e insignias."],"perfekt/",["Perfekt-Trainer öffnen","Abrir el entrenador"]],["#8a8490","+",["Weitere Apps","Más apps"],["Neue Trainer kommen nach und nach dazu.","Poco a poco habrá nuevos entrenadores."],null,["Bald verfügbar","Muy pronto"]]];
-const T={de:{open:"Öffnen",one:" Material",many:" Materialien",none:"Nichts gefunden",forLv:" für Niveau ",all:" für alle Niveaus",hint:". Probiere ein anderes Niveau oder einen anderen Suchbegriff.",score:(r,t)=>r+" von "+t+" richtig"},
-es:{open:"Abrir",one:" material",many:" materiales",none:"No hay resultados",forLv:" para el nivel ",all:" para todos los niveles",hint:". Prueba otro nivel u otra palabra.",score:(r,t)=>r+" de "+t+" correctas"}};
+const T={de:{open:"Öffnen",one:" Material",many:" Materialien",none:"Nichts gefunden",forLv:" für Niveau ",all:" für alle Niveaus",hint:". Probiere ein anderes Niveau oder einen anderen Suchbegriff.",score:(r,t)=>r+" von "+t+" richtig",more:n=>"Alle "+n+" anzeigen",less:"Weniger anzeigen"},
+es:{open:"Abrir",one:" material",many:" materiales",none:"No hay resultados",forLv:" para el nivel ",all:" para todos los niveles",hint:". Prueba otro nivel u otra palabra.",score:(r,t)=>r+" de "+t+" correctas",more:n=>"Mostrar los "+n,less:"Mostrar menos"}};
 let L="de";
 try{L=localStorage.getItem("dg-lang")||((navigator.language||"").toLowerCase().startsWith("es")?"es":"de");}catch(e){}
 const X=v=>Array.isArray(v)?v[L==="es"?1:0]:v;
-let lv=null,ty="Alle";
+let lv=null,ty="Alle",open=false,shown=0;
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const path=$("#path");
@@ -275,10 +273,20 @@ function render(){
   const q=$("#q").value.trim().toLowerCase(),tx=T[L];
   const f=items.filter(([l,t,n,d,x])=>(!lv||[].concat(l).includes(lv))&&(ty==="Alle"||t===ty)&&(!q||(n+" "+d.join(" ")).toLowerCase().includes(q)));
   $("#list").innerHTML=f.map(([l,t,n,d,x])=>`<article class="card"><div class="meta"><span class="tag lv">${[].concat(l).join(" · ")}</span><span class="tag">${L==="es"?types[t]:t}</span></div><h3 lang="de">${esc(n)}</h3><p>${esc(X(d))}</p>${Array.isArray(x)?`<div class="links">${x.map(([a,b,u])=>`<a href="${u}" target="_blank" rel="noopener">${L==="es"?b:a} →</a>`).join("")}</div>`:`<a href="${x||"#materialien"}">${tx.open}</a>`}</article>`).join("");
+  shown=f.length;limit();
   $("#count").textContent=(f.length?f.length+(f.length===1?tx.one:tx.many):tx.none)+(lv?tx.forLv+lv:tx.all)+(f.length?"":tx.hint);
   path.querySelectorAll(".stop").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===lv));
   document.querySelectorAll(".chip").forEach(b=>b.setAttribute("aria-pressed",b.dataset.t===ty));
 }
+/* Übersicht auf 2 Reihen begrenzen */
+function limit(){
+  const list=$("#list"),cards=list.children,cols=getComputedStyle(list).gridTemplateColumns.split(" ").filter(Boolean).length||1,max=cols*2,tx=T[L];
+  [...cards].forEach((c,i)=>c.classList.toggle("hide",!open&&i>=max));
+  $("#more").hidden=shown<=max;
+  $("#moreBtn").textContent=open?tx.less:tx.more(shown);
+}
+$("#moreBtn").addEventListener("click",()=>{open=!open;limit();if(!open)$("#materialien").scrollIntoView();});
+new ResizeObserver(()=>{if(!open)limit();}).observe($("#list"));
 function setLang(l){
   L=l;document.documentElement.lang=l;
   try{localStorage.setItem("dg-lang",l);}catch(e){}
@@ -288,9 +296,9 @@ function setLang(l){
   $("#score").textContent=T[L].score(right,total);
 }
 $("#lang").addEventListener("click",()=>setLang(L==="es"?"de":"es"));
-path.addEventListener("click",e=>{const b=e.target.closest(".stop");if(!b)return;lv=lv===b.dataset.l?null:b.dataset.l;render();$("#materialien").scrollIntoView();});
-$("#types").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;ty=b.dataset.t;render();});
-$("#q").addEventListener("input",render);
+path.addEventListener("click",e=>{const b=e.target.closest(".stop");if(!b)return;lv=lv===b.dataset.l?null:b.dataset.l;open=false;render();$("#materialien").scrollIntoView();});
+$("#types").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;ty=b.dataset.t;open=false;render();});
+$("#q").addEventListener("input",()=>{open=false;render();});
 
 const words=[["Tisch","der"],["Lampe","die"],["Fenster","das"],["Mädchen","das"],["Löffel","der"],["Gabel","die"],["Messer","das"],["Sonne","die"],["Mond","der"],["Brot","das"],["Uhr","die"],["Schlüssel","der"]];
 let wi=0,right=0,total=0,done=false;

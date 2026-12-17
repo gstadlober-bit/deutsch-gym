@@ -160,6 +160,22 @@ textarea{background:var(--surface);border:1.5px solid var(--line);border-radius:
 .banner{background:var(--sunk);border-radius:12px;padding:10px 14px;margin-bottom:16px;font-weight:700}
 .loading{position:fixed;inset:0;background:var(--bg);display:grid;place-items:center;text-align:center;z-index:20;padding:16px}
 td.hardcell{white-space:normal;min-width:200px}
+/* Abzeichen: Tiere aus Guatemala im Stil von Maya-Glyphen (wie im Perfekt-Trainer) */
+.cacao{display:flex;align-items:center;gap:8px;font-family:var(--f-display);font-weight:800;font-size:28px;font-variant-numeric:tabular-nums;line-height:1.1}
+.cacao svg{width:30px;height:auto;flex:none}
+.cacao span{font-family:var(--f-body);font-weight:400;font-size:12px;color:var(--muted);line-height:1.3}
+.badges{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.bdg{border:0;background:none;padding:2px;display:grid;justify-items:center;gap:2px;color:var(--ink);font:700 12px/1.2 var(--f-body);text-align:center;cursor:pointer}
+.bdg svg{width:100%;max-width:64px;height:auto}
+.bdg.locked svg{filter:grayscale(1);opacity:.28}
+.bdg.locked{color:var(--muted)}
+.earn{display:inline-flex;align-items:center;gap:6px;font-weight:700;background:var(--sunk);border-radius:99px;padding:4px 12px}
+.earn svg{width:20px;height:auto}
+.overlay{position:fixed;inset:0;background:rgb(0 0 0/.55);display:grid;place-items:center;z-index:30;padding:16px}
+.overlay .pop{background:var(--surface);border-radius:22px;padding:26px 24px;max-width:380px;width:100%;text-align:center;display:grid;gap:10px;justify-items:center}
+.overlay .pop svg{width:150px;height:auto}
+.overlay h2{font-size:28px;margin:0}
+@media (prefers-reduced-motion:no-preference){.overlay .pop.new svg{animation:pop .6s cubic-bezier(.3,1.6,.5,1)}@keyframes pop{from{transform:scale(.3) rotate(-12deg)}to{transform:none}}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -206,6 +222,12 @@ td.hardcell{white-space:normal;min-width:200px}
             <div class="boxes" id="boxMini"></div>
             <p class="hint">Richtig: Karte rückt ein Fach weiter. Falsch: zurück in Fach 1. Wörter aus den vorderen Fächern kommen öfter dran.</p>
           </div>
+          <div class="panel">
+            <h3>Belohnungen · Premios</h3>
+            <div class="cacao" id="cacaoMini"></div>
+            <div class="badges" id="badgesMini"></div>
+            <p class="hint" id="badgeNoteMini"></p>
+          </div>
           <p class="hint">Tastatur: <kbd class="k">1</kbd> <kbd class="k">2</kbd> <kbd class="k">3</kbd> antworten, <kbd class="k">Enter</kbd> weiter.</p>
         </aside>
       </div>
@@ -244,6 +266,7 @@ td.hardcell{white-space:normal;min-width:200px}
         <div class="panel"><h3>Trefferquote nach Genus</h3><div id="gStats"></div></div>
         <div class="panel"><h3>Lernkartei</h3><div class="boxes" id="boxBig" style="height:140px"></div><p class="hint" id="boxNote"></p></div>
         <div class="panel"><h3>Schwierige Wörter</h3><div id="hard"></div></div>
+        <div class="panel"><h3>Belohnungen · Premios</h3><div class="cacao" id="cacaoBig"></div><div class="badges" id="badgesBig"></div><p class="hint" id="badgeNoteBig"></p></div>
       </div>
       <div class="panel" style="margin-top:18px">
         <h3>Fortschritt zurücksetzen</h3>
@@ -258,13 +281,14 @@ td.hardcell{white-space:normal;min-width:200px}
         <button class="ghost" id="clsRefresh">Aktualisieren</button>
       </div>
       <div class="tablewrap"><table>
-        <thead><tr><th>Name</th><th>Antworten</th><th>Treffer</th><th class="g-m">der</th><th class="g-f">die</th><th class="g-n">das</th><th>Wörter geübt</th><th>Fach 5</th><th>Letzte Runde</th><th>Schwierigste Wörter</th></tr></thead>
+        <thead><tr><th>Name</th><th>Antworten</th><th>Treffer</th><th class="g-m">der</th><th class="g-f">die</th><th class="g-n">das</th><th>Wörter geübt</th><th>Fach 5</th><th>Abzeichen</th><th>Letzte Runde</th><th>Schwierigste Wörter</th></tr></thead>
         <tbody id="clsBody"></tbody>
       </table></div>
       <div class="panel" style="margin-top:18px"><h3>Schwierigste Wörter der Klasse</h3><div id="clsHard"></div></div>
     </section>
   </main>
   <p style="text-align:center;color:var(--muted);font-size:13px;margin-top:32px">©STG · Gerold Stadlober</p>
+  <div class="overlay" id="overlay" hidden></div>
   <div class="loading" id="loading" hidden><div><h2>Lernstand wird geladen …</h2><p class="hint" id="loadingNote"></p><button class="ghost" id="loadRetry" hidden>Erneut laden</button></div></div>
 </div>
 
@@ -556,16 +580,18 @@ function lvSend(m){ if(window.parent!==window) window.parent.postMessage(m, LV_O
 // Kompaktes Speicherformat (Version 2): prog als [Fach, gesehen, richtig]
 function serialize(){
   const prog={}; Object.entries(store.prog).forEach(([k,p])=>{ prog[k]=[p.box,p.seen,p.right]; });
-  return JSON.stringify({v:2, prog, custom:store.custom, settings:store.settings, rounds:store.rounds||[], updated:Date.now()});
+  return JSON.stringify({v:2, prog, custom:store.custom, settings:store.settings, rounds:store.rounds||[], aw:store.aw, updated:Date.now()});
 }
 function deserialize(txt){
   if(!txt) return null;
   try{
     const o = JSON.parse(txt); if(!o || typeof o!=='object') return null;
     const prog={}; Object.entries(o.prog||{}).forEach(([k,p])=>{ prog[k]=Array.isArray(p)?{box:p[0]||0,seen:p[1]||0,right:p[2]||0}:p; });
-    return {prog, custom:Array.isArray(o.custom)?o.custom:[], settings:o.settings||undefined, rounds:Array.isArray(o.rounds)?o.rounds:[], updated:o.updated};
+    return {prog, custom:Array.isArray(o.custom)?o.custom:[], settings:o.settings||undefined, rounds:Array.isArray(o.rounds)?o.rounds:[], aw:awards(o.aw), updated:o.updated};
   }catch(e){ return null; }
 }
+// Belohnungen: b = Abzeichen-IDs, c = Kakaobohnen, s = längste Serie, p = perfekte Runden, r = beendete Runden
+function awards(a){ a = a && typeof a==='object' ? a : {}; return {b:Array.isArray(a.b)?a.b:[], c:+a.c||0, s:+a.s||0, p:+a.p||0, r:+a.r||0}; }
 function load(){ if(LV) return null; try{ return deserialize(localStorage.getItem(KEY)); }catch(e){ return null } }
 
 let lvLoaded=false, saveTimer=null, inFlight=false, pending=false;
@@ -585,7 +611,7 @@ function lvStatus(msg, err, retry){
   const bar=$('lvbar'); bar.hidden=false; bar.classList.toggle('err', !!err);
   $('lvmsg').textContent=msg; $('lvretry').hidden=!retry;
 }
-const store = Object.assign({prog:{},custom:[],rounds:[],settings:{src:['dpA1'],topic:'alle',mode:'artikel'}}, load()||{});
+const store = Object.assign({prog:{},custom:[],rounds:[],aw:awards(),settings:{src:['dpA1'],topic:'alle',mode:'artikel'}}, load()||{});
 
 const allWords = () => DPW.concat(BASE, store.custom);
 const prog = id => store.prog[id] || {box:0,seen:0,right:0};
@@ -704,7 +730,7 @@ function answer(opt){
   const p = Object.assign({box:0,seen:0,right:0}, store.prog[w.id]);
   p.seen++; if(ok){ p.right++; p.box=Math.min(5,Math.max(1,p.box)+1); } else p.box=1;
   store.prog[w.id]=p; save();
-  if(ok){ S.right++; S.streak++; } else { S.wrong++; S.streak=0; S.missed.push(w); }
+  if(ok){ S.right++; S.streak++; store.aw.c++; store.aw.s=Math.max(store.aw.s,S.streak); } else { S.wrong++; S.streak=0; S.missed.push(w); }
 
   const card=$('card'); card.dataset.g=w.g;
   const slot=$('slot'); slot.classList.add('filled','g-'+w.g);
@@ -736,7 +762,7 @@ function answer(opt){
     <div class="forms"><b class="g-${w.g}">${ART[w.g]} ${esc(w.w)}</b>${pl}${caseLine}${w.es?`<span class="es" lang="es"> · ${esc(w.es)}</span>`:''}</div>
     ${ruleHtml}`;
   $('next').focus({preventScroll:true});
-  renderSide();
+  renderSide(); checkBadges();
 }
 
 function next(){ if(!S.answered) return; S.i++; renderCard(); }
@@ -747,6 +773,9 @@ function renderSummary(){
   if(!S.logged){
     S.logged=true;
     store.rounds=(store.rounds||[]).concat({d:Date.now(), m:store.settings.mode, r:S.right, n}).slice(-30);
+    store.aw.r++;
+    S.perfect = n>=LEN && S.right===n;
+    if(S.perfect){ store.aw.p++; store.aw.c+=PERFECT_BONUS; }
     save();
     if(LV==='student') lvSend({result:{score:{scaled: n ? S.right/n : 0}}});   // Prozentwert für die Aufgabenkachel
   }
@@ -756,6 +785,7 @@ function renderSummary(){
     <div class="summary">
       <span class="lbl" style="margin-top:14px">Runde beendet</span>
       <div class="big">${S.right}<span style="color:var(--muted);font-size:.5em"> / ${n}</span></div>
+      <span class="earn">${CACAO}+${S.right+(S.perfect?PERFECT_BONUS:0)} Kakaobohnen · granos de cacao${S.perfect?' · ¡Ronda perfecta!':''}</span>
       <p style="margin:0;color:var(--muted)">${pct>=90?'Ausgezeichnet!':pct>=70?'Gut gemacht.':pct>=50?'Weiter so – die Fehler kommen bald wieder dran.':'Schau dir die Regeln an und versuch es noch einmal.'}</p>
       ${uniq.length?`<div><span class="lbl">Noch einmal üben</span><div class="misslist" style="margin-top:8px">${uniq.map(w=>`<span class="miss g-${w.g}">${ART[w.g]} ${esc(w.w)}</span>`).join('')}</div></div>`:''}
       <div class="row" style="justify-content:center">
@@ -766,6 +796,7 @@ function renderSummary(){
   if(uniq.length) $('redo').onclick=()=>newSession(uniq);
   $('again').onclick=()=>newSession();
   ($('redo')||$('again')).focus({preventScroll:true});
+  renderSide(); checkBadges();
 }
 
 $('card').addEventListener('click', e=>{
@@ -799,6 +830,7 @@ function drawBoxes(el, words){
 function renderSide(){
   $('sRight').textContent=S.right; $('sWrong').textContent=S.wrong; $('sStreak').textContent=S.streak;
   drawBoxes($('boxMini'), pool());
+  renderBadges();
 }
 
 /* ---------- Regeln ---------- */
@@ -888,6 +920,7 @@ function renderProgress(){
     ? `<div class="misslist" style="justify-content:flex-start">${hard.map(x=>`<span class="miss g-${x.w.g}">${ART[x.w.g]} ${esc(x.w.w)} <small style="color:var(--muted)">${x.p.seen-x.p.right}×</small></span>`).join('')}</div>
        <button class="primary" id="drillHard" style="margin-top:12px">Diese Wörter üben</button>`
     : `<p class="hint" style="margin:0">Noch keine Fehler gespeichert. Übe eine Runde, dann erscheinen hier deine schwierigsten Wörter.</p>`;
+  renderBadges();
   if(hard.length) $('drillHard').onclick=()=>{ go('ueben'); newSession(hard.map(x=>x.w)); };
 }
 $('resetArea').addEventListener('click', e=>{
@@ -896,6 +929,83 @@ $('resetArea').addEventListener('click', e=>{
   else if(e.target.id==='resetYes'){ store.prog={}; save(); area.innerHTML=`<span class="msg">Fortschritt gelöscht.</span> <button class="ghost" id="resetBtn">Zurücksetzen …</button>`; renderProgress(); newSession(); }
   else if(e.target.id==='resetNo') area.innerHTML=`<button class="ghost" id="resetBtn">Zurücksetzen …</button>`;
 });
+
+/* ---------- Belohnungen: Kakaobohnen und Abzeichen ---------- */
+// Tiere aus Guatemala im Stil von Maya-Glyphen, dieselben Zeichnungen wie im Perfekt-Trainer (dazu Hund, Fledermaus, Ara).
+// type: r = beendete Runden, w = Wörter in Fach 4–5, s = richtige Antworten in Folge, p = perfekte Runden
+const O = 'stroke="#2b1d14" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"';
+const glyph = (bg, inner) => `<svg viewBox="0 0 64 70" aria-hidden="true"><rect x="4" y="4" width="56" height="56" rx="16" fill="${bg}" ${O} stroke-width="3"/><rect x="9" y="9" width="46" height="46" rx="12" fill="none" stroke="#2b1d14" stroke-opacity=".35" stroke-width="1.5" stroke-dasharray="3 3"/>${inner}<g fill="#f4e3c1" ${O} stroke-width="2"><circle cx="20" cy="64" r="4"/><circle cx="32" cy="64" r="4"/><circle cx="44" cy="64" r="4"/></g></svg>`;
+const CACAO = `<svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="12" rx="7" ry="9.5" transform="rotate(25 12 12)" fill="#7b3f20" stroke="#2b1d14" stroke-width="1.6"/><path d="M8.5 5.5 Q12 12 15.5 18.5" fill="none" stroke="#c98a5a" stroke-width="1.6" stroke-linecap="round"/></svg>`;
+const PERFECT_BONUS = 5;
+const BADGES = [
+  {id:'tzunun', type:'r', need:1, de:'Kolibri', es:'colibrí', maya:"Tz'unun", how:'Beende deine erste Runde. · Termina tu primera ronda.', fact:'Der Kolibri kann sogar rückwärts fliegen. · El colibrí puede volar hacia atrás.',
+   svg:glyph('#2a9d8f',`<g ${O}><path d="M40 31 L53 25" /><path d="M16 46 L9 53 L20 44Z" fill="#1f6f5c"/><path d="M17 43 Q22 28 36 28 Q43 30 40 37 Q34 45 19 46Z" fill="#1aa36b"/><path d="M26 33 Q22 15 34 12 Q35 25 31 33Z" fill="#f4e3c1"/><path d="M33 37 Q37 40 40 37" fill="#d62828"/></g><circle cx="36" cy="31.5" r="1.8" fill="#2b1d14"/>`)},
+  {id:'tzi', type:'w', need:10, de:'Hund', es:'perro', maya:"Tz'i'", how:'Bring 10 Wörter in Fach 4 oder 5. · Lleva 10 palabras al casillero 4 o 5.', fact:"Tz'i' ist eines der 20 Tageszeichen im Maya-Kalender. · Tz'i' es uno de los 20 días del calendario maya.",
+   svg:glyph('#e07a4f',`<g ${O}><path d="M20 22 Q11 22 12 36 Q13 44 19 42 Q22 34 22 26Z" fill="#6b3e26"/><path d="M44 22 Q53 22 52 36 Q51 44 45 42 Q42 34 42 26Z" fill="#6b3e26"/><path d="M21 30 Q21 17 32 17 Q43 17 43 30 Q43 40 38 44 L26 44 Q21 40 21 30Z" fill="#d9a066"/><path d="M25 41 Q25 34 32 34 Q39 34 39 41 Q39 48 32 48 Q25 48 25 41Z" fill="#f4e3c1"/><path d="M30 46 Q32 52 34 46" fill="#d62828" stroke-width="2"/></g><ellipse cx="32" cy="37.5" rx="3.2" ry="2.3" fill="#2b1d14"/><circle cx="27" cy="28.5" r="2" fill="#2b1d14"/><circle cx="37" cy="28.5" r="2" fill="#2b1d14"/>`)},
+  {id:'kej', type:'s', need:10, de:'Hirsch', es:'venado', maya:'Kej', how:'Antworte 10-mal hintereinander richtig. · Contesta bien 10 veces seguidas.', fact:'Kej ist eines der 20 Tageszeichen im Maya-Kalender. · Kej es uno de los 20 días del calendario maya.',
+   svg:glyph('#d08c34',`<g ${O} fill="none"><path d="M27 27 L22 13 M23.5 18 L16 14 M24 21 L17 21 M37 27 L42 13 M40.5 18 L48 14 M40 21 L47 21"/></g><g ${O}><ellipse cx="19" cy="31" rx="7" ry="4" transform="rotate(-20 19 31)" fill="#b5652a"/><ellipse cx="45" cy="31" rx="7" ry="4" transform="rotate(20 45 31)" fill="#b5652a"/><path d="M24 28 Q32 23 40 28 L36 47 Q32 52 28 47Z" fill="#c97a3a"/><path d="M28 40 Q32 38 36 40 L35 47 Q32 50 29 47Z" fill="#f4e3c1"/></g><circle cx="28.5" cy="34" r="1.8" fill="#2b1d14"/><circle cx="35.5" cy="34" r="1.8" fill="#2b1d14"/><circle cx="32" cy="46" r="2" fill="#2b1d14"/>`)},
+  {id:'sotz', type:'w', need:25, de:'Fledermaus', es:'murciélago', maya:"Sotz'", how:'Bring 25 Wörter in Fach 4 oder 5. · Lleva 25 palabras al casillero 4 o 5.', fact:'Fledermäuse fressen Insekten und verteilen Samen im Regenwald. · Los murciélagos comen insectos y esparcen semillas en la selva.',
+   svg:glyph('#5b4a8b',`<circle cx="46" cy="17" r="4.5" fill="#e9c46a"/><circle cx="48.5" cy="15.5" r="4" fill="#5b4a8b"/><g ${O}><path d="M26 32 Q18 24 10 28 Q13 32 12 37 Q16 35 18 39 Q21 36 25 39Z" fill="#3a2d5c"/><path d="M38 32 Q46 24 54 28 Q51 32 52 37 Q48 35 46 39 Q43 36 39 39Z" fill="#3a2d5c"/><path d="M25 26 L24 16 L30 23 Q32 22 34 23 L40 16 L39 26 Q41 36 32 46 Q23 36 25 26Z" fill="#8a6fae"/></g><circle cx="28.5" cy="29" r="2.6" fill="#f4e3c1"/><circle cx="35.5" cy="29" r="2.6" fill="#f4e3c1"/><circle cx="28.5" cy="29.4" r="1.3" fill="#2b1d14"/><circle cx="35.5" cy="29.4" r="1.3" fill="#2b1d14"/><path d="M29.5 36 L30.5 38.5 L31.5 36 M32.5 36 L33.5 38.5 L34.5 36" fill="#f4e3c1" stroke="#2b1d14" stroke-width="1"/>`)},
+  {id:'kan', type:'p', need:1, de:'Gefiederte Schlange', es:'serpiente emplumada', maya:'Kan', how:'Schaffe eine perfekte Runde: 15 von 15. · Haz una ronda perfecta: 15 de 15.', fact:"Die gefiederte Schlange Q'ukumatz ist im Popol Vuh einer der Schöpfer der Welt. · En el Popol Vuh, Q'ukumatz es uno de los creadores.",
+   svg:glyph('#6a994e',`<path d="M14 48 C12 32 34 42 34 28 C34 18 42 15 47 20" fill="none" stroke="#2b1d14" stroke-width="12" stroke-linecap="round"/><path d="M14 48 C12 32 34 42 34 28 C34 18 42 15 47 20" fill="none" stroke="#e9c46a" stroke-width="7" stroke-linecap="round"/><path d="M14 48 C12 32 34 42 34 28 C34 18 42 15 47 20" fill="none" stroke="#2b1d14" stroke-width="1.5" stroke-dasharray="2 5"/><g ${O}><path d="M20 36 L14 30 L22 33Z M30 40 L36 45 L31 37Z M33 22 L27 17 L35 19Z" fill="#1aa36b"/><circle cx="48" cy="21" r="6.5" fill="#e9c46a"/><path d="M54 22 L57 20 M54 22 L57 24" fill="none" stroke-width="1.8"/></g><circle cx="49.5" cy="19.5" r="1.8" fill="#2b1d14"/>`)},
+  {id:'batz', type:'w', need:50, de:'Brüllaffe', es:'mono aullador', maya:"B'atz'", how:'Bring 50 Wörter in Fach 4 oder 5. · Lleva 50 palabras al casillero 4 o 5.', fact:'Brüllaffen hört man mehrere Kilometer weit. · Al mono aullador se le oye a varios kilómetros.',
+   svg:glyph('#8d5a3b',`<g ${O}><path d="M44 44 Q54 46 52 36 Q50 30 45 33 Q43 37 47 38" fill="none"/><circle cx="17" cy="31" r="5" fill="#4a2c1c"/><circle cx="47" cy="31" r="5" fill="#4a2c1c"/><circle cx="32" cy="31" r="15" fill="#4a2c1c"/><path d="M22 34 Q22 25 29 26 Q32 28 35 26 Q42 25 42 34 Q42 44 32 45 Q22 44 22 34Z" fill="#e0b98c"/><path d="M27 40 Q32 43 37 40" fill="none"/></g><circle cx="28" cy="32" r="2" fill="#2b1d14"/><circle cx="36" cy="32" r="2" fill="#2b1d14"/><circle cx="30.5" cy="37" r="1" fill="#2b1d14"/><circle cx="33.5" cy="37" r="1" fill="#2b1d14"/>`)},
+  {id:'kaqix', type:'w', need:100, de:'Ara', es:'guacamaya', maya:'Kaqix', how:'Bring 100 Wörter in Fach 4 oder 5. · Lleva 100 palabras al casillero 4 o 5.', fact:"Im Popol Vuh ist Wuqub' Kaqix ein eitler Ara, der sich für die Sonne hält. · En el Popol Vuh, Siete Guacamaya se cree el sol.",
+   svg:glyph('#2f7fc1',`<g ${O}><path d="M27 42 L18 56 L24 54 Z" fill="#2f5fd0"/><path d="M30 43 L26 57 L32 52 Z" fill="#e9c46a"/><path d="M20 34 Q18 16 32 14 Q44 14 44 26 Q44 40 30 44 Q22 44 20 34Z" fill="#d62828"/><path d="M22 36 Q24 30 30 32 Q28 40 24 42Z" fill="#e9c46a"/><path d="M33 19 Q42 18 42 26 Q40 31 34 30 Q30 25 33 19Z" fill="#f4e3c1"/><path d="M41 21 Q52 20 51 30 Q50 35 46 34 Q48 28 42 29Z" fill="#f4e3c1"/><path d="M42 29 Q46 30 46 34 Q42 34 41 31Z" fill="#2b1d14"/></g><circle cx="37" cy="24" r="2" fill="#2b1d14"/><path d="M34.5 27.5 L38 28.5" stroke="#2b1d14" stroke-width="1" stroke-opacity=".5"/>`)},
+  {id:'quq', type:'w', need:200, de:'Quetzal', es:'quetzal', maya:"Q'uq'", how:'Bring 200 Wörter in Fach 4 oder 5. · Lleva 200 palabras al casillero 4 o 5.', fact:'Der Quetzal ist Guatemalas Nationalvogel. Auch das Geld heißt nach ihm. · Es el ave nacional de Guatemala y da nombre a su moneda.',
+   svg:glyph('#0b6e4f',`<g ${O}><path d="M30 42 Q20 50 12 56 M32 43 Q26 52 22 57" fill="none" stroke="#2b1d14" stroke-width="7"/><path d="M30 42 Q20 50 12 56 M32 43 Q26 52 22 57" fill="none" stroke="#3ddc84" stroke-width="3.5"/><path d="M24 16 Q30 10 38 14 Q34 15 33 18" fill="#1aa36b"/><path d="M22 34 Q20 18 33 17 Q44 18 42 32 Q40 44 30 44 Q23 42 22 34Z" fill="#1aa36b"/><path d="M33 31 Q42 30 41 37 Q38 44 31 43 Q32 36 33 31Z" fill="#d62828"/><path d="M41 22 L47 24 L41 26Z" fill="#e9c46a"/></g><circle cx="37" cy="23" r="2" fill="#2b1d14"/>`)},
+  {id:'balam', type:'w', need:300, de:'Gran Jaguar', es:'gran jaguar', maya:"B'alam", how:'Bring 300 Wörter in Fach 4 oder 5. · Lleva 300 palabras al casillero 4 o 5.', fact:'Der höchste Preis! Der Tempel des Gran Jaguar steht in Tikal, Guatemala. · ¡El premio mayor! El Templo del Gran Jaguar está en Tikal.',
+   svg:glyph('#c9a227',`<g ${O}><path d="M18 16 L22 6 L27 13 L32 4 L37 13 L42 6 L46 16Z" fill="#3ddc84"/></g><g ${O}><circle cx="20" cy="20" r="6" fill="#e9a23b"/><circle cx="44" cy="20" r="6" fill="#e9a23b"/><circle cx="32" cy="34" r="16" fill="#e9a23b"/><path d="M25 41 Q32 37 39 41 Q37 48 32 48 Q27 48 25 41Z" fill="#f4e3c1"/><path d="M29.5 39 L34.5 39 L32 42Z" fill="#2b1d14"/></g><g fill="none" stroke="#2b1d14" stroke-width="2"><circle cx="20" cy="31" r="2.2"/><circle cx="44" cy="31" r="2.2"/><circle cx="32" cy="23" r="2.5"/><circle cx="21" cy="41" r="1.8"/><circle cx="43" cy="41" r="1.8"/></g><ellipse cx="27" cy="32" rx="3" ry="2" fill="#2b1d14"/><ellipse cx="37" cy="32" rx="3" ry="2" fill="#2b1d14"/>`)}
+];
+const mastered = () => allWords().filter(w=>!w.custom && prog(w.id).box>=4).length;
+function badgeValue(b){ const a=store.aw; return b.type==='w' ? mastered() : b.type==='s' ? a.s : b.type==='p' ? a.p : a.r; }
+function badgeLeft(b){
+  const left=Math.max(0, b.need-badgeValue(b));
+  return b.type==='w' ? `Noch ${left} ${left===1?'Wort':'Wörter'} bis ${b.de}. · Faltan ${left} para: ${b.es}.` : b.how;
+}
+function renderBadges(){
+  const got=new Set(store.aw.b), nx=BADGES.find(b=>!got.has(b.id));
+  const grid=BADGES.map(b=>`<button class="bdg${got.has(b.id)?'':' locked'}" data-b="${b.id}" aria-label="${esc(b.maya)}: ${b.de}${got.has(b.id)?'':' (noch gesperrt · bloqueado)'}">${b.svg}<span>${esc(b.maya)}</span></button>`).join('');
+  const cac=`${CACAO}<b>${store.aw.c}</b><span>Kakaobohnen<br>granos de cacao</span>`;
+  const note=nx ? badgeLeft(nx) : '¡Felicidades! Alle Abzeichen gesammelt. · Tienes todas las insignias.';
+  ['Mini','Big'].forEach(k=>{ $('badges'+k).innerHTML=grid; $('cacao'+k).innerHTML=cac; $('badgeNote'+k).textContent=note; });
+}
+function checkBadges(){
+  if(READONLY || LV==='class') return;
+  const fresh=BADGES.filter(b=>!store.aw.b.includes(b.id) && badgeValue(b)>=b.need);
+  if(!fresh.length) return;
+  store.aw.b.push(...fresh.map(b=>b.id)); save(); renderBadges();
+  badgeQueue.push(...fresh);
+  if($('overlay').hidden) showBadge(badgeQueue.shift(), true);
+}
+let badgeReturn=null, badgeQueue=[];   // mehrere neue Abzeichen nacheinander zeigen
+function showBadge(b, isNew){
+  const got=store.aw.b.includes(b.id);
+  if($('overlay').hidden) badgeReturn=document.activeElement;
+  $('overlay').innerHTML=`<div class="pop${isNew?' new':''}" role="dialog" aria-modal="true" aria-labelledby="bTitle">
+    ${isNew?'<span class="lbl">Neues Abzeichen! · ¡Nueva insignia!</span>':''}
+    <div style="${got?'':'filter:grayscale(1);opacity:.4'}">${b.svg}</div>
+    <h2 id="bTitle">${esc(b.maya)}</h2>
+    <p style="margin:0"><b>${b.de}</b> · <span class="es" lang="es">${b.es}</span></p>
+    <p class="hint" style="margin:0">${got?b.fact:b.how}</p>
+    <button class="primary" id="bClose">${isNew?'¡Genial! Weiter':'Schließen · Cerrar'}</button></div>`;
+  $('overlay').hidden=false; $('bClose').focus();
+}
+function closeBadge(){
+  if(badgeQueue.length) return showBadge(badgeQueue.shift(), true);
+  $('overlay').hidden=true;
+  const t=badgeReturn&&document.contains(badgeReturn)&&badgeReturn!==document.body?badgeReturn:($('next')||$('redo')||$('again'));
+  if(t) t.focus({preventScroll:true});
+}
+['badgesMini','badgesBig'].forEach(id=>$(id).addEventListener('click', e=>{ const b=e.target.closest('[data-b]'); if(b) showBadge(BADGES.find(x=>x.id===b.dataset.b), false); }));
+$('overlay').addEventListener('click', e=>{ if(e.target.id==='bClose' || e.target.id==='overlay') closeBadge(); });
+// Solange das Abzeichen offen ist: Esc schliesst, Tasten 1–3 und Enter gehen nicht an die Karte dahinter.
+document.addEventListener('keydown', e=>{
+  if($('overlay').hidden) return;
+  if(e.key==='Escape'){ e.preventDefault(); closeBadge(); return; }
+  if(e.key==='Tab'){ e.preventDefault(); $('bClose').focus(); }
+  e.stopImmediatePropagation();
+}, true);
 
 /* ---------- Start ---------- */
 function boot(){
@@ -912,7 +1022,7 @@ renderSetup(); if(!READONLY) newSession(); route();
 /* ---------- LearningView: Nachrichten ---------- */
 let clsRequested=false, loadTimer=null;
 function applyLoaded(o){
-  if(o){ store.prog=o.prog; store.custom=o.custom; store.rounds=o.rounds; if(o.settings) store.settings=Object.assign(store.settings,o.settings); }
+  if(o){ store.prog=o.prog; store.custom=o.custom; store.rounds=o.rounds; store.aw=o.aw; if(o.settings) store.settings=Object.assign(store.settings,o.settings); }
 }
 function requestClass(){
   clsRequested=true; $('clsNote').textContent='Lade Lernstände …';
@@ -958,8 +1068,8 @@ function renderClass(m){
     const cells=[];
     const name=`${st.name||''} ${st.surname||''}`.trim() || 'Ohne Namen';
     const o=st.data?deserialize(st.data):null;
-    if(!st.data){ cells.push(name,'Noch kein Lernstand','','','','','','','',''); }
-    else if(!o){ cells.push(name,'Unbekanntes Datenformat','','','','','','','',''); }
+    if(!st.data){ cells.push(name,'Noch kein Lernstand','','','','','','','','',''); }
+    else if(!o){ cells.push(name,'Unbekanntes Datenformat','','','','','','','','',''); }
     else{
       const agg={m:[0,0],f:[0,0],n:[0,0]}; let seen=0,right=0,words=0,box5=0; const miss=[];
       Object.entries(o.prog).forEach(([id,p])=>{
@@ -970,10 +1080,11 @@ function renderClass(m){
       miss.sort((a,b)=>b[0]-a[0]);
       const last=o.rounds&&o.rounds.length?o.rounds[o.rounds.length-1]:null;
       cells.push(name, String(seen), pct(right,seen), pct(...agg.m), pct(...agg.f), pct(...agg.n), String(words), String(box5),
+        `${o.aw.b.length} / ${BADGES.length}`,
         last?`${last.r}/${last.n} · ${new Date(last.d).toLocaleDateString('de-DE')}`:'–',
         miss.slice(0,3).map(([k,w])=>`${ART[w.g]} ${w.w} (${k}×)`).join(', ')||'–');
     }
-    cells.forEach((c,i)=>{ const td=document.createElement('td'); td.textContent=c; if(i===9) td.className='hardcell'; if(i===0) td.style.fontWeight='700'; tr.append(td); });
+    cells.forEach((c,i)=>{ const td=document.createElement('td'); td.textContent=c; if(i===10) td.className='hardcell'; if(i===0) td.style.fontWeight='700'; tr.append(td); });
     body.append(tr);
   });
   const top=Object.entries(classMiss).sort((a,b)=>b[1]-a[1]).slice(0,15);

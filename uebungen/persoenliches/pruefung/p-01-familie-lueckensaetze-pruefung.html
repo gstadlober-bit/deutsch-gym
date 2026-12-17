@@ -143,7 +143,7 @@ table.cw .n{position:absolute;left:2px;top:0;font-size:10px;color:var(--muted);p
 .cw-clues ul{list-style:none;padding:0;margin:0}
 .cw-clues li{padding:3px 6px;cursor:pointer;border-radius:6px}
 .cw-clues li.ok{background:var(--ok-soft)}
-@media(max-width:520px){table.cw td{width:28px;height:28px}table.cw input{font-size:15px}.cw-clues{grid-template-columns:1fr}}
+@media(max-width:520px){table.cw td{width:28px;height:28px}table.cw input{font-size:16px}.ws{gap:1px;margin-left:-8px;margin-right:-8px}.cw-clues{grid-template-columns:1fr}}
 </style></head>
 <body><script>window.EX={"slug": "01-familie-lueckensaetze", "title": "Übung 1: Familie – Lückensätze", "task": "Schreibe das fehlende Wort in die Lücke. In der Klammer steht die spanische Bedeutung. Nomen ohne Artikel.", "sections": [{"type": "gaps", "typed": true, "items": [{"t": "Meine ___ <i>(madre)</i> ist nicht so streng wie mein Vater.", "a": "Mutter"}, {"t": "Mein ___ <i>(hermano)</i> ist drei Jahre älter als ich und heißt Sebastian.", "a": "Bruder"}, {"t": "Meine ___ <i>(hermana)</i> ist drei Jahre älter als ich.", "a": "Schwester"}, {"t": "Sie hat einen ___ <i>(hijo)</i>, der fünf Jahre alt ist.", "a": "Sohn"}, {"t": "Meine ___ <i>(tía)</i> wohnt in Hamburg.", "a": "Tante"}, {"t": "Die Familie neben uns hat einen Sohn und eine ___ <i>(hija)</i>.", "a": "Tochter"}, {"t": "Der ___ <i>(padre)</i> von Paul hat morgen Geburtstag.", "a": "Vater"}, {"t": "Meine ___ <i>(padres)</i> haben sich beim Tanzen kennengelernt.", "a": "Eltern"}, {"t": "Meine ___ <i>(familia)</i> ist mir das Wichtigste auf der Welt.", "a": "Familie"}, {"t": "Als ___ <i>(niño)</i> wollte ich immer Schauspieler werden.", "a": "Kind"}, {"t": "Der kleine Junge hat seine ___ <i>(abuela)</i> nach der Schule besucht.", "a": "Großmutter|Grossmutter|Oma"}, {"t": "Meine Mutter hat zwei Brüder und mein Vater drei, also habe ich fünf ___ <i>(tíos)</i>.", "a": "Onkel"}]}], "hasTokens": false, "kicker": "Persönliches · Grundwortschatz", "home": "https://gstadlober-bit.github.io/deutsch-gym/#apps"};window.EXAM=true;</script>
 <script>(function(){
@@ -317,7 +317,7 @@ T.order=function(cfg,el,sec){
 };
 
 T.wordsearch=function(cfg,el,sec){
-  var R=cfg.grid.length,C=Array.from(cfg.grid[0]).length;var g=$("div","ws");g.style.gridTemplateColumns="repeat("+C+",1fr)";
+  var R=cfg.grid.length,C=Array.from(cfg.grid[0]).length;var g=$("div","ws");g.style.gridTemplateColumns="repeat("+C+",minmax(0,1fr))";
   var cells=[];cfg.grid.forEach(function(row,r){Array.from(row).forEach(function(ch,c){var b=$("button");b.type="button";b.textContent=ch;b.dataset.r=r;b.dataset.c=c;g.appendChild(b);cells.push(b);});});
   el.appendChild($("p","howto","Tippe auf den ersten und dann auf den letzten Buchstaben eines Wortes (oder ziehe darüber)."+(cfg.noArt?"":" Wähle danach den Artikel.")));
   el.appendChild(g);var list=$("div","found-list");el.appendChild(list);

@@ -143,7 +143,7 @@ table.cw .n{position:absolute;left:2px;top:0;font-size:10px;color:var(--muted);p
 .cw-clues ul{list-style:none;padding:0;margin:0}
 .cw-clues li{padding:3px 6px;cursor:pointer;border-radius:6px}
 .cw-clues li.ok{background:var(--ok-soft)}
-@media(max-width:520px){table.cw td{width:28px;height:28px}table.cw input{font-size:15px}.cw-clues{grid-template-columns:1fr}}
+@media(max-width:520px){table.cw td{width:28px;height:28px}table.cw input{font-size:16px}.ws{gap:1px;margin-left:-8px;margin-right:-8px}.cw-clues{grid-template-columns:1fr}}
 </style></head>
 <body><script>window.EX={"slug": "10-artikel", "title": "Übung 10: der, die oder das?", "task": "Wähle in jeder Zeile den richtigen Artikel.", "sections": [{"type": "choice", "inline": true, "items": [{"t": "___ <b>Mutter</b> <i>(madre)</i>", "o": ["der", "die", "das"], "a": "die"}, {"t": "___ <b>Vater</b> <i>(padre)</i>", "o": ["der", "die", "das"], "a": "der"}, {"t": "___ <b>Kind</b> <i>(niño)</i>", "o": ["der", "die", "das"], "a": "das"}, {"t": "___ <b>Gesicht</b> <i>(cara)</i>", "o": ["der", "die", "das"], "a": "das"}, {"t": "___ <b>Kirche</b> <i>(iglesia)</i>", "o": ["der", "die", "das"], "a": "die"}, {"t": "___ <b>Geburtstag</b> <i>(cumpleaños)</i>", "o": ["der", "die", "das"], "a": "der"}, {"t": "___ <b>Haar</b> <i>(pelo)</i>", "o": ["der", "die", "das"], "a": "das"}, {"t": "___ <b>Familie</b> <i>(familia)</i>", "o": ["der", "die", "das"], "a": "die"}, {"t": "___ <b>Sohn</b> <i>(hijo)</i>", "o": ["der", "die", "das"], "a": "der"}, {"t": "___ <b>Adresse</b> <i>(dirección)</i>", "o": ["der", "die", "das"], "a": "die"}, {"t": "___ <b>Schicksal</b> <i>(destino)</i>", "o": ["der", "die", "das"], "a": "das"}, {"t": "___ <b>Religion</b> <i>(religión)</i>", "o": ["der", "die", "das"], "a": "die"}]}], "hasTokens": false, "kicker": "Persönliches · Grundwortschatz", "home": "https://gstadlober-bit.github.io/deutsch-gym/#apps"};window.EXAM=false;</script>
 <script>(function(){
@@ -317,7 +317,7 @@ T.order=function(cfg,el,sec){
 };
 
 T.wordsearch=function(cfg,el,sec){
-  var R=cfg.grid.length,C=Array.from(cfg.grid[0]).length;var g=$("div","ws");g.style.gridTemplateColumns="repeat("+C+",1fr)";
+  var R=cfg.grid.length,C=Array.from(cfg.grid[0]).length;var g=$("div","ws");g.style.gridTemplateColumns="repeat("+C+",minmax(0,1fr))";
   var cells=[];cfg.grid.forEach(function(row,r){Array.from(row).forEach(function(ch,c){var b=$("button");b.type="button";b.textContent=ch;b.dataset.r=r;b.dataset.c=c;g.appendChild(b);cells.push(b);});});
   el.appendChild($("p","howto","Tippe auf den ersten und dann auf den letzten Buchstaben eines Wortes (oder ziehe darüber)."+(cfg.noArt?"":" Wähle danach den Artikel.")));
   el.appendChild(g);var list=$("div","found-list");el.appendChild(list);

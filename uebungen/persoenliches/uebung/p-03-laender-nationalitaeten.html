@@ -143,7 +143,7 @@ table.cw .n{position:absolute;left:2px;top:0;font-size:10px;color:var(--muted);p
 .cw-clues ul{list-style:none;padding:0;margin:0}
 .cw-clues li{padding:3px 6px;cursor:pointer;border-radius:6px}
 .cw-clues li.ok{background:var(--ok-soft)}
-@media(max-width:520px){table.cw td{width:28px;height:28px}table.cw input{font-size:15px}.cw-clues{grid-template-columns:1fr}}
+@media(max-width:520px){table.cw td{width:28px;height:28px}table.cw input{font-size:16px}.ws{gap:1px;margin-left:-8px;margin-right:-8px}.cw-clues{grid-template-columns:1fr}}
 </style></head>
 <body><script>window.EX={"slug": "03-laender-nationalitaeten", "title": "Übung 3: Länder und Nationalitäten – Zuordnen", "task": "Welche spanische Übersetzung passt zum deutschen Wort?", "sections": [{"type": "gaps", "wide": true, "bank": ["el extranjero", "la patria", "la capital", "la procedencia", "el origen", "el país", "la República Federal", "bávaro", "británico", "griego", "turco", "el europeo"], "items": [{"t": "<b>Ausländer</b> = ___", "a": "el extranjero"}, {"t": "<b>Heimat</b> = ___", "a": "la patria"}, {"t": "<b>Hauptstadt</b> = ___", "a": "la capital"}, {"t": "<b>Herkunft</b> = ___", "a": "la procedencia"}, {"t": "<b>Ursprung</b> = ___", "a": "el origen"}, {"t": "<b>Land</b> = ___", "a": "el país"}, {"t": "<b>Bundesrepublik</b> = ___", "a": "la República Federal"}, {"t": "<b>bayerisch</b> = ___", "a": "bávaro"}, {"t": "<b>britisch</b> = ___", "a": "británico"}, {"t": "<b>griechisch</b> = ___", "a": "griego"}, {"t": "<b>türkisch</b> = ___", "a": "turco"}, {"t": "<b>Europäer</b> = ___", "a": "el europeo"}]}], "hasTokens": true, "kicker": "Persönliches · Grundwortschatz", "home": "https://gstadlober-bit.github.io/deutsch-gym/#apps"};window.EXAM=false;</script>
 <script>(function(){
@@ -317,7 +317,7 @@ T.order=function(cfg,el,sec){
 };
 
 T.wordsearch=function(cfg,el,sec){
-  var R=cfg.grid.length,C=Array.from(cfg.grid[0]).length;var g=$("div","ws");g.style.gridTemplateColumns="repeat("+C+",1fr)";
+  var R=cfg.grid.length,C=Array.from(cfg.grid[0]).length;var g=$("div","ws");g.style.gridTemplateColumns="repeat("+C+",minmax(0,1fr))";
   var cells=[];cfg.grid.forEach(function(row,r){Array.from(row).forEach(function(ch,c){var b=$("button");b.type="button";b.textContent=ch;b.dataset.r=r;b.dataset.c=c;g.appendChild(b);cells.push(b);});});
   el.appendChild($("p","howto","Tippe auf den ersten und dann auf den letzten Buchstaben eines Wortes (oder ziehe darüber)."+(cfg.noArt?"":" Wähle danach den Artikel.")));
   el.appendChild(g);var list=$("div","found-list");el.appendChild(list);

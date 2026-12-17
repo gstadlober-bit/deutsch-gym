@@ -143,7 +143,7 @@ table.cw .n{position:absolute;left:2px;top:0;font-size:10px;color:var(--muted);p
 .cw-clues ul{list-style:none;padding:0;margin:0}
 .cw-clues li{padding:3px 6px;cursor:pointer;border-radius:6px}
 .cw-clues li.ok{background:var(--ok-soft)}
-@media(max-width:520px){table.cw td{width:28px;height:28px}table.cw input{font-size:15px}.cw-clues{grid-template-columns:1fr}}
+@media(max-width:520px){table.cw td{width:28px;height:28px}table.cw input{font-size:16px}.ws{gap:1px;margin-left:-8px;margin-right:-8px}.cw-clues{grid-template-columns:1fr}}
 </style></head>
 <body><script>window.EX={"slug": "08-charakter-wortsuche", "title": "Übung 8: Charakter – Wortsuche", "task": "Finde 9 Adjektive im Buchstabengitter. Sie stehen waagrecht, senkrecht oder schräg, auch rückwärts.", "sections": [{"type": "wordsearch", "noArt": true, "grid": ["NOFFENNGWFHH", "FECINSTCWRGO", "WRUGMNGEPFUL", "CSOCRLNBITAO", "GMTHCPSGWPBM", "MASKREMFUAEG", "FNETTPWFSFBD", "AFROCOZLOTSC", "FREUNDLICHEK", "GIHURWANLESN", "GBEHRLICHGPI", "TNEGNERTSMRB"], "need": 9, "note": "<b>Gesucht:</b> amable · atento · sincero / honrado · estricto · tranquilo · orgulloso · abierto · simpático / amable · contento", "words": [{"w": "FREUNDLICH", "label": "freundlich", "hint": "= amable", "pos": [8, 0, 0, 1]}, {"w": "AUFMERKSAM", "label": "aufmerksam", "hint": "= atento", "pos": [5, 9, 0, -1]}, {"w": "EHRLICH", "label": "ehrlich", "hint": "= sincero / honrado", "pos": [10, 2, 0, 1]}, {"w": "STRENG", "label": "streng", "hint": "= estricto", "pos": [11, 8, 0, -1]}, {"w": "RUHIG", "label": "ruhig", "hint": "= tranquilo", "pos": [9, 4, 0, -1]}, {"w": "STOLZ", "label": "stolz", "hint": "= orgulloso", "pos": [7, 10, 0, -1]}, {"w": "OFFEN", "label": "offen", "hint": "= abierto", "pos": [0, 1, 0, 1]}, {"w": "NETT", "label": "nett", "hint": "= simpático / amable", "pos": [6, 1, 0, 1]}, {"w": "FROH", "label": "froh", "hint": "= contento", "pos": [1, 0, 1, 1]}]}], "hasTokens": false, "kicker": "Persönliches · Grundwortschatz", "home": "https://gstadlober-bit.github.io/deutsch-gym/#apps"};window.EXAM=true;</script>
 <script>(function(){
@@ -317,7 +317,7 @@ T.order=function(cfg,el,sec){
 };
 
 T.wordsearch=function(cfg,el,sec){
-  var R=cfg.grid.length,C=Array.from(cfg.grid[0]).length;var g=$("div","ws");g.style.gridTemplateColumns="repeat("+C+",1fr)";
+  var R=cfg.grid.length,C=Array.from(cfg.grid[0]).length;var g=$("div","ws");g.style.gridTemplateColumns="repeat("+C+",minmax(0,1fr))";
   var cells=[];cfg.grid.forEach(function(row,r){Array.from(row).forEach(function(ch,c){var b=$("button");b.type="button";b.textContent=ch;b.dataset.r=r;b.dataset.c=c;g.appendChild(b);cells.push(b);});});
   el.appendChild($("p","howto","Tippe auf den ersten und dann auf den letzten Buchstaben eines Wortes (oder ziehe darüber)."+(cfg.noArt?"":" Wähle danach den Artikel.")));
   el.appendChild(g);var list=$("div","found-list");el.appendChild(list);

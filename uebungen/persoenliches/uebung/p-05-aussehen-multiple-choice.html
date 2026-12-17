@@ -143,7 +143,7 @@ table.cw .n{position:absolute;left:2px;top:0;font-size:10px;color:var(--muted);p
 .cw-clues ul{list-style:none;padding:0;margin:0}
 .cw-clues li{padding:3px 6px;cursor:pointer;border-radius:6px}
 .cw-clues li.ok{background:var(--ok-soft)}
-@media(max-width:520px){table.cw td{width:28px;height:28px}table.cw input{font-size:15px}.cw-clues{grid-template-columns:1fr}}
+@media(max-width:520px){table.cw td{width:28px;height:28px}table.cw input{font-size:16px}.ws{gap:1px;margin-left:-8px;margin-right:-8px}.cw-clues{grid-template-columns:1fr}}
 </style></head>
 <body><script>window.EX={"slug": "05-aussehen-multiple-choice", "title": "Übung 5: Aussehen – Was passt?", "task": "Wähle das passende Wort. Die Klammer zeigt die spanische Bedeutung.", "sections": [{"type": "choice", "items": [{"t": "Nach dem Sport ist mein ___ <i>(cara)</i> immer total rot.", "o": ["Gesicht", "Haar", "Figur"], "a": "Gesicht"}, {"t": "Nicole hat schwarze, kurze ___ <i>(pelo)</i>.", "o": ["Gesichter", "Haare", "Brillen"], "a": "Haare"}, {"t": "Sie hat eine perfekte ___ <i>(figura)</i>.", "o": ["Figur", "Brille", "Ecke"], "a": "Figur"}, {"t": "Inga hat stark abgenommen. Sie ist ___ <i>(delgada)</i>.", "o": ["dick", "riesig", "dünn"], "a": "dünn"}, {"t": "Viele Kinder in Deutschland sind zu ___ <i>(gordos)</i>.", "o": ["kräftig", "dick", "dünn"], "a": "dick"}, {"t": "China ist ungefähr so ___ <i>(grande)</i> wie Europa.", "o": ["groß", "klein", "schlank"], "a": "groß"}, {"t": "Der Junge ist blond und ziemlich ___ <i>(bajo)</i> für sein Alter.", "o": ["riesig", "kräftig", "klein"], "a": "klein"}, {"t": "Er trägt eine ___ <i>(bonita)</i> Brille.", "o": ["hässliche", "schöne", "normale"], "a": "schöne"}, {"t": "Mein Bruder macht viel Sport. Dadurch ist er sehr ___ <i>(fuerte)</i> geworden.", "o": ["dünn", "perfekt", "kräftig"], "a": "kräftig"}, {"t": "Das schwarze Abendkleid sieht an dir einfach ___ <i>(genial)</i> aus.", "o": ["toll", "hässlich", "dick"], "a": "toll"}]}], "hasTokens": false, "kicker": "Persönliches · Grundwortschatz", "home": "https://gstadlober-bit.github.io/deutsch-gym/#apps"};window.EXAM=false;</script>
 <script>(function(){
@@ -317,7 +317,7 @@ T.order=function(cfg,el,sec){
 };
 
 T.wordsearch=function(cfg,el,sec){
-  var R=cfg.grid.length,C=Array.from(cfg.grid[0]).length;var g=$("div","ws");g.style.gridTemplateColumns="repeat("+C+",1fr)";
+  var R=cfg.grid.length,C=Array.from(cfg.grid[0]).length;var g=$("div","ws");g.style.gridTemplateColumns="repeat("+C+",minmax(0,1fr))";
   var cells=[];cfg.grid.forEach(function(row,r){Array.from(row).forEach(function(ch,c){var b=$("button");b.type="button";b.textContent=ch;b.dataset.r=r;b.dataset.c=c;g.appendChild(b);cells.push(b);});});
   el.appendChild($("p","howto","Tippe auf den ersten und dann auf den letzten Buchstaben eines Wortes (oder ziehe darüber)."+(cfg.noArt?"":" Wähle danach den Artikel.")));
   el.appendChild(g);var list=$("div","found-list");el.appendChild(list);

@@ -143,7 +143,7 @@ table.cw .n{position:absolute;left:2px;top:0;font-size:10px;color:var(--muted);p
 .cw-clues ul{list-style:none;padding:0;margin:0}
 .cw-clues li{padding:3px 6px;cursor:pointer;border-radius:6px}
 .cw-clues li.ok{background:var(--ok-soft)}
-@media(max-width:520px){table.cw td{width:28px;height:28px}table.cw input{font-size:15px}.cw-clues{grid-template-columns:1fr}}
+@media(max-width:520px){table.cw td{width:28px;height:28px}table.cw input{font-size:16px}.ws{gap:1px;margin-left:-8px;margin-right:-8px}.cw-clues{grid-template-columns:1fr}}
 </style></head>
 <body><script>window.EX={"slug": "06-religion-paare", "title": "Übung 6: Religion – Finde die Paare", "task": "Welches deutsche Wort passt zur spanischen Übersetzung?", "sections": [{"type": "gaps", "wide": true, "bank": ["die Kirche", "Gott", "die Religion", "die Gemeinschaft", "heilig", "der Geist", "das Schicksal", "der Pfarrer"], "items": [{"t": "<b>la iglesia</b> = ___", "a": "die Kirche"}, {"t": "<b>Dios</b> = ___", "a": "Gott"}, {"t": "<b>la religión</b> = ___", "a": "die Religion"}, {"t": "<b>la comunidad</b> = ___", "a": "die Gemeinschaft"}, {"t": "<b>sagrado</b> = ___", "a": "heilig"}, {"t": "<b>el espíritu</b> = ___", "a": "der Geist"}, {"t": "<b>el destino</b> = ___", "a": "das Schicksal"}, {"t": "<b>el párroco</b> = ___", "a": "der Pfarrer"}]}], "hasTokens": true, "kicker": "Persönliches · Grundwortschatz", "home": "https://gstadlober-bit.github.io/deutsch-gym/#apps"};window.EXAM=true;</script>
 <script>(function(){
@@ -317,7 +317,7 @@ T.order=function(cfg,el,sec){
 };
 
 T.wordsearch=function(cfg,el,sec){
-  var R=cfg.grid.length,C=Array.from(cfg.grid[0]).length;var g=$("div","ws");g.style.gridTemplateColumns="repeat("+C+",1fr)";
+  var R=cfg.grid.length,C=Array.from(cfg.grid[0]).length;var g=$("div","ws");g.style.gridTemplateColumns="repeat("+C+",minmax(0,1fr))";
   var cells=[];cfg.grid.forEach(function(row,r){Array.from(row).forEach(function(ch,c){var b=$("button");b.type="button";b.textContent=ch;b.dataset.r=r;b.dataset.c=c;g.appendChild(b);cells.push(b);});});
   el.appendChild($("p","howto","Tippe auf den ersten und dann auf den letzten Buchstaben eines Wortes (oder ziehe darüber)."+(cfg.noArt?"":" Wähle danach den Artikel.")));
   el.appendChild(g);var list=$("div","found-list");el.appendChild(list);

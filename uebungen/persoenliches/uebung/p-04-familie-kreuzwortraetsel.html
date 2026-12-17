@@ -143,7 +143,7 @@ table.cw .n{position:absolute;left:2px;top:0;font-size:10px;color:var(--muted);p
 .cw-clues ul{list-style:none;padding:0;margin:0}
 .cw-clues li{padding:3px 6px;cursor:pointer;border-radius:6px}
 .cw-clues li.ok{background:var(--ok-soft)}
-@media(max-width:520px){table.cw td{width:28px;height:28px}table.cw input{font-size:15px}.cw-clues{grid-template-columns:1fr}}
+@media(max-width:520px){table.cw td{width:28px;height:28px}table.cw input{font-size:16px}.ws{gap:1px;margin-left:-8px;margin-right:-8px}.cw-clues{grid-template-columns:1fr}}
 </style></head>
 <body><script>window.EX={"slug": "04-familie-kreuzwortraetsel", "title": "Übung 4: Familie – Kreuzworträtsel", "task": "Die Hinweise sind spanisch. Schreibe das deutsche Wort ohne Artikel in die Kästchen.", "sections": [{"type": "crossword", "entries": [{"w": "SCHWESTER", "clue": "la hermana", "r": 10, "c": 0, "d": "A", "n": 10}, {"w": "FAMILIE", "clue": "la familia", "r": 4, "c": 7, "d": "D", "n": 5}, {"w": "ELTERN", "clue": "los padres", "r": 7, "c": 4, "d": "D", "n": 9}, {"w": "MUTTER", "clue": "la madre", "r": 7, "c": 0, "d": "A", "n": 7}, {"w": "BRUDER", "clue": "el hermano", "r": 2, "c": 5, "d": "D", "n": 3}, {"w": "VATER", "clue": "el padre", "r": 3, "c": 1, "d": "A", "n": 4}, {"w": "TANTE", "clue": "la tía", "r": 10, "c": 6, "d": "D", "n": 11}, {"w": "KIND", "clue": "el niño", "r": 5, "c": 2, "d": "A", "n": 6}, {"w": "PAPA", "clue": "el papá", "r": 0, "c": 2, "d": "D", "n": 1}, {"w": "SOHN", "clue": "el hijo", "r": 10, "c": 0, "d": "D", "n": 10}, {"w": "OMA", "clue": "la abuelita", "r": 1, "c": 0, "d": "A", "n": 2}, {"w": "ONKEL", "clue": "el tío", "r": 14, "c": 3, "d": "A", "n": 12}, {"w": "BABY", "clue": "el bebé", "r": 2, "c": 5, "d": "A", "n": 3}, {"w": "TOCHTER", "clue": "la hija", "r": 7, "c": 2, "d": "D", "n": 8}]}], "hasTokens": false, "kicker": "Persönliches · Grundwortschatz", "home": "https://gstadlober-bit.github.io/deutsch-gym/#apps"};window.EXAM=false;</script>
 <script>(function(){
@@ -317,7 +317,7 @@ T.order=function(cfg,el,sec){
 };
 
 T.wordsearch=function(cfg,el,sec){
-  var R=cfg.grid.length,C=Array.from(cfg.grid[0]).length;var g=$("div","ws");g.style.gridTemplateColumns="repeat("+C+",1fr)";
+  var R=cfg.grid.length,C=Array.from(cfg.grid[0]).length;var g=$("div","ws");g.style.gridTemplateColumns="repeat("+C+",minmax(0,1fr))";
   var cells=[];cfg.grid.forEach(function(row,r){Array.from(row).forEach(function(ch,c){var b=$("button");b.type="button";b.textContent=ch;b.dataset.r=r;b.dataset.c=c;g.appendChild(b);cells.push(b);});});
   el.appendChild($("p","howto","Tippe auf den ersten und dann auf den letzten Buchstaben eines Wortes (oder ziehe darüber)."+(cfg.noArt?"":" Wähle danach den Artikel.")));
   el.appendChild(g);var list=$("div","found-list");el.appendChild(list);

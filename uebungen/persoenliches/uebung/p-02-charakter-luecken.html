@@ -143,7 +143,7 @@ table.cw .n{position:absolute;left:2px;top:0;font-size:10px;color:var(--muted);p
 .cw-clues ul{list-style:none;padding:0;margin:0}
 .cw-clues li{padding:3px 6px;cursor:pointer;border-radius:6px}
 .cw-clues li.ok{background:var(--ok-soft)}
-@media(max-width:520px){table.cw td{width:28px;height:28px}table.cw input{font-size:15px}.cw-clues{grid-template-columns:1fr}}
+@media(max-width:520px){table.cw td{width:28px;height:28px}table.cw input{font-size:16px}.ws{gap:1px;margin-left:-8px;margin-right:-8px}.cw-clues{grid-template-columns:1fr}}
 </style></head>
 <body><script>window.EX={"slug": "02-charakter-luecken", "title": "Übung 2: Charakter – Welches Wort passt?", "task": "Ziehe das passende Wort in die Lücke. Zwei Wörter passen nirgends. Achte auf die Endungen.", "sections": [{"type": "gaps", "note": "Zwei Kärtchen bleiben übrig.", "bank": ["aufmerksam", "ehrlicher", "freundlich", "froh", "nett", "offene", "ruhig", "stolz", "streng", "menschlich", "typisch", "perfekt"], "items": [{"t": "Er ist immer sehr ___ zu älteren Menschen.", "a": "aufmerksam"}, {"t": "Ein ___ Mensch sagt meistens, was er denkt.", "a": "ehrlicher"}, {"t": "Unsere Sekretärin ist zu Mitarbeitern und Kunden immer ___.", "a": "freundlich"}, {"t": "Singen macht ___.", "a": "froh"}, {"t": "Die neue Freundin von Martin scheint sehr ___ zu sein.", "a": "nett"}, {"t": "Sie hat eine sehr ___ Art.", "a": "offene"}, {"t": "Auch bei Problemen bleibt er bei der Arbeit immer ___.", "a": "ruhig"}, {"t": "Wir sind sehr ___ auf dich.", "a": "stolz"}, {"t": "Unsere Lehrerin ist sehr ___ und bei den Schülern nicht beliebt.", "a": "streng"}, {"t": "Die Abteilungsleiterin behandelt ihre Mitarbeiter sehr ___.", "a": "menschlich"}]}], "hasTokens": true, "kicker": "Persönliches · Grundwortschatz", "home": "https://gstadlober-bit.github.io/deutsch-gym/#apps"};window.EXAM=false;</script>
 <script>(function(){
@@ -317,7 +317,7 @@ T.order=function(cfg,el,sec){
 };
 
 T.wordsearch=function(cfg,el,sec){
-  var R=cfg.grid.length,C=Array.from(cfg.grid[0]).length;var g=$("div","ws");g.style.gridTemplateColumns="repeat("+C+",1fr)";
+  var R=cfg.grid.length,C=Array.from(cfg.grid[0]).length;var g=$("div","ws");g.style.gridTemplateColumns="repeat("+C+",minmax(0,1fr))";
   var cells=[];cfg.grid.forEach(function(row,r){Array.from(row).forEach(function(ch,c){var b=$("button");b.type="button";b.textContent=ch;b.dataset.r=r;b.dataset.c=c;g.appendChild(b);cells.push(b);});});
   el.appendChild($("p","howto","Tippe auf den ersten und dann auf den letzten Buchstaben eines Wortes (oder ziehe darüber)."+(cfg.noArt?"":" Wähle danach den Artikel.")));
   el.appendChild(g);var list=$("div","found-list");el.appendChild(list);

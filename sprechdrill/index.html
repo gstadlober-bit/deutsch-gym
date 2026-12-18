@@ -57,6 +57,7 @@ main{padding:20px 16px 40px}
 #mic svg{width:22px;height:22px}
 .opts{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:8px}
 .opts label{display:flex;gap:8px;align-items:center;min-height:44px;cursor:pointer}
+.opts select{min-height:40px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
 .opts input{width:20px;height:20px;accent-color:var(--band)}
 summary{cursor:pointer;min-height:44px}section{margin-top:34px;border-top:2px solid var(--line);padding-top:18px}
 h2{font-size:22px;margin:0 0 10px}
@@ -108,6 +109,7 @@ textarea{width:100%;min-height:150px;border-radius:12px;border:1px solid var(--l
         <label><input type="checkbox" id="showCue"> Ver la pregunta</label>
         <label><input type="checkbox" id="sayAns" checked> Escuchar la respuesta</label>
         <label><input type="checkbox" id="shuffle" checked> Orden aleatorio</label>
+        <label id="voiceBox" hidden>Voz: <select id="voice" aria-label="Voz"></select></label>
       </div>
       <p class="note" id="micNote" hidden>El botón del micrófono es opcional. Usa el reconocimiento de voz del navegador (Google o Microsoft), que envía la grabación a ese servicio.</p>
       <div id="result" aria-live="polite"></div>
@@ -182,16 +184,25 @@ function beep(f=880,ms=220){
   }catch(e){} return wait(ms+80);
 }
 const wait = ms => new Promise(r=>setTimeout(r,ms));
-let deVoice=null;
-function pickVoice(){ try{ const v=speechSynthesis.getVoices(); deVoice=v.find(x=>/^de(-|_)DE/i.test(x.lang)&&/google|natural|online/i.test(x.name))||v.find(x=>/^de/i.test(x.lang))||null }catch(e){} }
+let deVoices=[];
+function voiceScore(v){ const n=v.name; return (/natural|online|neural|premium|enhanced/i.test(n)?4:0)+(/google/i.test(n)?3:0)+(/^de[-_]DE/i.test(v.lang)?2:/^de[-_]AT/i.test(v.lang)?1.5:0)+(v.localService===false?.5:0) }
+function pickVoice(){ try{ deVoices=speechSynthesis.getVoices().filter(x=>/^de/i.test(x.lang)).sort((a,b)=>voiceScore(b)-voiceScore(a)); renderVoices() }catch(e){} }
+function renderVoices(){ const el=$("voice"); if(!el) return;
+  const opts=deVoices.map(v=>`<option value="${esc(v.name)}">${esc(v.name.replace(/^Microsoft |^Google /,""))} (${esc(v.lang)})</option>`);
+  if(tts) opts.push(`<option value="claude">Claude</option>`);
+  if(!opts.length){ $("voiceBox").hidden=true; return } $("voiceBox").hidden=false;
+  el.innerHTML=opts.join(""); const want=st.voice&&(st.voice==="claude"?tts:deVoices.find(v=>v.name===st.voice)); el.value=want?st.voice:el.options[0].value }
 try{ pickVoice(); speechSynthesis.onvoiceschanged=pickVoice }catch(e){}
+function curVoice(){ const el=$("voice"); const n=el&&el.value; if(n==="claude") return "claude"; return deVoices.find(v=>v.name===n)||deVoices[0]||null }
 async function speak(text,rate){
-  if(tts){ try{ await tts.speak(text,{language:"de",rate}); return }catch(e){ if(e&&e.code==="viewer_stopped") throw e } }
-  if(window.speechSynthesis){
-    return new Promise(res=>{ try{ const u=new SpeechSynthesisUtterance(text); u.lang="de-DE"; if(deVoice) u.voice=deVoice; u.rate=rate;
+  const cv=curVoice();
+  if(cv==="claude"||(!cv&&tts)){ try{ await tts.speak(text,{language:"de",rate}); return }catch(e){ if(e&&e.code==="viewer_stopped") throw e } }
+  if(window.speechSynthesis&&cv&&cv!=="claude"){
+    return new Promise(res=>{ try{ const u=new SpeechSynthesisUtterance(text); u.lang=cv.lang||"de-DE"; u.voice=cv; u.rate=rate;
       let done=false; const fin=()=>{if(!done){done=true;res()}}; u.onend=fin; u.onerror=fin; speechSynthesis.cancel(); speechSynthesis.speak(u);
       setTimeout(fin, 2500+words(text)*700); }catch(e){res()} });
   }
+  if(window.speechSynthesis){ return new Promise(res=>{ try{ const u=new SpeechSynthesisUtterance(text); u.lang="de-DE"; u.rate=rate; let d=false; const fin=()=>{if(!d){d=true;res()}}; u.onend=fin; u.onerror=fin; speechSynthesis.speak(u); setTimeout(fin,2500+words(text)*700) }catch(e){res()} }) }
   return wait(600*words(text));
 }
 function stopSpeech(){ try{tts&&tts.stop()}catch(e){} try{speechSynthesis.cancel()}catch(e){} }
@@ -312,6 +323,7 @@ $("start").onclick=startRun; $("pause").onclick=pauseRun; $("again").onclick=rep
 $("helps").onclick=e=>{ const b=e.target.closest(".chip"); if(!b) return; st.hl=+b.dataset.hl; save(); renderControls() };
 $("showCue").onchange=e=>{ st.showCue=e.target.checked; save(); $("cue").classList.toggle("hidden",!st.showCue) };
 $("sayAns").onchange=e=>{ st.sayAns=e.target.checked; save() };
+$("voice").onchange=e=>{ st.voice=e.target.value; save(); stopSpeech(); speak("Hallo! So klinge ich.",1).catch(()=>{}) };
 $("shuffle").onchange=e=>{ st.shuffle=e.target.checked; save() };
 $("custom").oninput=e=>{ st.custom=e.target.value; save() };
 $("useCustom").onclick=()=>{ const n=parseCustom(st.custom).length; if(!n){ $("result").style.display="block"; $("result").textContent="Escribe al menos una línea con el formato pregunta | respuesta."; return }
@@ -324,7 +336,7 @@ const boot=d=>{ if(d&&d.st) st=Object.assign(st,d.st); renderControls(); ring(1,
 hot?.ready ? hot.ready(boot) : boot(hot?.data??{});
 
 /* capabilities */
-(async()=>{ try{ if(window.claude?.use){ tts=await window.claude.use("tts") } }catch(e){} })();
+(async()=>{ try{ if(window.claude?.use){ tts=await window.claude.use("tts"); renderVoices() } }catch(e){} })();
 function webDict(){
   const SR=window.SpeechRecognition||window.webkitSpeechRecognition; if(!SR) return null;
   const h={p:[],f:[],s:[]}; let rec=null, endRes=null;

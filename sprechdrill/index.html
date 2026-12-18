@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sprech-Drill · flip alemán</title>
+<meta name="claude:search" content="Hör-Drill für Deutschlernende mit spanischer Anleitung: Der Computer spricht einen Satz, die Lernenden antworten laut so schnell wie möglich, bevor ein Piepton kommt. Rund 45 Grammatikübungen von A1 bis B1, drei Tempostufen mit 10, 6 und 3 Sekunden und drei Hilfestufen. Ähnlich wie eine Sprachlabor-Übung oder ein Pattern-Drill.">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fff8ef,#1a1016);--ink:light-dark(#22141b,#fbeef3);--soft:light-dark(#6d5a63,#c9b3bd);
+--band:#d61f69;--band2:light-dark(#ffd23f,#ffd23f);--card:light-dark(#ffffff,#2a1922);--line:light-dark(#efdfe6,#46303b);
+--ok:#1a9e5c;--bad:#d64545}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Atkinson Hyperlegible","Segoe UI",system-ui,sans-serif;overflow-x:clip}
+header{background:var(--band);color:#fff;padding:18px 16px 22px}
+.wrap{max-width:1100px;margin:0 auto}
+h1{font-family:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;font-size:clamp(28px,5vw,44px);line-height:1.05;margin:0 0 4px;font-weight:800}
+.back{display:inline-block;color:#fff;opacity:.9;margin-bottom:10px;font-size:15px}
+header p{margin:0;opacity:.92}
+.ctrls{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;align-items:center}
+select,button,textarea{font:inherit;font-size:16px}
+select{min-height:44px;border-radius:12px;border:0;padding:0 12px;background:#fff;color:#22141b;font-weight:500}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{min-height:44px;border-radius:999px;border:2px solid rgba(255,255,255,.7);background:transparent;color:#fff;padding:0 14px;cursor:pointer;font-weight:500}
+.chip[aria-pressed=true]{background:var(--band2);border-color:var(--band2);color:#22141b}
+button:focus-visible,select:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid var(--band2);outline-offset:2px}
+main{padding:20px 16px 40px}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:28px;align-items:center}
+@media(max-width:760px){.stage{grid-template-columns:minmax(0,1fr)}}
+.ringbox{position:relative;width:min(100%,360px);aspect-ratio:1;margin:0 auto}
+.ringbox svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ringbox circle{fill:none;stroke-width:16}
+#track{stroke:var(--line)}
+#arc{stroke:var(--band);stroke-linecap:round;transition:stroke .2s}
+.ringtxt{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+#secs{font-size:clamp(56px,14vw,96px);font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+#phase{color:var(--soft);font-weight:500;margin-top:6px}
+.panel{display:flex;flex-direction:column;gap:14px}
+.meta{display:flex;justify-content:space-between;color:var(--soft);font-weight:500;flex-wrap:wrap;gap:8px}
+.bar{height:8px;background:var(--line);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--band);transition:width .3s}
+.cue{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px;min-height:96px}
+.cue small{display:block;color:var(--soft);font-weight:500;margin-bottom:4px}
+.cue div{font-size:clamp(20px,3vw,26px);font-weight:700;line-height:1.25}
+.cue.hidden div{filter:blur(9px);user-select:none}
+#ans div{color:var(--band)}
+#heard{min-height:24px;color:var(--soft)}
+#heard b.ok{color:var(--ok)}#heard b.bad{color:var(--bad)}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{min-height:52px;border-radius:14px;border:0;padding:0 22px;cursor:pointer;font-weight:700;background:var(--band);color:#fff}
+.btn.alt{background:var(--card);color:var(--ink);border:2px solid var(--line)}
+.btn:disabled{opacity:.45;cursor:default}
+#mic{display:none;align-items:center;gap:8px}
+#mic.on{background:var(--ok)}
+#mic svg{width:22px;height:22px}
+.opts{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:8px}
+.opts label{display:flex;gap:8px;align-items:center;min-height:44px;cursor:pointer}
+.opts input{width:20px;height:20px;accent-color:var(--band)}
+summary{cursor:pointer;min-height:44px}section{margin-top:34px;border-top:2px solid var(--line);padding-top:18px}
+h2{font-size:22px;margin:0 0 10px}
+ol.list{padding-left:22px;margin:0}
+ol.list li{padding:6px 0;border-bottom:1px solid var(--line)}
+ol.list li span{display:block;color:var(--soft)}
+ol.list li.ok::marker{color:var(--ok)}ol.list li.bad::marker{color:var(--bad)}
+textarea{width:100%;min-height:150px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:12px}
+.note{color:var(--soft);font-size:14px}
+.task{background:var(--card);border:2px solid var(--band);border-radius:18px;padding:14px 18px;margin-bottom:22px}
+.task span{display:inline-block;background:var(--band);color:#fff;border-radius:999px;padding:2px 12px;font-weight:700;font-size:14px}
+.task p{margin:8px 0 0}#taskEs{font-size:18px;font-weight:500}#taskEx{color:var(--soft)}
+#result{display:none;background:var(--band2);color:#22141b;border-radius:18px;padding:16px 20px;font-weight:500}
+@media (prefers-reduced-motion:reduce){#arc,.bar i{transition:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="back" href="../">← flip alemán</a><br>
+  <h1>Responde rápido en alemán</h1>
+  <p><b>¿Qué tienes que hacer?</b> Escucha la frase en alemán y responde en voz alta lo más rápido posible, antes del pitido. Después del pitido escuchas la respuesta correcta. Lento: tienes 10 segundos, medio: 6 segundos, rápido: solo 3 segundos. Con la ayuda ves la respuesta completa, solo algunas palabras o nada.</p>
+  <div class="ctrls">
+    <select id="ex" aria-label="Ejercicio"></select>
+    <div class="chips" id="levels" role="group" aria-label="Velocidad"></div>
+    <div class="chips" id="helps" role="group" aria-label="Ayuda"></div>
+  </div>
+</div></header>
+
+<main><div class="wrap">
+  <div class="task" id="task"><span id="taskLv"></span><p id="taskEs"></p><p id="taskEx"></p></div>
+  <div class="stage">
+    <div class="ringbox">
+      <svg viewBox="0 0 200 200" aria-hidden="true"><circle id="track" cx="100" cy="100" r="88"/><circle id="arc" cx="100" cy="100" r="88"/></svg>
+      <div class="ringtxt"><div id="secs">10</div><div id="phase">¿Listo?</div></div>
+    </div>
+    <div class="panel">
+      <div class="meta"><span id="count">Frase 0 de 0</span><span id="lvlinfo"></span></div>
+      <div class="bar"><i id="prog"></i></div>
+      <div class="cue" id="cue"><small>Pregunta</small><div id="cueTxt">Pulsa «Empezar».</div></div>
+      <div class="cue" id="ans"><small id="ansLbl">Respuesta correcta</small><div id="ansTxt">…</div></div>
+      <div id="heard" aria-live="polite"></div>
+      <div class="btns">
+        <button class="btn" id="start">Empezar</button>
+        <button class="btn alt" id="pause" disabled>Pausa</button>
+        <button class="btn alt" id="again" disabled>Repetir frase</button>
+        <button class="btn alt" id="mic" aria-pressed="false"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V21h2v-2.1A7 7 0 0 0 19 12h-2Z"/></svg><span>Hablar (barra espaciadora)</span></button>
+      </div>
+      <div class="opts">
+        <label><input type="checkbox" id="showCue"> Ver la pregunta</label>
+        <label><input type="checkbox" id="sayAns" checked> Escuchar la respuesta</label>
+        <label><input type="checkbox" id="shuffle" checked> Orden aleatorio</label>
+      </div>
+      <p class="note" id="micNote" hidden>El botón del micrófono es opcional. Usa el reconocimiento de voz del navegador (Google o Microsoft), que envía la grabación a ese servicio.</p>
+      <div id="result" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <section>
+    <details><summary><h2 style="display:inline">Frases y respuestas de este ejercicio</h2></summary>
+    <ol class="list" id="list"></ol></details>
+  </section>
+
+  <section>
+    <h2>Ejercicio propio (para el profesor)</h2>
+    <p class="note">Una línea por frase: pregunta | respuesta | palabras clave (opcional). Varias respuestas correctas se separan con //. El ejercicio solo se guarda en este navegador.</p>
+    <textarea id="custom" placeholder="Hast du Hunger? | Ja, ich habe Hunger.&#10;Kommst du mit ins Kino? | Ja, ich komme mit ins Kino."></textarea>
+    <div class="btns" style="margin-top:10px"><button class="btn alt" id="useCustom">Usar ejercicio propio</button></div>
+  </section>
+</div></main>
+
+<script src="data.js"></script>
+<script>
+{
+function parseLines(t){ return (t||"").split("\n").map(l=>l.split("|").map(x=>x.trim())).filter(p=>p.length>=2&&p[0]&&p[1]).map(p=>[p[0],p[1],p[2]||""]) }
+const EX = (window.DRILLS||[]).map(d=>({lv:d.lv,name:d.name,es:d.es||"",items:parseLines(d.t)}));
+const LV = [
+ {id:1,label:"Lento · 10 s",base:10,rate:.9},
+ {id:2,label:"Medio · 6 s",base:6,rate:1},
+ {id:3,label:"Rápido · 3 s",base:3,rate:1.1},
+ {id:0,label:"Lento → medio → rápido",base:0,rate:1}
+];
+const HL = [{id:1,label:"Ayuda: respuesta completa"},{id:2,label:"Ayuda: palabras clave"},{id:3,label:"Sin ayuda"}];
+const $ = i => document.getElementById(i);
+const esc = s => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const store = {get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+let st = Object.assign({ex:0,lv:1,hl:1,showCue:false,sayAns:true,shuffle:true,custom:""}, store.get("drill-settings",{}));
+let tts=null, dict=null, actx=null, run=0, playing=false, paused=false;
+let queue=[], qi=0, curLevel=1, results=[], heard="", listening=false;
+
+const C = 2*Math.PI*88; const arc=$("arc"); arc.style.strokeDasharray=C; arc.style.strokeDashoffset=0;
+
+function exercises(){ const list=EX.slice(); const c=parseCustom(st.custom); if(c.length) list.push({lv:"",name:"Ejercicio propio",es:"",items:c}); return list }
+function parseCustom(t){ return (t||"").split("\n").map(l=>l.split("|").map(s=>s.trim())).filter(p=>p.length>=2&&p[0]&&p[1]).map(p=>[p[0],p[1],p[2]||""]) }
+const answers = it => it[1].split("//").map(s=>s.trim()).filter(Boolean);
+function hint(it){ if(it[2]) return it[2]; const cw=new Set(norm(it[0]).split(" ")); return answers(it)[0].split(/\s+/).map(w=>{ const n=norm(w); return cw.has(n)?w:(w.slice(0,1)+"…") }).join(" ") }
+const words = s => s.split(/\s+/).filter(Boolean).length;
+
+function renderControls(){
+  const ex=exercises(); if(st.ex>=ex.length) st.ex=0;
+  const groups=[["A1","Nivel A1"],["A2","Nivel A2"],["B1","Nivel B1"],["","Propio"]];
+  $("ex").innerHTML = groups.map(([g,lab])=>{ const opts=ex.map((e,i)=>[e,i]).filter(([e])=>e.lv===g); return opts.length?`<optgroup label="${lab}">${opts.map(([e,i])=>`<option value="${i}" ${i==st.ex?"selected":""}>${esc(e.name)}</option>`).join("")}</optgroup>`:"" }).join("");
+  const cur=ex[st.ex]; $("taskLv").textContent=cur.lv?("Nivel "+cur.lv):"Ejercicio propio"; $("taskEs").textContent=cur.es||"Escucha la pregunta y responde en voz alta antes del pitido.";
+  $("taskEx").textContent=cur.items.length?`Ejemplo: «${cur.items[0][0]}» → «${answers(cur.items[0])[0]}»`:"";
+  $("levels").innerHTML = LV.map(l=>`<button class="chip" data-lv="${l.id}" aria-pressed="${l.id==st.lv}">${l.label}</button>`).join("");
+  $("helps").innerHTML = HL.map(l=>`<button class="chip" data-hl="${l.id}" aria-pressed="${l.id==st.hl}">${l.label}</button>`).join("");
+  $("showCue").checked=st.showCue; $("sayAns").checked=st.sayAns; $("shuffle").checked=st.shuffle; $("custom").value=st.custom;
+  $("cue").classList.toggle("hidden",!st.showCue);
+  renderList();
+}
+function renderList(){
+  const e=exercises()[st.ex];
+  $("list").innerHTML = e.items.map((it,i)=>{const r=results.find(r=>r.i===i&&r.ex===st.ex); return `<li class="${r?(r.ok?"ok":"bad"):""}">${esc(it[0])}<span>${esc(answers(it)[0])}</span></li>`}).join("");
+  $("lvlinfo").textContent = LV.find(l=>l.id==st.lv).label;
+}
+function save(){ store.set("drill-settings",st) }
+
+/* ---------- audio ---------- */
+function beep(f=880,ms=220){
+  try{ actx=actx||new (window.AudioContext||window.webkitAudioContext)(); const o=actx.createOscillator(),g=actx.createGain();
+    o.frequency.value=f; o.type="sine"; g.gain.setValueAtTime(.0001,actx.currentTime); g.gain.exponentialRampToValueAtTime(.35,actx.currentTime+.02);
+    g.gain.exponentialRampToValueAtTime(.0001,actx.currentTime+ms/1000); o.connect(g).connect(actx.destination); o.start(); o.stop(actx.currentTime+ms/1000+.05);
+  }catch(e){} return wait(ms+80);
+}
+const wait = ms => new Promise(r=>setTimeout(r,ms));
+let deVoice=null;
+function pickVoice(){ try{ const v=speechSynthesis.getVoices(); deVoice=v.find(x=>/^de(-|_)DE/i.test(x.lang)&&/google|natural|online/i.test(x.name))||v.find(x=>/^de/i.test(x.lang))||null }catch(e){} }
+try{ pickVoice(); speechSynthesis.onvoiceschanged=pickVoice }catch(e){}
+async function speak(text,rate){
+  if(tts){ try{ await tts.speak(text,{language:"de",rate}); return }catch(e){ if(e&&e.code==="viewer_stopped") throw e } }
+  if(window.speechSynthesis){
+    return new Promise(res=>{ try{ const u=new SpeechSynthesisUtterance(text); u.lang="de-DE"; if(deVoice) u.voice=deVoice; u.rate=rate;
+      let done=false; const fin=()=>{if(!done){done=true;res()}}; u.onend=fin; u.onerror=fin; speechSynthesis.cancel(); speechSynthesis.speak(u);
+      setTimeout(fin, 2500+words(text)*700); }catch(e){res()} });
+  }
+  return wait(600*words(text));
+}
+function stopSpeech(){ try{tts&&tts.stop()}catch(e){} try{speechSynthesis.cancel()}catch(e){} }
+
+/* ---------- ring ---------- */
+function ring(frac,secs,phase,warn){
+  arc.style.strokeDashoffset = C*(1-frac);
+  arc.style.stroke = warn? "var(--band2)" : "var(--band)";
+  $("secs").textContent = secs; $("phase").textContent = phase;
+}
+function countdown(total,token){
+  return new Promise(res=>{
+    const t0=performance.now();
+    const tick=()=>{
+      if(token!==run) return res(false);
+      const left=Math.max(0,total-(performance.now()-t0)/1000);
+      ring(left/total, Math.ceil(left), listening?"Te escucho …":"¡Responde ahora!", left<=Math.min(2,total*.34));
+      if(left<=0) return res(true);
+      requestAnimationFrame(tick);
+    }; tick();
+  });
+}
+
+/* ---------- checking ---------- */
+const norm = s => s.toLowerCase().replace(/ß/g,"ss").replace(/[.,!?;:¿¡"'„“]/g," ").replace(/\s+/g," ").trim();
+function score(said,target){
+  const a=norm(said).split(" "), b=norm(target).split(" ");
+  const dp=Array.from({length:a.length+1},()=>Array(b.length+1).fill(0));
+  for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++)dp[i][j]=a[i-1]===b[j-1]?dp[i-1][j-1]+1:Math.max(dp[i-1][j],dp[i][j-1]);
+  return dp[a.length][b.length]/Math.max(b.length,a.length);
+}
+
+/* ---------- flow ---------- */
+function buildQueue(){
+  const e=exercises()[st.ex]; const idx=e.items.map((_,i)=>i);
+  const order=()=>{const o=idx.slice(); if(st.shuffle) for(let i=o.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[o[i],o[j]]=[o[j],o[i]]} return o};
+  const lvls = st.lv==0?[1,2,3]:[st.lv];
+  queue=[]; lvls.forEach(l=>order().forEach(i=>queue.push({i,l})));
+}
+function answerTime(item,lvl){
+  const e=exercises()[st.ex]; const avg=e.items.reduce((s,it)=>s+words(answers(it)[0]),0)/e.items.length;
+  const f=Math.min(1.4,Math.max(.7,words(answers(item)[0])/avg));
+  return Math.round(LV.find(l=>l.id==lvl).base*f*10)/10;
+}
+async function step(token){
+  const e=exercises()[st.ex];
+  while(qi<queue.length){
+    if(token!==run) return;
+    const {i,l}=queue[qi]; const item=e.items[i]; const lv=LV.find(x=>x.id==l);
+    curLevel=l; heard="";
+    $("count").textContent=`Frase ${qi+1} de ${queue.length}`; $("prog").style.width=(qi/queue.length*100)+"%";
+    $("lvlinfo").textContent=lv.label;
+    $("cueTxt").textContent=item[0]; $("ansTxt").textContent="…"; $("heard").textContent="";
+    ring(1,"",`Escucha …`,false);
+    try{ await speak(item[0],lv.rate) }catch(err){ return }
+    if(token!==run) return;
+    const T=answerTime(item,l);
+    $("ansLbl").textContent = st.hl==3?"Sin ayuda":"Ayuda";
+    $("ansTxt").textContent = st.hl==1? answers(item)[0] : st.hl==2? hint(item) : "¡Tú puedes!";
+    if(dict) $("mic").disabled=false;
+    const done=await countdown(T,token);
+    if(!done) return;
+    if(listening){ try{ await dict.stop() }catch(err){} listening=false; setMic() }
+    $("mic").disabled=true;
+    await beep(880);
+    if(token!==run) return;
+    const sols=answers(item); $("ansLbl").textContent="Respuesta correcta"; $("ansTxt").textContent=sols[0];
+    let ok=null;
+    if(heard.trim()){
+      const best=Math.max(...sols.map(s=>score(heard,s))); ok=best>=.85;
+      $("heard").innerHTML=`Has dicho: «${esc(heard.trim())}» <b class="${ok?"ok":"bad"}">${ok?"¡Correcto!":"Casi. Escucha la respuesta."}</b>`;
+    }
+    results=results.filter(r=>!(r.i===i&&r.ex===st.ex)); if(ok!==null) results.push({i,ex:st.ex,ok}); renderList();
+    ring(0,"✓","Respuesta",false);
+    if(st.sayAns){ try{ await speak(sols[0],lv.rate) }catch(err){ return } }
+    else await wait(1200);
+    if(token!==run) return;
+    await wait(l==3?400:700);
+    qi++;
+  }
+  finish();
+}
+function finish(){
+  playing=false; $("prog").style.width="100%"; ring(1,"","¡Muy bien!",false);
+  $("secs").textContent="✓";
+  const r=results.filter(r=>r.ex===st.ex);
+  $("result").style.display="block";
+  $("result").textContent = r.length? `¡Terminado! El reconocimiento de voz ha contado ${r.filter(x=>x.ok).length} de ${r.length} respuestas como correctas.` : "¡Terminado! Ahora prueba una velocidad más rápida.";
+  $("start").textContent="Otra vez"; $("pause").disabled=true; $("again").disabled=true;
+}
+function startRun(){
+  try{ actx=actx||new (window.AudioContext||window.webkitAudioContext)(); actx.resume&&actx.resume() }catch(e){}
+  $("result").style.display="none"; results=results.filter(r=>r.ex!==st.ex); renderList();
+  buildQueue(); qi=0; playing=true; paused=false;
+  $("start").textContent="Reiniciar"; $("pause").disabled=false; $("pause").textContent="Pausa"; $("again").disabled=false;
+  step(++run);
+}
+function pauseRun(){
+  if(!playing) return;
+  if(!paused){ paused=true; run++; stopSpeech(); if(listening){try{dict.stop()}catch(e){} listening=false; setMic()} $("mic").disabled=true;
+    $("pause").textContent="Seguir"; ring(1,"II","Pausa",false) }
+  else { paused=false; $("pause").textContent="Pausa"; step(++run) }
+}
+function repeatItem(){ if(!playing) return; stopSpeech(); if(listening){try{dict.stop()}catch(e){} listening=false; setMic()} paused=false; $("pause").textContent="Pausa"; step(++run) }
+
+/* ---------- mic ---------- */
+function setMic(){ $("mic").classList.toggle("on",listening); $("mic").setAttribute("aria-pressed",listening); $("mic").querySelector("span").textContent=listening?"Ya terminé":"Hablar (barra espaciadora)" }
+function toggleMic(){
+  if(!dict||$("mic").disabled) return;
+  if(!listening){ listening=true; setMic(); dict.start().catch(err=>{ listening=false; setMic(); if(err&&err.code==="not_granted"){ dict=null; $("mic").style.display="none" } }) }
+  else { dict.stop().catch(()=>{}); listening=false; setMic() }
+}
+
+/* ---------- events ---------- */
+$("ex").onchange=e=>{ st.ex=+e.target.value; save(); run++; stopSpeech(); playing=false; results=[]; $("start").textContent="Empezar"; $("pause").disabled=true; $("again").disabled=true; $("cueTxt").textContent="Pulsa «Empezar»."; $("ansTxt").textContent="…"; ring(1,LV.find(l=>l.id==(st.lv||1)).base,"¿Listo?",false); renderList(); $("count").textContent=`Frase 0 de ${exercises()[st.ex].items.length*(st.lv==0?3:1)}` };
+$("levels").onclick=e=>{ const b=e.target.closest(".chip"); if(!b) return; st.lv=+b.dataset.lv; save(); renderControls(); if(!playing){ ring(1,LV.find(l=>l.id==(st.lv||1)).base,"¿Listo?",false); $("count").textContent=`Frase 0 de ${exercises()[st.ex].items.length*(st.lv==0?3:1)}` } };
+$("start").onclick=startRun; $("pause").onclick=pauseRun; $("again").onclick=repeatItem; $("mic").onclick=toggleMic;
+$("helps").onclick=e=>{ const b=e.target.closest(".chip"); if(!b) return; st.hl=+b.dataset.hl; save(); renderControls() };
+$("showCue").onchange=e=>{ st.showCue=e.target.checked; save(); $("cue").classList.toggle("hidden",!st.showCue) };
+$("sayAns").onchange=e=>{ st.sayAns=e.target.checked; save() };
+$("shuffle").onchange=e=>{ st.shuffle=e.target.checked; save() };
+$("custom").oninput=e=>{ st.custom=e.target.value; save() };
+$("useCustom").onclick=()=>{ const n=parseCustom(st.custom).length; if(!n){ $("result").style.display="block"; $("result").textContent="Escribe al menos una línea con el formato pregunta | respuesta."; return }
+  renderControls(); st.ex=exercises().length-1; save(); renderControls(); $("ex").dispatchEvent(new Event("change")); window.scrollTo({top:0,behavior:"smooth"}) };
+addEventListener("keydown",e=>{ if(e.code==="Space"&&!/TEXTAREA|INPUT|SELECT|BUTTON/.test(document.activeElement.tagName)){ e.preventDefault(); if(dict&&!$("mic").disabled) toggleMic(); else if(!playing) startRun() } });
+
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>({st}));
+const boot=d=>{ if(d&&d.st) st=Object.assign(st,d.st); renderControls(); ring(1,LV.find(l=>l.id==(st.lv||1)).base,"¿Listo?",false); $("count").textContent=`Frase 0 de ${exercises()[st.ex].items.length*(st.lv==0?3:1)}` };
+hot?.ready ? hot.ready(boot) : boot(hot?.data??{});
+
+/* capabilities */
+(async()=>{ try{ if(window.claude?.use){ tts=await window.claude.use("tts") } }catch(e){} })();
+function webDict(){
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition; if(!SR) return null;
+  const h={p:[],f:[],s:[]}; let rec=null, endRes=null;
+  return {
+    start(){ return new Promise((res,rej)=>{ try{ rec=new SR(); rec.lang="de-DE"; rec.interimResults=true; rec.continuous=true;
+      rec.onresult=e=>{ for(let i=e.resultIndex;i<e.results.length;i++){ const t=e.results[i][0].transcript; (e.results[i].isFinal?h.f:h.p).forEach(fn=>fn({text:t})) } };
+      rec.onerror=e=>{ if(e.error==="not-allowed"||e.error==="service-not-allowed") rej({code:"not_granted"}) };
+      rec.onend=()=>{ h.s.forEach(fn=>fn({state:"idle",reason:"stopped"})); if(endRes){endRes();endRes=null} };
+      rec.onstart=()=>{ h.s.forEach(fn=>fn({state:"listening"})); res() };
+      rec.start() }catch(e){ rej(e) } }) },
+    stop(){ return new Promise(r=>{ if(!rec) return r(); endRes=r; try{rec.stop()}catch(e){r()} setTimeout(r,1500) }) },
+    onPartial(fn){h.p.push(fn)}, onFinal(fn){h.f.push(fn)}, onState(fn){h.s.push(fn)}
+  };
+}
+function wireDict(){
+  if(!dict) return; if(!window.claude) $("micNote").hidden=false; $("mic").style.display="inline-flex"; $("mic").disabled=true;
+  dict.onPartial&&dict.onPartial(({text})=>{ if(listening) $("heard").textContent="… "+(heard+" "+text).trim() });
+  dict.onFinal&&dict.onFinal(({text})=>{ heard+=" "+text; $("heard").textContent="… "+heard.trim() });
+  dict.onState&&dict.onState(({state})=>{ if(state==="idle"&&listening){ listening=false; setMic() } });
+}
+(async()=>{ try{ if(window.claude?.use){ dict=await window.claude.use("dictation") } else { dict=webDict() } wireDict() }catch(e){} })();
+}
+</script>
+<script data-goatcounter="https://gstadlober.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

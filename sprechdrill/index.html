@@ -52,9 +52,17 @@ main{padding:20px 16px 40px}
 .btn{min-height:52px;border-radius:14px;border:0;padding:0 22px;cursor:pointer;font-weight:700;background:var(--band);color:#fff}
 .btn.alt{background:var(--card);color:var(--ink);border:2px solid var(--line)}
 .btn:disabled{opacity:.45;cursor:default}
-#mic{display:none;align-items:center;gap:8px}
-#mic.on{background:var(--ok)}
-#mic svg{width:22px;height:22px}
+.micwrap{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:18px;text-align:center}
+.micwrap[hidden]{display:none}
+#mic{width:clamp(120px,30vw,160px);height:clamp(120px,30vw,160px);border-radius:50%;border:0;background:var(--line);color:var(--soft);cursor:pointer;display:grid;place-items:center;transition:background .2s,color .2s}
+#mic svg{width:56%;height:56%}
+#mic.ready{background:var(--band);color:#fff;animation:pulse 1s ease-in-out infinite}
+#mic.on{background:var(--ok);color:#fff;animation:wave 1.2s ease-out infinite}
+#mic:disabled{cursor:default}
+#micLbl{font-weight:700;font-size:18px;color:var(--ink);max-width:320px}
+@keyframes pulse{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(214,31,105,.55)}50%{transform:scale(1.08);box-shadow:0 0 0 16px rgba(214,31,105,0)}}
+@keyframes wave{0%{box-shadow:0 0 0 0 rgba(26,158,92,.6)}100%{box-shadow:0 0 0 22px rgba(26,158,92,0)}}
+@media (prefers-reduced-motion:reduce){#mic.ready,#mic.on{animation:none}}
 .opts{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:8px}
 .opts label{display:flex;gap:8px;align-items:center;min-height:44px;cursor:pointer}
 .opts select{min-height:40px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
@@ -89,9 +97,15 @@ textarea{width:100%;min-height:150px;border-radius:12px;border:1px solid var(--l
 <main><div class="wrap">
   <div class="task" id="task"><span id="taskLv"></span><p id="taskEs"></p><p id="taskEx"></p></div>
   <div class="stage">
+    <div class="left">
     <div class="ringbox">
       <svg viewBox="0 0 200 200" aria-hidden="true"><circle id="track" cx="100" cy="100" r="88"/><circle id="arc" cx="100" cy="100" r="88"/></svg>
       <div class="ringtxt"><div id="secs">10</div><div id="phase">¿Listo?</div></div>
+    </div>
+    <div class="micwrap" id="micwrap" hidden>
+      <button id="mic" aria-pressed="false" aria-label="Hablar" disabled><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V21h2v-2.1A7 7 0 0 0 19 12h-2Z"/></svg></button>
+      <span id="micLbl">El micrófono se activa cuando puedes responder.</span>
+    </div>
     </div>
     <div class="panel">
       <div class="meta"><span id="count">Frase 0 de 0</span><span id="lvlinfo"></span></div>
@@ -103,12 +117,12 @@ textarea{width:100%;min-height:150px;border-radius:12px;border:1px solid var(--l
         <button class="btn" id="start">Empezar</button>
         <button class="btn alt" id="pause" disabled>Pausa</button>
         <button class="btn alt" id="again" disabled>Repetir frase</button>
-        <button class="btn alt" id="mic" aria-pressed="false"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V21h2v-2.1A7 7 0 0 0 19 12h-2Z"/></svg><span>Hablar (barra espaciadora)</span></button>
       </div>
       <div class="opts">
         <label><input type="checkbox" id="showCue"> Ver la pregunta</label>
         <label><input type="checkbox" id="sayAns" checked> Escuchar la respuesta</label>
         <label><input type="checkbox" id="shuffle" checked> Orden aleatorio</label>
+        <label id="autoBox" hidden><input type="checkbox" id="autoMic" checked> Micrófono automático</label>
         <label id="voiceBox" hidden>Voz: <select id="voice" aria-label="Voz"></select></label>
       </div>
       <p class="note" id="micNote" hidden>El botón del micrófono es opcional. Usa el reconocimiento de voz del navegador (Google o Microsoft), que envía la grabación a ese servicio.</p>
@@ -148,7 +162,7 @@ const store = {get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSO
 
 let st = Object.assign({ex:0,lv:1,hl:1,showCue:false,sayAns:true,shuffle:true,custom:""}, store.get("drill-settings",{}));
 let tts=null, dict=null, actx=null, run=0, playing=false, paused=false;
-let queue=[], qi=0, curLevel=1, results=[], heard="", listening=false;
+let queue=[], qi=0, curLevel=1, results=[], heard="", listening=false, answering=false, gotFinal=false, lastSpeech=0, webMic=false;
 
 const C = 2*Math.PI*88; const arc=$("arc"); arc.style.strokeDasharray=C; arc.style.strokeDashoffset=0;
 
@@ -166,7 +180,7 @@ function renderControls(){
   $("taskEx").textContent=cur.items.length?`Ejemplo: «${cur.items[0][0]}» → «${answers(cur.items[0])[0]}»`:"";
   $("levels").innerHTML = LV.map(l=>`<button class="chip" data-lv="${l.id}" aria-pressed="${l.id==st.lv}">${l.label}</button>`).join("");
   $("helps").innerHTML = HL.map(l=>`<button class="chip" data-hl="${l.id}" aria-pressed="${l.id==st.hl}">${l.label}</button>`).join("");
-  $("showCue").checked=st.showCue; $("sayAns").checked=st.sayAns; $("shuffle").checked=st.shuffle; $("custom").value=st.custom;
+  $("showCue").checked=st.showCue; $("sayAns").checked=st.sayAns; $("shuffle").checked=st.shuffle; $("autoMic").checked=st.autoMic!==false; $("custom").value=st.custom;
   $("cue").classList.toggle("hidden",!st.showCue);
   renderList();
 }
@@ -222,6 +236,7 @@ function countdown(total,token){
       const left=Math.max(0,total-(performance.now()-t0)/1000);
       ring(left/total, Math.ceil(left), listening?"Te escucho …":"¡Responde ahora!", left<=Math.min(2,total*.34));
       if(left<=0) return res(true);
+      if(gotFinal&&performance.now()-lastSpeech>900) return res(true);
       requestAnimationFrame(tick);
     }; tick();
   });
@@ -263,11 +278,13 @@ async function step(token){
     const T=answerTime(item,l);
     $("ansLbl").textContent = st.hl==3?"Sin ayuda":"Ayuda";
     $("ansTxt").textContent = st.hl==1? answers(item)[0] : st.hl==2? hint(item) : "¡Tú puedes!";
-    if(dict) $("mic").disabled=false;
+    gotFinal=false; answering=true;
+    if(dict){ $("mic").disabled=false; setMic(); if(webMic&&$("autoMic").checked) startListen() }
     const done=await countdown(T,token);
+    answering=false;
     if(!done) return;
     if(listening){ try{ await dict.stop() }catch(err){} listening=false; setMic() }
-    $("mic").disabled=true;
+    $("mic").disabled=true; setMic();
     await beep(880);
     if(token!==run) return;
     const sols=answers(item); $("ansLbl").textContent="Respuesta correcta"; $("ansTxt").textContent=sols[0];
@@ -310,11 +327,14 @@ function pauseRun(){
 function repeatItem(){ if(!playing) return; stopSpeech(); if(listening){try{dict.stop()}catch(e){} listening=false; setMic()} paused=false; $("pause").textContent="Pausa"; step(++run) }
 
 /* ---------- mic ---------- */
-function setMic(){ $("mic").classList.toggle("on",listening); $("mic").setAttribute("aria-pressed",listening); $("mic").querySelector("span").textContent=listening?"Ya terminé":"Hablar (barra espaciadora)" }
+function setMic(){ const m=$("mic"); m.classList.toggle("on",listening); m.classList.toggle("ready",answering&&!listening&&!m.disabled); m.setAttribute("aria-pressed",listening);
+  $("micLbl").textContent = listening?"Te escucho … habla ahora":(answering&&!m.disabled?"Toca el micrófono (o la barra espaciadora) y responde":"El micrófono se activa cuando puedes responder.") }
+function startListen(){ if(!dict||listening) return; listening=true; setMic();
+  dict.start().catch(err=>{ listening=false; setMic(); if(err&&err.code==="not_granted"){ dict=null; $("micwrap").hidden=true } }) }
 function toggleMic(){
   if(!dict||$("mic").disabled) return;
-  if(!listening){ listening=true; setMic(); dict.start().catch(err=>{ listening=false; setMic(); if(err&&err.code==="not_granted"){ dict=null; $("mic").style.display="none" } }) }
-  else { dict.stop().catch(()=>{}); listening=false; setMic() }
+  if(!listening) startListen();
+  else { dict.stop().catch(()=>{}); listening=false; gotFinal=gotFinal||!!heard.trim(); lastSpeech=0; setMic() }
 }
 
 /* ---------- events ---------- */
@@ -325,6 +345,7 @@ $("helps").onclick=e=>{ const b=e.target.closest(".chip"); if(!b) return; st.hl=
 $("showCue").onchange=e=>{ st.showCue=e.target.checked; save(); $("cue").classList.toggle("hidden",!st.showCue) };
 $("sayAns").onchange=e=>{ st.sayAns=e.target.checked; save() };
 $("voice").onchange=e=>{ st.voice=e.target.value; save(); stopSpeech(); speak("Hallo! So klinge ich.",1).catch(()=>{}) };
+$("autoMic").onchange=e=>{ st.autoMic=e.target.checked; save() };
 $("shuffle").onchange=e=>{ st.shuffle=e.target.checked; save() };
 $("custom").oninput=e=>{ st.custom=e.target.value; save() };
 $("useCustom").onclick=()=>{ const n=parseCustom(st.custom).length; if(!n){ $("result").style.display="block"; $("result").textContent="Escribe al menos una línea con el formato pregunta | respuesta."; return }
@@ -353,9 +374,9 @@ function webDict(){
   };
 }
 function wireDict(){
-  if(!dict) return; if(!window.claude) $("micNote").hidden=false; $("mic").style.display="inline-flex"; $("mic").disabled=true;
-  dict.onPartial&&dict.onPartial(({text})=>{ if(listening) $("heard").textContent="… "+(heard+" "+text).trim() });
-  dict.onFinal&&dict.onFinal(({text})=>{ heard+=" "+text; $("heard").textContent="… "+heard.trim() });
+  if(!dict) return; if(!window.claude){ $("micNote").hidden=false; webMic=true; $("autoBox").hidden=false } $("micwrap").hidden=false; $("mic").disabled=true; setMic();
+  dict.onPartial&&dict.onPartial(({text})=>{ lastSpeech=performance.now(); if(listening) $("heard").textContent="… "+(heard+" "+text).trim() });
+  dict.onFinal&&dict.onFinal(({text})=>{ heard+=" "+text; if(answering&&text.trim()){ gotFinal=true; lastSpeech=performance.now() } $("heard").textContent="… "+heard.trim() });
   dict.onState&&dict.onState(({state})=>{ if(state==="idle"&&listening){ listening=false; setMic() } });
 }
 (async()=>{ try{ if(window.claude?.use){ dict=await window.claude.use("dictation") } else { dict=webDict() } wireDict() }catch(e){} })();

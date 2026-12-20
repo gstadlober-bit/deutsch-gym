@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sprech-Drill · flip alemán</title>
-<meta name="claude:search" content="Hör-Drill für Deutschlernende mit spanischer Anleitung: Der Computer spricht einen Satz, die Lernenden antworten laut so schnell wie möglich, bevor ein Piepton kommt. Rund 45 Grammatikübungen von A1 bis B1, drei Tempostufen mit 8, 5 und 3 Sekunden und drei Hilfestufen. Ähnlich wie eine Sprachlabor-Übung oder ein Pattern-Drill.">
+<meta name="claude:search" content="Hör-Drill für Deutschlernende mit spanischer Anleitung: Der Computer spricht einen Satz, die Lernenden antworten laut so schnell wie möglich, bevor ein Piepton kommt. Rund 45 Grammatikübungen von A1 bis B1, drei Tempostufen mit 8, 5 und 3 Sekunden und zwei Hilfestufen. Ähnlich wie eine Sprachlabor-Übung oder ein Pattern-Drill.">
 <link rel="stylesheet" href="../fonts/fonts.css">
 <link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
 <style>
@@ -86,7 +86,7 @@ textarea{width:100%;min-height:150px;border-radius:12px;border:1px solid var(--l
 <header><div class="wrap">
   <p style="margin:0 0 10px;display:flex;justify-content:space-between;gap:12px;align-items:center"><a class="back" style="margin:0" href="../">← flip alemán</a><span title="© Gerold Stadlober" style="color:#fff;font-weight:700;font-size:13px;border:1.5px solid rgba(255,255,255,.6);border-radius:6px;padding:1px 7px">©STG</span></p>
   <h1>Responde rápido en alemán</h1>
-  <p><b>¿Qué tienes que hacer?</b> Escucha la frase en alemán y responde en voz alta lo más rápido posible, antes del pitido. Después del pitido escuchas la respuesta correcta. Lento: tienes 8 segundos, medio: 5 segundos, rápido: solo 3 segundos. Con la ayuda ves la respuesta completa, solo algunas palabras o nada.</p>
+  <p><b>¿Qué tienes que hacer?</b> Escucha la frase en alemán y responde en voz alta lo más rápido posible, antes del pitido. Después del pitido escuchas la respuesta correcta. Lento: tienes 8 segundos, medio: 5 segundos, rápido: solo 3 segundos. Con la ayuda ves la respuesta completa mientras respondes.</p>
   <div class="ctrls">
     <select id="ex" aria-label="Ejercicio"></select>
     <div class="chips" id="levels" role="group" aria-label="Velocidad"></div>
@@ -155,7 +155,7 @@ const LV = [
  {id:3,label:"Rápido · 3 s",base:3,rate:1.1},
  {id:0,label:"Lento → medio → rápido",base:0,rate:1}
 ];
-const HL = [{id:1,label:"Ayuda: respuesta completa"},{id:2,label:"Ayuda: palabras clave"},{id:3,label:"Sin ayuda"}];
+const HL = [{id:1,label:"Ayuda: respuesta completa"},{id:3,label:"Sin ayuda"}];
 const $ = i => document.getElementById(i);
 const esc = s => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const store = {get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
@@ -352,6 +352,7 @@ $("useCustom").onclick=()=>{ const n=parseCustom(st.custom).length; if(!n){ $("r
   renderControls(); st.ex=exercises().length-1; save(); renderControls(); $("ex").dispatchEvent(new Event("change")); window.scrollTo({top:0,behavior:"smooth"}) };
 addEventListener("keydown",e=>{ if(e.code==="Space"&&!/TEXTAREA|INPUT|SELECT|BUTTON/.test(document.activeElement.tagName)){ e.preventDefault(); if(dict&&!$("mic").disabled) toggleMic(); else if(!playing) startRun() } });
 
+if(st.hl==2) st.hl=1;
 const hot=window.claude?.hot;
 hot?.snapshot?.(()=>({st}));
 const boot=d=>{ if(d&&d.st) st=Object.assign(st,d.st); renderControls(); ring(1,LV.find(l=>l.id==(st.lv||1)).base,"¿Listo?",false); $("count").textContent=`Frase 0 de ${exercises()[st.ex].items.length*(st.lv==0?3:1)}` };

@@ -5,7 +5,7 @@ Landing Page mit Lernmaterialien und Apps für Schülerinnen und Schüler, die D
 - `index.html`: Startseite
 - `artikeltrainer/`: Artikeltrainer (der, die, das) mit Abzeichen (Maya-Tiere) und Kakaobohnen als Belohnung
 - `chunky/`: Chunky, Karteikarten mit spanischen Alltagssätzen und deutscher Übersetzung
-- `sprechdrill/`: Sprech-Drill, Hörübungen mit Sprachausgabe: Frage hören, schnell laut antworten, drei Tempostufen (8, 5, 3 s) und Hilfe mit ganzer Antwort, 47 Grammatik-Drills von A1 bis B1 (Übungen in `data.js`)
+- `sprechdrill/`: ¡Fluido!, Hörübungen mit Sprachausgabe: Frage hören, schnell laut antworten, drei Tempostufen (8, 5, 3 s) und Hilfe mit ganzer Antwort, 47 Grammatik-Drills von A1 bis B1 (Übungen in `data.js`)
 - `perfekt/`: Perfekt-Trainer, unregelmäßige Verben im Perfekt und Präteritum mit Merkwörtern und Abzeichen
 - `uebungen/`: Online-Übungen (Übungspakete A1 bis C1, Kleidung und Accessoires, Persönliches, Lied der Woche)
 - `fonts/`: lokal gehostete Schriften (keine Verbindung zu Google Fonts)

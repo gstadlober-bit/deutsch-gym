@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nachrichten: Lesen und Hören | flip alemán</title>
+<meta name="description" content="Aktuelle Nachrichten für den Deutschunterricht: Lesetext mit Wortschatz und Übungen (B1/B2) und Hörtext mit Sprechübungen (A2/B1), direkt im Browser.">
+<link href="../../fonts/fonts.css" rel="stylesheet">
+<link rel="icon" href="../../img/symbol-flip-aleman.svg" type="image/svg+xml">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141215);--ink:light-dark(#1b1a1d,#f3f0ee);--red:light-dark(#c8102e,#a50d26);--red2:light-dark(#9e0c24,#7d0a1d);--soft:light-dark(#f6f1ee,#1f1c20);--line:light-dark(#e4dcd8,#35303a);--mute:light-dark(#5b5560,#b8b0b6);--sun:#ffd23f;--okbg:light-dark(#e1f3e7,#16341f);--badbg:light-dark(#fbe4e2,#3d1a17)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,sans-serif}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;letter-spacing:-.02em;line-height:1.15;margin:0;text-wrap:balance}
+.nav{background:var(--red);color:#fff;padding:10px max(5vw,16px)}
+.nav .in{max-width:860px;margin:0 auto;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.nav a{color:#fff;font:700 16px Archivo,sans-serif;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.nav a.back{margin-right:auto}
+main{max-width:860px;margin:0 auto;padding:28px max(5vw,16px) 64px}
+h1{font-size:clamp(28px,5vw,40px);font-weight:800}
+h2{font-size:22px;margin:30px 0 8px}
+.lead{color:var(--mute);margin:8px 0 0}
+.es{color:var(--mute);font-weight:400;font-style:italic}
+.tag{display:inline-block;font:700 13px Archivo,sans-serif;padding:3px 9px;border-radius:12px;background:var(--soft);border:1px solid var(--line);margin-right:6px}
+.list{display:grid;gap:14px;margin-top:22px}
+.item{border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.item h3{font-size:20px;margin:6px 0 10px}
+.links{display:flex;flex-wrap:wrap;gap:8px}
+.btn{min-height:46px;padding:0 18px;border-radius:8px;border:2px solid var(--red);background:var(--red);color:#fff;font:700 16px Archivo,sans-serif;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn.sec{background:var(--bg);color:var(--red)}
+.btn.small{min-height:38px;padding:0 12px;font-size:15px}
+.btn:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.impuls{background:light-dark(#fff4c2,#3a3420);border-left:6px solid var(--sun);padding:10px 14px;border-radius:6px;margin:18px 0}
+.text p{margin:0 0 12px}
+.text strong{background:light-dark(#fff4c2,#3a3420);padding:0 2px;border-radius:3px}
+.src{color:var(--mute);font-size:14px;font-style:italic}
+table{border-collapse:collapse;width:100%;font-size:16px;margin-top:6px}
+th,td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+th{background:var(--soft);font-family:Archivo,sans-serif}
+.q{border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:14px}
+.q h3{font-size:18px;margin-bottom:8px}
+.bank{display:flex;flex-wrap:wrap;gap:6px;padding:10px;background:var(--soft);border-radius:10px;margin:6px 0 10px}
+.bank span{padding:2px 10px;border:1.5px solid var(--line);border-radius:14px;background:var(--bg);font-weight:600}
+ol.s{margin:0;padding-left:26px}
+ol.s li{margin:8px 0}
+select{font:inherit;font-weight:600;min-height:38px;padding:2px 6px;border:2px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);max-width:100%}
+select.ok{background:var(--okbg);border-color:#1f9d55}
+select.bad{background:var(--badbg);border-color:#c8102e}
+.fix{color:#1f9d55;font-weight:700;margin-left:6px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:22px}
+.score{font-weight:700}
+audio{width:100%;margin:8px 0}
+.steps{margin:6px 0 0;padding-left:22px}
+details{border:1px solid var(--line);border-radius:10px;padding:8px 14px;margin-top:12px}
+summary{cursor:pointer;font:700 16px Archivo,sans-serif;min-height:36px;display:flex;align-items:center}
+details .text{margin-top:8px}
+.fr{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-top:10px}
+.fr b{font-family:Archivo,sans-serif}
+.fr audio{height:40px}
+.ans{margin:8px 0 0;padding:8px 12px;background:var(--okbg);border-radius:8px}
+.parts{margin:6px 0 0;color:var(--mute);font-style:italic}
+.free li{margin:8px 0}
+.pager{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px;padding-top:18px;border-top:1px solid var(--line)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header class="nav"><div class="in">
+  <a class="back" href="../../#materialien">← flip alemán</a>
+  <a href="./">Alle Nachrichten</a>
+</div></header>
+<main id="app"></main>
+<script src="news.js"></script>
+<script>
+{
+const app = document.getElementById("app");
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const bold = s => esc(s).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+const datum = d => { const [y,m,t] = d.split("-"); return +t + "." + +m + "." + y; };
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const gapRe = /\[([^\]]+)\]/;
+
+function overview() {
+  document.title = "Nachrichten: Lesen und Hören | flip alemán";
+  app.innerHTML = `<h1>Nachrichten: Lesen und Hören</h1>
+  <p class="lead">Aktuelle Nachrichten in einfachem Deutsch. <b>Lesen (B1/B2):</b> Text, Wortschatz und zwei Übungen mit Auswertung. <b>Hören (A2/B1):</b> Hörtext, Fragen hören und laut antworten.<br><span class="es">Noticias actuales en alemán: leer (B1/B2) y escuchar y hablar (A2/B1).</span></p>
+  <div class="list">${NEWS.map(n => `<article class="item">
+    <span class="tag">${datum(n.datum)}</span>
+    <h3>${esc(n.thema)}</h3>
+    <div class="links"><a class="btn" href="#${n.id}-lesen">📖 Lesen · B1/B2</a>${n.hoeren ? `<a class="btn sec" href="#${n.id}-hoeren">🎧 Hören · A2/B1</a>` : ""}</div>
+  </article>`).join("")}</div>`;
+}
+
+function lesen(n) {
+  document.title = n.thema + " – Lesen | flip alemán";
+  app.innerHTML = `<span class="tag">B1/B2</span><span class="tag">Lesen · Lectura</span><span class="tag">${datum(n.datum)}</span>
+  <h1 style="margin-top:12px">${esc(n.titel)}</h1>
+  <div class="impuls"><strong>Einstieg · Para empezar:</strong> ${esc(n.einstieg)}</div>
+  <div class="text">${n.text.map(p => `<p>${bold(p)}</p>`).join("")}<p class="src">Frei nach: ${esc(n.quelle)}</p></div>
+  <h2>Wortschatz <span class="es">· Vocabulario</span></h2>
+  <table><thead><tr><th lang="de">Deutsch</th><th lang="es">Español</th></tr></thead><tbody>${n.wortschatz.map(([d,e]) => `<tr><td>${esc(d)}</td><td lang="es">${esc(e)}</td></tr>`).join("")}</tbody></table>
+  <h2>Übungen <span class="es">· Ejercicios</span></h2>
+  <p class="lead" style="margin-top:0">Wähle in jeder Lücke das passende Wort. · <span class="es">Elige la palabra correcta en cada hueco.</span></p>
+  ${n.uebungen.map((u, k) => {
+    const words = [...new Set(u.s.map(s => gapRe.exec(s)[1]).concat(u.extra || []))];
+    const opts = shuffle(words);
+    return `<section class="q"><h3>${k + 1}. ${esc(u.titel)}</h3>
+      <div class="bank" aria-label="Wörter">${opts.map(w => `<span>${esc(w)}</span>`).join("")}</div>
+      <ol class="s" type="a">${u.s.map(s => { const m = gapRe.exec(s); const [a, b] = s.split(m[0]);
+        return `<li>${esc(a)}<select data-a="${esc(m[1])}" aria-label="Lücke"><option value="">…</option>${opts.map(w => `<option>${esc(w)}</option>`).join("")}</select>${esc(b)}</li>`; }).join("")}</ol></section>`;
+  }).join("")}
+  <div class="bar"><button class="btn" id="check" type="button">Prüfen · Comprobar</button><button class="btn sec" id="sol" type="button">Lösungen zeigen</button><button class="btn sec" id="reset" type="button">Neu starten</button><span class="score" id="result" aria-live="polite"></span></div>
+  ${pager(n, "lesen")}`;
+  const sels = [...app.querySelectorAll("select")];
+  const clear = () => { sels.forEach(s => s.classList.remove("ok","bad")); app.querySelectorAll(".fix").forEach(f => f.remove()); };
+  sels.forEach(s => s.addEventListener("change", () => { s.classList.remove("ok","bad"); const f = s.nextElementSibling; if (f && f.classList.contains("fix")) f.remove(); }));
+  document.getElementById("check").onclick = () => {
+    clear(); let ok = 0, miss = 0;
+    sels.forEach(s => { if (!s.value) { miss++; return; } if (s.value === s.dataset.a) { ok++; s.classList.add("ok"); } else s.classList.add("bad"); });
+    document.getElementById("result").textContent = ok + " von " + sels.length + " richtig" + (ok === sels.length ? " – super! · ¡Excelente!" : miss ? " · " + miss + " Lücken sind noch leer." : "");
+  };
+  document.getElementById("sol").onclick = () => {
+    clear(); sels.forEach(s => { if (s.value !== s.dataset.a) { const f = document.createElement("span"); f.className = "fix"; f.textContent = "→ " + s.dataset.a; s.after(f); } });
+  };
+  document.getElementById("reset").onclick = () => { clear(); sels.forEach(s => s.value = ""); document.getElementById("result").textContent = ""; };
+}
+
+function hoeren(n) {
+  const h = n.hoeren;
+  document.title = n.thema + " – Hören | flip alemán";
+  app.innerHTML = `<span class="tag">A2/B1</span><span class="tag">Hören · Comprensión auditiva</span><span class="tag">${datum(n.datum)}</span>
+  <h1 style="margin-top:12px">${esc(n.thema)}</h1>
+  <h2>Hörtext <span class="es">· Texto para escuchar</span></h2>
+  <audio controls preload="none" src="${esc(h.audio)}"></audio>
+  <ol class="steps"><li>Hör den Text einmal ohne Transkription. <span class="es">Escucha el texto una vez sin la transcripción.</span></li><li>Hör noch einmal und lies mit. <span class="es">Escucha otra vez y lee al mismo tiempo.</span></li></ol>
+  <details><summary>Transkription zeigen · Mostrar transcripción</summary><div class="text">${h.transkript.map(p => `<p>${esc(p)}</p>`).join("")}<p class="src">Frei nach: ${esc(n.quelle)}</p></div></details>
+
+  <h2>1. Schritt: Sprich die Antworten nach. <span class="es">· Paso 1: Repite las respuestas.</span></h2>
+  <p class="lead" style="margin-top:0">Hör die Frage und die Antwort. Sprich die Antwort laut nach. · <span class="es">Escucha y repite en voz alta.</span></p>
+  ${h.fragenAudio ? `<p style="margin:10px 0 0"><b>Alle Fragen hintereinander · Todas las preguntas:</b></p><audio controls preload="none" src="${esc(h.fragenAudio)}"></audio>` : ""}
+  ${h.fragen.map(([q, a, , au], i) => `<div class="fr"><b>${i + 1}. ${esc(q)}</b>${au ? `<audio controls preload="none" src="${esc(au)}"></audio>` : ""}<button class="btn sec small" type="button" data-show>Antwort zeigen</button><p class="ans" hidden>${esc(a)}</p></div>`).join("")}
+
+  <h2>2. Schritt: Formuliere die Antworten selbst. <span class="es">· Paso 2: Forma tus respuestas.</span></h2>
+  <p class="lead" style="margin-top:0">Bilde mit den Satzteilen einen ganzen Satz. Sag ihn laut. · <span class="es">Forma una frase completa con las partes y dila en voz alta.</span></p>
+  ${h.fragen.map(([q, a, p], i) => `<div class="fr"><b>${i + 1}. ${esc(q)}</b><p class="parts">${esc(p)}</p><button class="btn sec small" type="button" data-show>Lösung zeigen</button><p class="ans" hidden>${esc(a)}</p></div>`).join("")}
+
+  <h2>3. Schritt: Antworte frei. <span class="es">· Paso 3: Responde libremente.</span></h2>
+  <p class="lead" style="margin-top:0">Antworte ohne Hilfe, am besten mit einer Partnerin oder einem Partner. · <span class="es">Responde sin ayuda, mejor con un compañero o una compañera.</span></p>
+  <ol class="free">${h.fragen.map(f => `<li>${esc(f[0])}</li>`).join("")}${h.frei.map(f => `<li>${esc(f)}</li>`).join("")}</ol>
+  ${pager(n, "hoeren")}`;
+  app.querySelectorAll("[data-show]").forEach(b => b.onclick = () => { const p = b.nextElementSibling; p.hidden = !p.hidden; b.textContent = p.hidden ? b.textContent.replace("verbergen", "zeigen") : b.textContent.replace("zeigen", "verbergen"); });
+  /* immer nur ein Audio gleichzeitig */
+  const auds = [...app.querySelectorAll("audio")];
+  auds.forEach(a => a.addEventListener("play", () => auds.forEach(o => { if (o !== a) o.pause(); })));
+}
+
+function pager(n, art) {
+  const other = art === "lesen" ? (n.hoeren ? `<a class="btn sec" href="#${n.id}-hoeren">🎧 Zum Hörtext (A2/B1)</a>` : "") : `<a class="btn sec" href="#${n.id}-lesen">📖 Zum Lesetext (B1/B2)</a>`;
+  return `<nav class="pager">${other}<a class="btn sec" href="./">Alle Nachrichten</a></nav>`;
+}
+
+function route() {
+  const m = /^#(.+)-(lesen|hoeren)$/.exec(location.hash);
+  const n = m && NEWS.find(x => x.id === m[1]);
+  if (n && (m[2] === "lesen" || n.hoeren)) (m[2] === "lesen" ? lesen : hoeren)(n); else overview();
+  window.scrollTo(0, 0);
+}
+window.addEventListener("hashchange", route);
+route();
+}
+</script>
+<script data-goatcounter="https://gstadlober.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

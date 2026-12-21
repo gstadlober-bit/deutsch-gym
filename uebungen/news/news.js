@@ -1,0 +1,247 @@
+/* =====================================================================
+   NEWS – „10 Minuten News“ (Lesen, B1/B2) und „Hören und Sprechen“ (A2/B1).
+   Neue Nachrichten einfach OBEN in die Liste einfügen (neueste zuerst).
+   ---------------------------------------------------------------------
+   Eine Nachricht:
+   {
+     id: "kurzname",                 // für die Adresse: uebungen/news/#kurzname-lesen
+     datum: "2026-12-21",
+     thema: "Kurzer Titel",          // Kachel auf der Startseite
+     titel: "Überschrift des Lesetexts",
+     quelle: "nachrichtenleicht.de (Deutschlandfunk), Dezember 2026",
+     einstieg: "Frage zum Einstieg",
+     text: ["Absatz 1 mit **fett** markierten Wörtern", "Absatz 2"],
+     wortschatz: [["Deutsch", "Español"], …],
+     uebungen: [                     // Lückensätze mit Auswahl; [Lösung] markiert die Lücke
+       { titel: "Textverständnis", extra: ["Ablenker", "Ablenker"], s: ["Satz mit [Lösung]."] }
+     ],
+     hoeren: {                       // optional: Hörfassung A2/B1 (Dateien in audio/)
+       audio: "audio/kurzname-hoertext.mp3",
+       fragenAudio: "audio/kurzname-fragen.mp3",
+       transkript: ["Absatz 1", "Absatz 2"],
+       fragen: [["Frage", "ganze Antwort", "Satzteile / mit / Schrägstrich", "audio/kurzname-frage-1.mp3"]],
+       frei: ["Frage zum freien Antworten"]
+     }
+   }
+   Die Schreibaufgabe („Deine Meinung“) des Arbeitsblatts kommt bewusst NICHT auf die Webseite.
+   ===================================================================== */
+const NEWS = [
+{
+  id: "schnee",
+  datum: "2026-12-21",
+  thema: "Rekord-Schnee in den Alpen",
+  titel: "Rekord-Schnee in den Alpen – gute Zeiten für Skigebiete",
+  quelle: "nachrichtenleicht.de (Deutschlandfunk), Dezember 2026",
+  einstieg: "Hast du schon einmal echten Schnee gesehen? In Guatemala gibt es fast nie Schnee – nur auf hohen Vulkanen wie dem Tajumulco ist es nachts manchmal unter null Grad. Würdest du lieber Ferien am Strand oder im Schnee machen? Warum?",
+  text: [
+    "In den Alpen hat es in den letzten Wochen so stark **geschneit** wie lange nicht mehr. An vielen Orten liegt der Schnee inzwischen höher als einen Meter. Besonders die Schweiz meldet Rekordwerte: Einen so schneereichen November hat das Land seit 40 Jahren nicht erlebt. Auch in Österreich und Italien sind große Mengen Schnee gefallen.",
+    "Für den **Tourismus** ist das eine gute Nachricht. Die **Pisten** sind in einem sehr guten Zustand, und in vielen **Skigebieten** kann man schon Ski fahren – sogar in den Bergen von Bayern und Baden-Württemberg. Die **Betreiber** der Skigebiete freuen sich noch aus einem anderen Grund: Sie müssen kaum **Kunstschnee** produzieren. Dieser Schnee wird mit Maschinen hergestellt, braucht viel Wasser und Strom und ist deshalb ziemlich teuer. In diesem Winter können die Firmen also Geld **sparen**.",
+    "Wer dagegen auf weiße Weihnachten in ganz Deutschland hofft, wird wohl enttäuscht. Laut **Wetterexperten** bleibt es außerhalb der Berge nämlich zu warm. Dort wird an den Feiertagen deshalb wahrscheinlich kein Schnee liegen. Für uns in Guatemala ist so viel Schnee ohnehin kaum vorstellbar."
+  ],
+  wortschatz: [["schneien","nevar"],["der Tourismus","el turismo"],["die Piste, -n","la pista (de esquí)"],["das Skigebiet, -e","la estación de esquí"],["der Betreiber, -","el operador"],["der Kunstschnee","la nieve artificial"],["sparen","ahorrar"],["der Wetterexperte, -n","el meteorólogo"]],
+  uebungen: [
+    { titel: "Textverständnis: Ergänze. Zwei Wörter passen nicht.", extra: ["Spanien","kalt"], s: [
+      "In den Alpen liegt oft mehr als ein [Meter] Schnee.",
+      "Seit [40] Jahren hatte die Schweiz nicht so viel Novemberschnee.",
+      "Auch in Österreich und [Italien] hat es viel geschneit.",
+      "Kunstschnee wird mit [Maschinen] hergestellt.",
+      "Mit wenig Kunstschnee kann man Geld [sparen].",
+      "Außerhalb der Berge ist es an Weihnachten zu [warm]."] },
+    { titel: "Wortschatz: Ergänze in der richtigen Form. Zwei Wörter passen nicht.", extra: ["Strand","gelaufen"], s: [
+      "Tikal ist sehr wichtig für den [Tourismus] in Guatemala.",
+      "Mein Bruder [spart] jeden Monat Geld für ein Fahrrad.",
+      "Die [Betreiber] des Kinos haben die Preise erhöht.",
+      "Am Wochenende war die [Piste] sehr voll.",
+      "Die [Wetterexperten] sagen für morgen Regen voraus.",
+      "Gestern hat es in den Bergen [geschneit]."] }
+  ],
+  hoeren: {
+    audio: "audio/schnee-hoertext.mp3",
+    fragenAudio: "audio/schnee-fragen.mp3",
+    transkript: [
+      "Hallo und herzlich willkommen!",
+      "Heute geht es um Schnee. Hast du schon einmal echten Schnee gesehen? In Guatemala ist das sehr selten. Nur ganz oben auf hohen Vulkanen wie dem Tajumulco ist es nachts manchmal kälter als null Grad.",
+      "In Europa ist es jetzt anders. In den Alpen hat es in den letzten Wochen sehr viel geschneit. An vielen Orten liegt mehr als ein Meter Schnee. Die Schweiz sagt: So viel Schnee im November gab es seit vierzig Jahren nicht mehr. Auch in Österreich und Italien ist viel Schnee gefallen.",
+      "Das ist eine gute Nachricht für die Skigebiete. Die Pisten sind sehr gut, und viele Menschen können schon jetzt Ski fahren.",
+      "Die Skigebiete freuen sich noch aus einem anderen Grund. Sie brauchen fast keinen Kunstschnee. Kunstschnee machen Maschinen. Dafür braucht man viel Wasser und viel Strom. Das ist teuer. In diesem Winter sparen die Skigebiete also Geld.",
+      "Aber nicht überall gibt es Schnee. In Deutschland ist es außerhalb der Berge zu warm. An Weihnachten liegt dort wahrscheinlich kein Schnee. Viele Kinder sind darüber ein bisschen traurig.",
+      "Und du? Möchtest du lieber Ferien am Strand machen oder im Schnee?",
+      "Das war's für heute. Danke fürs Zuhören und bis zum nächsten Mal!"
+    ],
+    fragen: [
+      ["Wie viel Schnee liegt an vielen Orten in den Alpen?","An vielen Orten liegt mehr als ein Meter Schnee.","an vielen Orten / liegen / mehr als ein Meter Schnee","audio/schnee-frage-1.mp3"],
+      ["Warum ist der Schnee gut für die Skigebiete?","Die Pisten sind sehr gut, und viele Menschen können schon Ski fahren.","die Pisten / sehr gut sein // viele Menschen / schon Ski fahren können","audio/schnee-frage-2.mp3"],
+      ["Warum ist Kunstschnee teuer?","Man braucht viel Wasser und viel Strom.","man / viel Wasser und viel Strom / brauchen","audio/schnee-frage-3.mp3"],
+      ["Gibt es an Weihnachten in ganz Deutschland Schnee?","Nein, außerhalb der Berge ist es zu warm.","nein / außerhalb der Berge / zu warm sein","audio/schnee-frage-4.mp3"]
+    ],
+    frei: ["Hast du schon einmal echten Schnee gesehen? Wo?","Möchtest du lieber Ferien am Strand oder im Schnee machen? Warum?","Wie ist das Wetter in Guatemala im Dezember?"]
+  }
+},
+{
+  id: "tiktok",
+  datum: "2026-12-18",
+  thema: "Milliardenstrafe für TikTok",
+  titel: "Zu viel TikTok? EU verhängt Rekordstrafe",
+  quelle: "nachrichtenleicht.de (Deutschlandfunk), Dezember 2026",
+  einstieg: "Wie viele Stunden pro Tag bist du auf TikTok, Instagram oder YouTube? Welche Videos schauen Jugendliche in Guatemala dort am liebsten?",
+  text: [
+    "Viele Jugendliche – auch in Guatemala – verbringen jeden Tag Stunden mit TikTok. Genau das hält die EU-Kommission für ein Problem. Sie hat entschieden, dass die **Plattform** eine hohe **Strafe** zahlen muss: 1,9 Milliarden Euro, so viel wie noch nie.",
+    "Warum so viel Geld? Nach Ansicht der Kommission kann die App **süchtig** machen, vor allem Kinder und junge Menschen. Wer TikTok öffnet, sieht einen endlosen Strom von kurzen Videos. Gleichzeitig speichert die App, welche Clips man mag oder oft anschaut. Ein **Algorithmus** zeigt dann immer mehr ähnliche **Inhalte** – manchmal auch traurige Videos über Einsamkeit.",
+    "Das kann gefährlich sein. Laut der Kommission fühlen sich manche **Nutzer** nach vielen solchen Videos schlechter. Einige finden sogar ihren eigenen Körper hässlich.",
+    "Schon im Februar hatte die EU der Plattform vorgeworfen, gegen ein europäisches **Gesetz** für digitale Dienste zu verstoßen. TikTok sieht das anders und will vor Gericht **klagen**. Ob die Strafe bleibt, ist also noch offen. Sicher ist nur: Die Frage, wie viel Zeit am Bildschirm gesund ist, betrifft uns alle."
+  ],
+  wortschatz: [["die Plattform, -en","la plataforma"],["die Strafe, -n","la multa, la sanción"],["süchtig","adicto/a"],["der Algorithmus, Algorithmen","el algoritmo"],["der Inhalt, -e","el contenido"],["der Nutzer, - / die Nutzerin, -nen","el usuario / la usuaria"],["das Gesetz, -e","la ley"],["klagen (gegen)","demandar (a)"]],
+  uebungen: [
+    { titel: "Textverständnis: Ergänze die Informationen aus dem Text. Zwei Wörter passen nicht.", extra: ["Dollar","Lehrer"], s: [
+      "Die EU-Kommission will, dass TikTok 1,9 Milliarden [Euro] zahlt.",
+      "Die App kann vor allem [Kinder] und junge Menschen süchtig machen.",
+      "TikTok speichert, welche Clips man mag oder oft [anschaut].",
+      "Danach zeigt der Algorithmus immer mehr [ähnliche] Inhalte.",
+      "Manche Nutzer finden dann ihren eigenen [Körper] hässlich.",
+      "TikTok will gegen die Entscheidung vor [Gericht] klagen."] },
+    { titel: "Wortschatz: Ergänze die Wörter aus der Tabelle in der richtigen Form. Zwei Wörter passen nicht.", extra: ["Bildschirm","gesund"], s: [
+      "Meine Schwester ist fast [süchtig] nach ihrem Handy.",
+      "YouTube ist eine beliebte [Plattform] für Musikvideos.",
+      "Der [Algorithmus] weiß genau, welche Videos mir gefallen.",
+      "Ein neues [Gesetz] soll Kinder im Internet besser schützen.",
+      "Wer zu schnell fährt, muss eine [Strafe] zahlen.",
+      "Instagram hat Millionen [Nutzer] in Lateinamerika."] }
+  ],
+  hoeren: {
+    audio: "audio/tiktok-hoertext.mp3",
+    fragenAudio: "audio/tiktok-fragen.mp3",
+    transkript: [
+      "Hallo und herzlich willkommen!",
+      "Heute geht es um TikTok. Kennst du die App? Bestimmt! Viele Jugendliche, auch in Guatemala, sind jeden Tag stundenlang auf TikTok.",
+      "Jetzt hat die EU-Kommission entschieden: TikTok muss eine Strafe zahlen. Und zwar eine sehr hohe Strafe: eins Komma neun Milliarden Euro. So eine hohe Strafe gab es noch nie.",
+      "Warum so viel Geld? Die Kommission sagt: Die App kann süchtig machen. Vor allem Kinder und junge Menschen. Wenn du TikTok öffnest, siehst du kurze Videos. Ein Video nach dem anderen, ohne Ende.",
+      "Die App speichert auch, welche Clips du magst und welche du oft anschaust. Ein Algorithmus zeigt dir dann immer mehr ähnliche Videos. Manchmal sind das auch traurige Videos, zum Beispiel über Einsamkeit.",
+      "Das kann gefährlich sein. Manche Nutzer fühlen sich nach vielen solchen Videos schlechter. Einige finden sogar ihren eigenen Körper hässlich.",
+      "Und was sagt TikTok? TikTok sieht das anders. Die Firma will vor Gericht klagen. Ob die Strafe bleibt, wissen wir also noch nicht.",
+      "Eine Frage ist für uns alle wichtig: Wie viel Zeit am Bildschirm ist gesund? Wie viele Stunden bist du jeden Tag am Handy?",
+      "Das war's für heute. Danke fürs Zuhören und bis zum nächsten Mal!"
+    ],
+    fragen: [
+      ["Wie hoch ist die Strafe für TikTok?","Die Strafe für TikTok ist eins Komma neun Milliarden Euro.","die Strafe für TikTok / sein / eins Komma neun Milliarden Euro","audio/tiktok-frage-1.mp3"],
+      ["Warum muss TikTok die Strafe zahlen?","Die App kann süchtig machen, vor allem Kinder und junge Menschen.","die App / süchtig machen können / vor allem Kinder und junge Menschen","audio/tiktok-frage-2.mp3"],
+      ["Was macht der Algorithmus?","Der Algorithmus zeigt immer mehr ähnliche Videos.","der Algorithmus / zeigen / immer mehr ähnliche Videos","audio/tiktok-frage-3.mp3"],
+      ["Was will TikTok jetzt machen?","TikTok will vor Gericht klagen.","TikTok / wollen / vor Gericht klagen","audio/tiktok-frage-4.mp3"]
+    ],
+    frei: ["Wie viele Stunden bist du jeden Tag auf TikTok, Instagram oder YouTube?","Welche Videos schaust du am liebsten?","Findest du die Strafe für TikTok richtig? Warum oder warum nicht?"]
+  }
+},
+{
+  id: "euro-voegel",
+  datum: "2026-12-17",
+  thema: "Vögel auf den neuen Euro-Scheinen",
+  titel: "Vögel auf dem Geld – Europa bekommt neue Euro-Scheine",
+  quelle: "nachrichtenleicht.de (Deutschlandfunk), Dezember 2026",
+  einstieg: "Welcher Vogel gibt dem Geld in Guatemala seinen Namen? Warum ist er für das Land so wichtig? Was ist sonst noch auf euren Geldscheinen zu sehen?",
+  text: [
+    "Wer in Guatemala bezahlt, hat oft einen Vogel in der Hand: Die **Währung** heißt Quetzal, genau wie der berühmte Nationalvogel. Bald sollen auch in Europa Vögel auf dem Geld zu sehen sein. Die Europäische **Zentralbank** (EZB) in Frankfurt hat nämlich Entwürfe für neue Euro-**Banknoten** vorgestellt.",
+    "Auf der **Vorderseite** jedes Scheins ist ein anderer Vogel **abgebildet**. Den 10-Euro-Schein schmückt zum Beispiel ein bunter Eisvogel, auf dem 50-Euro-Schein sieht man einen Weißstorch. Warum gerade Vögel? Nach Meinung der EZB stehen sie für **Freiheit**, denn sie fliegen einfach über alle Grenzen – so wie die Idee eines gemeinsamen Europas.",
+    "Auf der **Rückseite** zeigen die Scheine wichtige Gebäude der EU. Das Europäische Parlament findet man etwa auf dem 5-Euro-Schein.",
+    "Bis man mit dem neuen Geld einkaufen kann, dauert es allerdings noch: Gedruckt werden die Scheine erst in rund vier Jahren. Den Euro selbst gibt es seit 2002. Damals wurde er in zwölf Ländern **eingeführt**, heute bezahlen die Menschen in 21 Ländern damit."
+  ],
+  wortschatz: [["die Währung, -en","la moneda"],["die Vorderseite, -n","el anverso"],["die Zentralbank, -en","el banco central"],["die Rückseite, -n","el reverso"],["die Banknote, -n","el billete"],["die Freiheit, -en","la libertad"],["abbilden","representar (en imagen)"],["einführen","introducir"]],
+  uebungen: [
+    { titel: "Textverständnis: Ergänze die Informationen aus dem Text. Zwei Wörter passen nicht.", extra: ["Adler","zwei"], s: [
+      "Die Währung in Guatemala hat den gleichen Namen wie ein [Vogel].",
+      "Auf dem 50-Euro-Schein sieht man einen [Weißstorch].",
+      "Auf der Rückseite sind wichtige [Gebäude] der EU zu sehen.",
+      "Die neuen Scheine werden erst in etwa [vier] Jahren gedruckt.",
+      "Heute bezahlt man in [21] Ländern mit dem Euro."] },
+    { titel: "Wortschatz: Ergänze die Wörter aus der Tabelle in der richtigen Form. Zwei Wörter passen nicht.", extra: ["Vorderseite","Grenze"], s: [
+      "Der Quetzal ist die [Währung] von Guatemala.",
+      "Im Supermarkt bezahle ich mit einer [Banknote] von 100 Quetzales.",
+      "Die Hausaufgabe steht hinten, also auf der [Rückseite] des Blattes.",
+      "Viele Jugendliche wünschen sich mehr [Freiheit] und weniger Regeln.",
+      "Auf dem Plakat ist der Vulkan Agua [abgebildet].",
+      "Unsere Schule möchte nächstes Jahr eine neue Uniform [einführen]."] }
+  ],
+  hoeren: {
+    audio: "audio/euro-hoertext.mp3",
+    fragenAudio: "audio/euro-fragen.mp3",
+    transkript: [
+      "Hallo und herzlich willkommen!",
+      "Heute geht es um Geld. Und um Vögel. Klingt komisch? Hör gut zu.",
+      "In Guatemala, in Mittelamerika, heißt das Geld „Quetzal“. Der Quetzal ist auch ein Vogel. Er ist der Nationalvogel von Guatemala. Wenn du dort bezahlst, hast du also oft einen Vogel in der Hand.",
+      "Und jetzt kommen die Vögel auch nach Europa. Die Europäische Zentralbank, kurz EZB, ist in Frankfurt. Die EZB hat neue Euro-Scheine gezeigt. Noch sind es nur Entwürfe, also erste Ideen.",
+      "Auf jedem Schein ist vorne ein anderer Vogel. Zwei Beispiele: Auf dem Zehn-Euro-Schein ist ein Eisvogel. Er ist sehr bunt. Auf dem Fünfzig-Euro-Schein ist ein Weißstorch.",
+      "Warum gerade Vögel? Die EZB sagt: Vögel sind frei. Sie fliegen über alle Grenzen. Und das passt gut zu Europa. Denn Europa will gemeinsam sein, ohne Grenzen.",
+      "Und was siehst du hinten auf den Scheinen? Dort sind wichtige Gebäude der EU. Auf dem Fünf-Euro-Schein ist zum Beispiel das Europäische Parlament.",
+      "Aber Achtung: Mit dem neuen Geld kannst du noch nicht einkaufen. Das dauert noch ungefähr vier Jahre. Erst dann druckt man die neuen Scheine.",
+      "Zum Schluss noch etwas zur Geschichte: Den Euro gibt es seit dem Jahr zweitausendzwei. Am Anfang hatten zwölf Länder den Euro. Heute sind es einundzwanzig Länder.",
+      "Das war's für heute. Danke fürs Zuhören und bis zum nächsten Mal!"
+    ],
+    fragen: [
+      ["Wie heißt das Geld in Guatemala?","Das Geld in Guatemala heißt Quetzal.","das Geld in Guatemala / heißen / Quetzal","audio/euro-frage-1.mp3"],
+      ["Welcher Vogel ist auf dem Zehn-Euro-Schein?","Auf dem Zehn-Euro-Schein ist ein Eisvogel.","auf dem Zehn-Euro-Schein / sein / ein Eisvogel","audio/euro-frage-2.mp3"],
+      ["Warum sind Vögel auf den neuen Scheinen?","Vögel sind frei und fliegen über alle Grenzen, so wie die Idee von Europa.","Vögel / frei sein / über alle Grenzen fliegen","audio/euro-frage-3.mp3"],
+      ["Wann kann man mit dem neuen Geld einkaufen?","Man kann in ungefähr vier Jahren mit dem neuen Geld einkaufen.","man / können / in ungefähr vier Jahren / einkaufen","audio/euro-frage-4.mp3"]
+    ],
+    frei: ["Welcher Vogel soll auf deinem Lieblingsschein sein? Warum?"]
+  }
+},
+{
+  id: "el-nino",
+  datum: "2026-12-16",
+  thema: "El Niño bringt Dürre nach Guatemala",
+  titel: "El Niño – wenn der Regen in Guatemala ausbleibt",
+  quelle: "nachrichtenleicht.de (Deutschlandfunk), Dezember 2026",
+  einstieg: "Hast du schon einmal von „El Niño“ gehört? Was passiert in Guatemala, wenn es in der Regenzeit zu wenig regnet? Wer hat dann Probleme?",
+  text: [
+    "Fast jeder in Guatemala hat den Namen schon einmal gehört: El Niño. Dahinter steckt ein natürliches **Wetterphänomen**, das etwa alle zwei bis sieben Jahre auftritt. Dabei wird das Meerwasser vor der **Küste** Südamerikas ungewöhnlich warm. Das klingt harmlos, verändert aber das Wetter in vielen Teilen der Welt.",
+    "In diesem Jahr ist El Niño besonders stark. Während es in manchen Ländern kaum regnet, fällt in anderen viel zu viel Wasser. In Guatemala, Somalia und Indonesien herrscht eine **Dürre**: Weil der Regen fehlt, **vertrocknen** die Pflanzen auf den Feldern. Ganz anders sieht es in Ecuador, Peru und Chile aus. Dort gibt es heftige Regenfälle, die zu **Überschwemmungen** und **Erdrutschen** führen.",
+    "Besonders hart trifft das Phänomen Länder, die ohnehin schon mit vielen Problemen kämpfen. Deshalb wollen die Regierungen Wetterextreme in Zukunft früher **erkennen**. So sollen **betroffene** Menschen schneller in Sicherheit gebracht werden.",
+    "Übrigens: Der Name kommt aus dem Spanischen und bedeutet „der Junge“. Für viele Familien in Mittelamerika ist dieser „Junge“ allerdings alles andere als ein willkommener Gast."
+  ],
+  wortschatz: [["das Wetterphänomen, -e","el fenómeno meteorológico"],["die Küste, -n","la costa"],["die Dürre, -n","la sequía"],["vertrocknen","secarse"],["die Überschwemmung, -en","la inundación"],["der Erdrutsch, -e","el deslave"],["erkennen","reconocer, detectar"],["betroffen sein (von)","estar afectado/-a (por)"]],
+  uebungen: [
+    { titel: "Textverständnis: Ergänze die Informationen aus dem Text. Zwei Wörter passen nicht.", extra: ["kalt","Mädchen"], s: [
+      "El Niño tritt etwa alle zwei bis [sieben] Jahre auf.",
+      "Das Meerwasser vor Südamerika wird ungewöhnlich [warm].",
+      "In Guatemala fehlt der [Regen], deshalb vertrocknen die Pflanzen.",
+      "In Ecuador, Peru und [Chile] gibt es Erdrutsche.",
+      "Die Regierungen wollen Menschen schneller in [Sicherheit] bringen.",
+      "Der Name El Niño bedeutet auf Deutsch „der [Junge]“."] },
+    { titel: "Wortschatz: Ergänze die Wörter aus der Tabelle in der richtigen Form. Zwei Wörter passen nicht.", extra: ["erkennen","Wetterphänomen"], s: [
+      "Nach drei Monaten ohne Regen gibt es eine schlimme [Dürre].",
+      "Ohne Wasser [vertrocknen] die Maispflanzen auf dem Feld.",
+      "Nach dem Regen blockiert ein [Erdrutsch] die Straße nach Antigua.",
+      "In den Ferien fahren wir an die [Küste] nach Monterrico.",
+      "Viele Familien sind von der Trockenheit [betroffen].",
+      "Der Fluss ist zu voll. Jetzt gibt es eine [Überschwemmung] im Dorf."] }
+  ]
+},
+{
+  id: "wohnen",
+  datum: "2026-12-15",
+  thema: "Wohnen wird zu teuer",
+  titel: "Wohnen wird zu teuer – braucht Deutschland neue Miet-Regeln?",
+  quelle: "nachrichtenleicht.de (Deutschlandfunk), Dezember 2026",
+  einstieg: "Wohnt deine Familie zur Miete oder in einer eigenen Wohnung? Was glaubst du: Wie viel kostet eine Wohnung in Guatemala-Stadt pro Monat?",
+  text: [
+    "In Deutschland besitzen viele Menschen keine eigene Wohnung. Sie wohnen zur **Miete** und zahlen jeden Monat Geld an einen **Vermieter**. Doch in vielen Städten sind die Mieten in den letzten Jahren stark gestiegen. Für viele Familien, Studierende und ältere Menschen ist eine Wohnung kaum noch bezahlbar – sie können sie sich nicht mehr **leisten**.",
+    "Deshalb hat eine Kommission ein Jahr lang über neue Regeln diskutiert. In der Gruppe saßen **Mieter** und Vermieter, aber auch Fachleute von Gewerkschaften und Städten. Jetzt hat sie 30 Vorschläge vorgelegt.",
+    "Zwei Beispiele: Vermieter, die zu hohe Mieten verlangen, sollen öfter eine **Geldstrafe** zahlen. Außerdem soll ein Vermieter einem Mieter nur dann **kündigen** dürfen, wenn er selbst in die Wohnung **einziehen** möchte. Wer aus der Wohnung lieber eine Ferienwohnung für Touristen machen will, darf dem Mieter nicht kündigen.",
+    "Die Justizministerin Stefanie Hubig möchte auf Grundlage der Vorschläge ein neues Miet**gesetz** schreiben. Ob alle Ideen wirklich Gesetz werden, ist noch offen. Klar ist nur: Die Frage „Wo kann ich mir das Wohnen leisten?“ beschäftigt Millionen Menschen – nicht nur in Deutschland."
+  ],
+  wortschatz: [["die Miete, -n","el alquiler"],["kündigen","rescindir el contrato"],["der/die Mieter(in), -","el inquilino / la inquilina"],["die Geldstrafe, -n","la multa"],["der Vermieter, -","el arrendador"],["einziehen","mudarse (a)"],["sich etw. leisten können","poder permitirse algo"],["das Gesetz, -e","la ley"]],
+  uebungen: [
+    { titel: "Textverständnis: Ergänze die Informationen aus dem Text.", extra: [], s: [
+      "In vielen deutschen Städten sind die Mieten stark [gestiegen].",
+      "Die Kommission hat [ein Jahr] lang über neue Regeln diskutiert.",
+      "Sie hat insgesamt [30] Vorschläge vorgelegt.",
+      "Wer zu hohe Mieten verlangt, soll öfter eine [Geldstrafe] zahlen.",
+      "Aus einer Mietwohnung eine [Ferienwohnung] zu machen, ist kein Grund für eine Kündigung.",
+      "Die Justizministerin möchte ein neues [Mietgesetz] schreiben."] },
+    { titel: "Wortschatz: Ergänze die Wörter aus der Tabelle in der richtigen Form.", extra: [], s: [
+      "Meine Eltern zahlen jeden Monat 4.000 Quetzales [Miete].",
+      "Das Haus gehört dem [Vermieter].",
+      "Mit meinem Taschengeld kann ich mir kein neues Handy [leisten].",
+      "Nächste Woche [ziehen] wir in unsere neue Wohnung ein.",
+      "Wer zu schnell fährt, muss eine [Geldstrafe] zahlen."] }
+  ]
+}
+];

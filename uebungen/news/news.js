@@ -27,6 +27,37 @@
    ===================================================================== */
 const NEWS = [
 {
+  id: "kuerzester-tag",
+  datum: "2026-12-22",
+  thema: "Der kürzeste Tag des Jahres",
+  titel: "Der kürzeste Tag des Jahres – und warum viele ihn feiern",
+  quelle: "nachrichtenleicht.de (Deutschlandfunk), Dezember 2026",
+  einstieg: "Wann geht im Dezember in Guatemala die Sonne auf und wann geht sie unter? Was glaubst du: Wie viele Stunden ist es an diesen Tagen in Berlin hell?",
+  text: [
+    "Am 21. Dezember war auf der **Nordhalbkugel** der kürzeste Tag des Jahres. In Berlin bleibt es dann nicht einmal acht Stunden hell, in Guatemala dagegen rund elf. Fachleute nennen diesen Tag **Wintersonnenwende**, denn danach werden die Tage langsam wieder länger.",
+    "Weil das Licht nun zurückkommt, wird an vielen Orten gefeiert. Im ostdeutschen Goseck treffen sich Menschen an einer besonderen Anlage, um den **Sonnenuntergang** zu **beobachten**. Schon vor 7.000 Jahren hat man dort die Sonne studiert. In Lettland zieht man Holzklötze durch die Straßen und **verbrennt** sie danach. Das bedeutet: Man soll seine **Sorgen** **loslassen**.",
+    "Im Iran heißt das Fest Yalda-Nacht. Am Abend kommen die Menschen zusammen, lesen **Gedichte** und essen Nüsse, Granatäpfel und Wassermelonen. Die rote Farbe der Früchte erinnert an den Sonnenaufgang.",
+    "Auch in Guatemala spielte die Sonne schon früh eine wichtige Rolle: In Uaxactún im Petén bauten die Maya Tempel, mit deren Hilfe sie den Lauf der Sonne verfolgen konnten."
+  ],
+  wortschatz: [["die Nordhalbkugel, -n","el hemisferio norte"],["verbrennen","quemar"],["die Wintersonnenwende, -n","el solsticio de invierno"],["die Sorge, -n","la preocupación"],["der Sonnenuntergang, ¨-e","la puesta del sol"],["loslassen","soltar, dejar ir"],["beobachten","observar"],["das Gedicht, -e","el poema"]],
+  uebungen: [
+    { titel: "Textverständnis: Ergänze. Zwei Wörter passen nicht.", extra: ["längste","Sonnenuntergang"], s: [
+      "Auf der Nordhalbkugel ist der 21. Dezember der [kürzeste] Tag.",
+      "In Goseck hat man schon vor [7.000] Jahren die Sonne studiert.",
+      "In Lettland zieht man Holzklötze durch die [Straßen].",
+      "In der Yalda-Nacht liest man im Iran [Gedichte].",
+      "Die roten Früchte erinnern an den [Sonnenaufgang].",
+      "In Uaxactún haben die [Maya] Tempel gebaut."] },
+    { titel: "Wortschatz: Ergänze die neuen Sätze. Zwei Wörter passen nicht.", extra: ["Nordhalbkugel","gekocht"], s: [
+      "Am Strand von Monterrico ist der [Sonnenuntergang] wunderschön.",
+      "Meine Oma macht sich oft [Sorgen] um mich.",
+      "Mit dem Fernglas kann man im Wald Vögel [beobachten].",
+      "Für den Deutschunterricht lerne ich ein [Gedicht] auswendig.",
+      "Halt das Seil fest! Du darfst es noch nicht [loslassen].",
+      "Wir haben das alte Holz im Garten [verbrannt]."] }
+  ]
+},
+{
   id: "schnee",
   datum: "2026-12-21",
   thema: "Rekord-Schnee in den Alpen",

@@ -27,6 +27,37 @@
    ===================================================================== */
 const NEWS = [
 {
+  id: "uno-guyana",
+  datum: "2026-12-23",
+  thema: "Eine Frau aus Guyana soll die UNO leiten",
+  titel: "Eine Frau aus Guyana soll die UNO leiten – für zwei Monate",
+  quelle: "nachrichtenleicht.de (Deutschlandfunk), Dezember 2026",
+  einstieg: "Was weißt du über die UNO? Was glaubst du: Welche Rolle hat sie 1996 beim Frieden in Guatemala gespielt?",
+  text: [
+    "Wer spricht bald für 193 Länder? Antonio Guterres, der zehn Jahre lang **Generalsekretär** der Vereinten Nationen (UNO) war, hört Ende Dezember auf. Weil sich die Länder noch nicht auf eine **Nachfolgerin** oder einen Nachfolger **einigen** konnten, gibt es nun eine **Übergangslösung**.",
+    "Ab Januar soll Catherine Pollard aus Guyana das **Amt** für zwei Monate **übernehmen**. Die Diplomatin arbeitet schon lange für die UNO. Sie wäre die erste Frau an der Spitze der Organisation. Der Sicherheitsrat hat sich für sie ausgesprochen, doch auch die Generalversammlung muss zustimmen.",
+    "Wie es im März weitergeht, ist unklar. Kandidaten **vorschlagen** darf nur der Sicherheitsrat, in dem fünf Länder ein Veto haben: Sagt eines von ihnen Nein, geht die Suche weiter.",
+    "Auch für Guatemala war die UNO wichtig: Vor 30 Jahren, am 29. Dezember 1996, endete hier der Bürgerkrieg mit einem **Friedensvertrag**. Die UNO hatte bei den Gesprächen vermittelt und kontrollierte danach, ob die Versprechen eingehalten wurden."
+  ],
+  wortschatz: [["der Generalsekretär, -e", "el secretario general"], ["das Amt, ¨-er", "el cargo"], ["die Nachfolgerin, -nen", "la sucesora"], ["übernehmen", "asumir, encargarse de"], ["sich einigen (auf + Akk.)", "ponerse de acuerdo"], ["vorschlagen", "proponer"], ["die Übergangslösung, -en", "la solución provisional"], ["der Friedensvertrag, ¨-e", "el acuerdo de paz"]],
+  uebungen: [
+    { titel: "Textverständnis: Ergänze. Zwei Wörter passen nicht.", extra: ["Wochen", "Portugal"], s: [
+      "Antonio Guterres war [zehn] Jahre lang Generalsekretär.",
+      "Catherine Pollard kommt aus [Guyana].",
+      "Sie soll das Amt für zwei [Monate] übernehmen.",
+      "Auch die [Generalversammlung] muss zustimmen.",
+      "Im Sicherheitsrat haben fünf Länder ein [Veto].",
+      "Der Bürgerkrieg in Guatemala endete [1996]."] },
+    { titel: "Wortschatz: Ergänze die neuen Sätze. Zwei Wörter passen nicht.", extra: ["Generalsekretär", "streiten"], s: [
+      "Das [Amt] der Präsidentin ist sehr anstrengend.",
+      "Wir können uns nicht auf einen Film [einigen].",
+      "Ich möchte einen Ausflug nach Antigua [vorschlagen].",
+      "Frau López geht. Ihre [Nachfolgerin] beginnt im Januar.",
+      "Kannst du heute den Küchendienst [übernehmen]?",
+      "Nach dem Krieg gab es einen [Friedensvertrag]."] }
+  ]
+},
+{
   id: "kuerzester-tag",
   datum: "2026-12-22",
   thema: "Der kürzeste Tag des Jahres",

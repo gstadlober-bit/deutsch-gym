@@ -27,6 +27,58 @@
    ===================================================================== */
 const NEWS = [
 {
+  id: "tesla",
+  datum: "2026-12-24",
+  thema: "Tesla-Autos fahren fast allein",
+  titel: "Tesla-Autos fahren in Deutschland fast allein",
+  quelle: "nachrichtenleicht.de (Deutschlandfunk), Dezember 2026",
+  einstieg: "Stell dir vor, ein Auto fährt ohne Hilfe durch Guatemala-Stadt. Was wäre für den Computer besonders schwierig?",
+  text: [
+    "Fährt das Auto bald ganz ohne uns? So weit ist es noch nicht. Doch die US-Firma Tesla hat in Deutschland eine neue **Erlaubnis** bekommen: Ihre Autos dürfen dort jetzt mit einem **Assistenzsystem** unterwegs sein, das sie fast allein fahren lässt.",
+    "Trotzdem kann sich niemand am **Steuer** einfach ausruhen. Der Mensch muss das System die ganze Zeit **überwachen**. Macht der Computer einen Fehler oder wird es gefährlich, muss man sofort selbst **lenken** und **bremsen**.",
+    "In einigen Städten in den USA und in China ist man schon weiter: Dort gibt es Taxis, in denen gar kein Fahrer mehr sitzt. Auch deutsche Firmen entwickeln Autos, die selbst fahren können.",
+    "Und in Guatemala? Hier müsste so ein Auto mit dichtem Verkehr, vielen Motorrädern und tiefen **Schlaglöchern** zurechtkommen. Einerseits wird ein Computer nie müde und schreibt beim Fahren keine Nachrichten, andererseits kann er eine Situation falsch verstehen. Deshalb bleibt die wichtigste Frage: Wie sehr wollen wir der Technik **vertrauen**?"
+  ],
+  wortschatz: [["die Erlaubnis, -se", "el permiso"], ["überwachen", "supervisar, vigilar"], ["das Assistenzsystem, -e", "el sistema de asistencia"], ["lenken", "manejar, dirigir"], ["das Steuer, -", "el volante, el timón"], ["bremsen", "frenar"], ["das Schlagloch, ¨-er", "el bache"], ["vertrauen (+ Dat.)", "confiar en"]],
+  uebungen: [
+    { titel: "Textverständnis: Ergänze. Zwei Wörter passen nicht.", extra: ["Frankreich", "wach"], s: [
+      "Tesla hat in [Deutschland] eine neue Erlaubnis bekommen.",
+      "Mit dem System fahren die Autos [fast] allein.",
+      "Der Mensch muss die ganze [Zeit] aufpassen.",
+      "Bei Gefahr muss er selbst [lenken] und bremsen.",
+      "In China gibt es schon Taxis ohne [Fahrer].",
+      "Ein Computer wird nie [müde]."] },
+    { titel: "Wortschatz: Ergänze die neuen Sätze. Zwei Wörter passen nicht.", extra: ["lenken", "Assistenzsystem"], s: [
+      "Für den Ausflug brauchst du die [Erlaubnis] deiner Eltern.",
+      "Am [Steuer] darf man kein Handy benutzen.",
+      "Die Ampel ist rot. Du musst [bremsen]!",
+      "In der Straße ist ein tiefes [Schlagloch].",
+      "Meiner besten Freundin kann ich [vertrauen].",
+      "Zwei Kameras [überwachen] den Eingang der Schule."] }
+  ],
+  hoeren: {
+    audio: "audio/tesla-hoertext.mp3",
+    fragenAudio: "audio/tesla-fragen.mp3",
+    transkript: [
+      "Hallo und herzlich willkommen!",
+      "Heute geht es um Autos. Kann ein Auto ganz allein fahren? Ohne Menschen am Steuer? Das klingt wie in einem Film. Aber es ist schon fast so weit.",
+      "Die Firma Tesla kommt aus den USA. Sie baut Elektroautos. Jetzt hat Tesla in Deutschland eine neue Erlaubnis bekommen. Die Autos dürfen dort mit einem besonderen System fahren. Mit diesem System fährt das Auto fast allein. Es lenkt, es bremst und es fährt wieder los.",
+      "Aber Achtung: Der Mensch darf nicht schlafen. Er darf auch nicht am Handy spielen. Er muss die ganze Zeit aufpassen. Macht der Computer einen Fehler, muss der Mensch sofort selbst lenken und bremsen.",
+      "In einigen Städten in den USA und in China gibt es schon Taxis ohne Fahrer. Man steigt ein, und niemand sitzt vorne. Viele Menschen finden das spannend. Andere haben Angst.",
+      "Und in Guatemala? Hier wäre das sehr schwierig. Es gibt viel Verkehr, viele Motorräder und tiefe Schlaglöcher. Ein Computer wird nie müde. Das ist gut. Aber er kann eine Situation auch falsch verstehen. Das ist gefährlich.",
+      "Und du? Würdest du in ein Auto ohne Fahrer steigen?",
+      "Das war's für heute. Danke fürs Zuhören und bis zum nächsten Mal!"
+    ],
+    fragen: [
+      ["Was hat Tesla in Deutschland bekommen?", "Tesla hat eine neue Erlaubnis bekommen.", "Tesla / eine neue Erlaubnis / bekommen (Perfekt)", "audio/tesla-frage-1.mp3"],
+      ["Was muss der Mensch im Auto die ganze Zeit machen?", "Er muss die ganze Zeit aufpassen.", "er / die ganze Zeit / aufpassen müssen", "audio/tesla-frage-2.mp3"],
+      ["Wo gibt es schon Taxis ohne Fahrer?", "In einigen Städten in den USA und in China.", "in einigen Städten / in den USA und in China", "audio/tesla-frage-3.mp3"],
+      ["Warum wäre das in Guatemala schwierig?", "Es gibt viel Verkehr, viele Motorräder und tiefe Schlaglöcher.", "es / viel Verkehr, viele Motorräder und tiefe Schlaglöcher / geben", "audio/tesla-frage-4.mp3"]
+    ],
+    frei: ["Würdest du in ein Auto ohne Fahrer steigen? Warum (nicht)?", "Wie kommst du jeden Tag zur Schule?", "Was ist im Verkehr in Guatemala am gefährlichsten?"]
+  }
+},
+{
   id: "uno-guyana",
   datum: "2026-12-23",
   thema: "Eine Frau aus Guyana soll die UNO leiten",

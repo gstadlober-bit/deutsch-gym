@@ -27,6 +27,37 @@
    ===================================================================== */
 const NEWS = [
 {
+  id: "supermond",
+  datum: "2026-12-25",
+  thema: "Der Supermond an Weihnachten",
+  titel: "Der Supermond an Weihnachten",
+  quelle: "nachrichtenleicht.de (Deutschlandfunk), Dezember 2026",
+  einstieg: "Wann hast du über Guatemala zuletzt den Vollmond gesehen? Welche Geschichten über den Mond erzählt man in deiner Familie?",
+  text: [
+    "Hast du in den letzten Nächten zum Himmel geschaut? In der Nacht zum 24. Dezember war dort ein besonders heller **Vollmond** zu sehen, ein sogenannter Supermond.",
+    "Von einem Supermond spricht man, wenn zwei Dinge zusammenkommen: Die Sonne **beleuchtet** die ganze Seite des Mondes, die wir sehen, und gleichzeitig ist er der Erde sehr nah. Weil seine **Umlaufbahn** kein perfekter Kreis ist, ändert sich die **Entfernung** ständig. Manchmal sind es mehr als 400.000 Kilometer, diesmal waren es nur rund 357.000.",
+    "Ob der Mond wirklich größer ist als sonst, können wir mit bloßem Auge kaum **erkennen**. Auffällig ist vor allem sein helles Licht. Steht er aber tief am **Horizont**, direkt über Häusern oder Bäumen, **wirkt** er plötzlich riesig. Das ist eine optische **Täuschung**, die bei jedem Vollmond funktioniert.",
+    "Auch in Guatemala konnte man den Supermond sehen, wenn keine Wolken am Himmel waren. Hier hat der Blick zum Mond eine lange Geschichte: Schon die Maya beobachteten ihn genau und berechneten, wann er wieder voll sein würde. Dafür brauchten sie weder ein Teleskop noch einen Computer, sondern vor allem viel Geduld."
+  ],
+  wortschatz: [["der Vollmond, -e", "la luna llena"], ["die Täuschung, -en", "la ilusión, el engaño"], ["die Umlaufbahn, -en", "la órbita"], ["beleuchten", "iluminar"], ["die Entfernung, -en", "la distancia"], ["erkennen", "reconocer, distinguir"], ["der Horizont, -e", "el horizonte"], ["wirken", "parecer, verse"]],
+  uebungen: [
+    { titel: "Textverständnis: Ergänze. Zwei Wörter passen nicht.", extra: ["kleiner", "Sterne"], s: [
+      "Bei Vollmond beleuchtet die [Sonne] die ganze Seite, die wir sehen.",
+      "Die Umlaufbahn des Mondes ist kein perfekter [Kreis].",
+      "Ein Supermond ist der Erde besonders [nah].",
+      "Er fällt vor allem durch sein helles [Licht] auf.",
+      "Am Horizont sieht der Mond [größer] aus als hoch am Himmel.",
+      "Schon die Maya haben den Mond genau [beobachtet]."] },
+    { titel: "Wortschatz: Ergänze die neuen Sätze. Zwei Wörter passen nicht.", extra: ["Vollmond", "Umlaufbahn"], s: [
+      "Die [Entfernung] zwischen den zwei Städten beträgt 40 Kilometer.",
+      "An Weihnachten [beleuchten] viele Kerzen den Raum.",
+      "Mit der Maske konnte ich dich nicht [erkennen].",
+      "Abends verschwindet die Sonne hinter dem [Horizont].",
+      "Der Zaubertrick war nur eine geschickte [Täuschung].",
+      "Du [wirkst] heute sehr müde. Hast du schlecht geschlafen?"] }
+  ]
+},
+{
   id: "tesla",
   datum: "2026-12-24",
   thema: "Tesla-Autos fahren fast allein",

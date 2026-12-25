@@ -33,6 +33,8 @@ p{margin:0}
 .nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px}
 .logo{font:800 20px/1 Archivo,sans-serif;text-decoration:none;display:flex;align-items:center;gap:10px;margin-right:auto}
 .logo img{display:block;height:38px;width:auto}
+.logobox{display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+.byname{font:600 11px/1.1 "Source Sans 3",system-ui,sans-serif;color:#fff;opacity:.85;letter-spacing:.01em}
 .nav nav{display:flex;flex-wrap:wrap;gap:2px 4px}
 .nav nav a{text-decoration:none;padding:10px 10px;border-radius:6px;font-weight:600;font-size:16px}
 .nav nav a:hover,.nav nav a:focus-visible{background:var(--red2);outline:none}
@@ -145,7 +147,7 @@ html[lang=de] .ans p[lang=de]{order:-1}
 </head>
 <body>
 <header class="nav"><div class="wrap">
-  <a class="logo" href="#start"><img src="img/logo-flip-aleman-weiss.svg" alt="flip alemán" width="132" height="38"></a>
+  <a class="logo" href="#start"><span class="logobox"><img src="img/logo-flip-aleman-weiss.svg" alt="flip alemán" width="132" height="38"><small class="byname">Gerold Stadlober</small></span></a>
   <nav aria-label="Hauptnavigation">
     <a href="#learningview">LearningView</a><a href="#lernweg" data-es="Ruta">Lernweg</a><a href="#materialien" data-es="Materiales">Materialien</a><a href="#apps">Apps</a><a href="#ueber" data-es="Sobre mí">Über mich</a><a href="#faq">FAQ</a><a href="#kontakt" data-es="Contacto">Kontakt</a>
   </nav>

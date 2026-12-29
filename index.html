@@ -295,6 +295,7 @@ function build(){
 function render(){
   const q=$("#q").value.trim().toLowerCase(),tx=T[L];
   const f=items.filter(([l,t,n,d,x])=>(!lv||[].concat(l).includes(lv))&&(ty==="Alle"||t===ty)&&(!q||(n+" "+d.join(" ")).toLowerCase().includes(q)));
+  if(ty==="Alle"&&f.length){/* Lernbereiche abwechselnd zeigen, Reihenfolge innerhalb eines Bereichs bleibt */const g={};f.forEach(i=>(g[i[1]]=g[i[1]]||[]).push(i));const k=Object.keys(g);f.length=0;for(let r=0;k.some(t=>g[t][r]);r++)k.forEach(t=>{if(g[t][r])f.push(g[t][r]);});}
   $("#list").innerHTML=f.map(([l,t,n,d,x])=>`<article class="card"><div class="meta"><span class="tag lv">${[].concat(l).join(" · ")}</span><span class="tag">${L==="es"?types[t]:t}</span></div><h3 lang="de">${esc(n)}</h3><p>${esc(X(d))}</p>${Array.isArray(x)?`<div class="links">${x.map(([a,b,u])=>`<a href="${u}" target="_blank" rel="noopener">${L==="es"?b:a} →</a>`).join("")}</div>`:`<a href="${x||"#materialien"}">${tx.open}</a>`}</article>`).join("");
   shown=f.length;limit();
   $("#count").textContent=(f.length?f.length+(f.length===1?tx.one:tx.many):tx.none)+(lv?tx.forLv+lv:tx.all)+(f.length?"":tx.hint);

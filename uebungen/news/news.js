@@ -27,6 +27,37 @@
    ===================================================================== */
 const NEWS = [
 {
+  id: "serbien-wahl",
+  datum: "2026-12-28",
+  thema: "Studentenbewegung gewinnt Wahl in Serbien",
+  titel: "Studentenbewegung gewinnt Wahl in Serbien",
+  quelle: "nachrichtenleicht.de (Deutschlandfunk), Dezember 2026",
+  einstieg: "Ab welchem Alter darf man in Guatemala wählen? Wie können junge Menschen in ihrem Land etwas verändern?",
+  text: [
+    "Ein Professor für Chemie wird Präsident: In Serbien hat Radomir Saicic die **Wahl** mit fast 85 Prozent der **Stimmen** gewonnen. Das Besondere daran ist, dass der 65-Jährige vorher nie in der Politik gearbeitet hat.",
+    "Saicic war der Kandidat der Studentenbewegung, die es erst seit zwei Jahren gibt. Damals gingen viele Menschen auf die Straße, weil sie der alten **Regierung** **Korruption** vorwarfen. Aus den Protesten wurde eine politische **Bewegung**, und im Oktober gewann sie sogar die Parlamentswahl. Eine neue Regierung gibt es allerdings noch nicht.",
+    "Nicht alle haben bei der Präsidentenwahl mitgemacht. Die Partei des bisherigen Präsidenten Aleksandar Vucic hat sie **boykottiert**, also keinen eigenen Kandidaten geschickt. Die beiden anderen Bewerber bekamen zusammen nur rund 13 Prozent.",
+    "Nun warten große Aufgaben auf den Wahlsieger. Serbien möchte **Mitglied** der Europäischen Union werden. Dafür verlangt die EU jedoch, dass sich alle an die **Gesetze** halten, auch der Staat selbst. Ob das gelingt, ist noch offen. Klar ist aber: Was als Protest auf der Straße begann, hat die Politik des Landes verändert."
+  ],
+  wortschatz: [["die Wahl, -en", "la elección"], ["die Bewegung, -en", "el movimiento"], ["die Stimme, -n", "el voto"], ["das Mitglied, -er", "el miembro"], ["die Regierung, -en", "el gobierno"], ["das Gesetz, -e", "la ley"], ["die Korruption (kein Pl.)", "la corrupción"], ["boykottieren", "boicotear"]],
+  uebungen: [
+    { titel: "Textverständnis: Ergänze. Zwei Wörter passen nicht.", extra: ["Physik", "September"], s: [
+      "Radomir Saicic ist Professor für [Chemie].",
+      "Vor der Wahl hat er nie in der [Politik] gearbeitet.",
+      "Die Studentenbewegung ist aus [Protesten] entstanden.",
+      "Die Parlamentswahl hat sie schon im [Oktober] gewonnen.",
+      "Die Partei von Vucic hat keinen [Kandidaten] geschickt.",
+      "Serbien möchte in die EU [aufgenommen] werden."] },
+    { titel: "Wortschatz: Ergänze die neuen Sätze. Zwei Wörter passen nicht.", extra: ["Regierung", "Bewegung"], s: [
+      "Bei der [Wahl] zur Klassensprecherin hat Sofía gewonnen.",
+      "Luis bekam nur eine [Stimme], nämlich seine eigene.",
+      "Seit März bin ich [Mitglied] in einem Sportverein.",
+      "Ein neues [Gesetz] verbietet Handys im Unterricht.",
+      "Die Fans [boykottieren] das Konzert, weil es zu teuer ist.",
+      "Wenn Politiker heimlich Geld annehmen, ist das [Korruption]."] }
+  ]
+},
+{
   id: "harry-potter",
   datum: "2026-12-27",
   thema: "Streit um die neue Harry-Potter-Serie",

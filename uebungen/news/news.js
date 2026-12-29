@@ -27,6 +27,89 @@
    ===================================================================== */
 const NEWS = [
 {
+  id: "harry-potter",
+  datum: "2026-12-27",
+  thema: "Streit um die neue Harry-Potter-Serie",
+  titel: "Streit um die neue Harry-Potter-Serie",
+  quelle: "nachrichtenleicht.de (Deutschlandfunk), Dezember 2026",
+  einstieg: "Welche Serien sind bei Jugendlichen in Guatemala gerade beliebt? Kennst du ein Buch, das verfilmt wurde? Was war im Film anders?",
+  text: [
+    "An Weihnachten war es so weit: Die ersten zwei **Folgen** der neuen Harry-Potter-Serie sind erschienen. Jedes der sieben Bücher soll eine eigene **Staffel** bekommen. Doch im Internet diskutieren die Fans nicht nur über Zauberei.",
+    "Der Grund dafür ist eine **Rolle**: Der Schauspieler Paapa Essiedu spielt den strengen Lehrer Severus Snape. In den alten Filmen wurde Snape von einem weißen Schauspieler dargestellt, Essiedu dagegen ist schwarz. Einige Fans schrieben deshalb, dass sie ihn in dieser Rolle nicht sehen wollen.",
+    "Nun hat sich die Autorin J. K. Rowling gemeldet, die alle diese Figuren erfunden hat. Sie **verteidigt** den Schauspieler und nennt die Kritik rassistisch. Essiedu habe Snape sehr gut gespielt, und seine **Hautfarbe** sei egal.",
+    "Der Streit zeigt, wie schwierig es ist, ein bekanntes Buch zu **verfilmen**. Wer eine Geschichte liebt, hat oft ein genaues Bild im Kopf. Natürlich darf man eine Serie kritisieren, zum Beispiel weil man sie langweilig findet. Wenn man aber jemanden nur wegen seiner Hautfarbe **ablehnt**, ist das keine Filmkritik, sondern **Rassismus**."
+  ],
+  wortschatz: [["die Folge, -n", "el episodio"], ["die Staffel, -n", "la temporada"], ["die Rolle, -n", "el papel (en una película)"], ["die Hautfarbe, -n", "el color de piel"], ["der Rassismus (kein Pl.)", "el racismo"], ["verteidigen", "defender"], ["verfilmen", "llevar a la pantalla"], ["ablehnen", "rechazar"]],
+  uebungen: [
+    { titel: "Textverständnis: Ergänze. Zwei Wörter passen nicht.", extra: ["Schüler", "gelesen"], s: [
+      "An Weihnachten sind die ersten zwei [Folgen] der Serie erschienen.",
+      "Für jedes Buch soll es eine eigene [Staffel] geben.",
+      "Paapa Essiedu spielt den strengen [Lehrer] Severus Snape.",
+      "In den alten Filmen hat ein [weißer] Schauspieler Snape gespielt.",
+      "J. K. Rowling hat die Figur Snape [erfunden].",
+      "Sie findet die Kritik an Essiedu [rassistisch]."] },
+    { titel: "Wortschatz: Ergänze die neuen Sätze. Zwei Wörter passen nicht.", extra: ["Hautfarbe", "erfinden"], s: [
+      "Meine Lieblingsserie hat schon fünf [Staffeln] mit je zehn Folgen.",
+      "Im Schultheater spielt Ana die [Rolle] der Königin.",
+      "Der Roman war so erfolgreich, dass man ihn bald [verfilmen] will.",
+      "Wenn andere über deine Freundin lachen, solltest du sie [verteidigen].",
+      "Luis muss die Einladung leider [ablehnen], weil er krank ist.",
+      "Gegen [Rassismus] in der Schule müssen wir alle etwas tun."] }
+  ],
+  hoeren: {
+    audio: "audio/harry-potter-hoertext.mp3",
+    fragenAudio: "audio/harry-potter-fragen.mp3",
+    transkript: [
+      "Hallo und herzlich willkommen!",
+      "Heute geht es um Harry Potter. Kennst du die Bücher oder die Filme? Viele Jugendliche in Guatemala kennen die Geschichte von dem jungen Zauberer.",
+      "Jetzt gibt es eine neue Serie. An Weihnachten sind die ersten zwei Folgen erschienen. Es gibt sieben Bücher. Für jedes Buch soll es eine eigene Staffel geben. Die Serie dauert also viele Jahre.",
+      "Aber es gibt einen Streit. Es geht um den Lehrer Severus Snape. In der neuen Serie spielt ihn Paapa Essiedu. Er ist ein schwarzer Schauspieler. In den alten Filmen war Snape weiß. Einige Fans haben im Internet geschrieben: Wir wollen ihn in dieser Rolle nicht sehen.",
+      "Dann hat die Autorin J. K. Rowling etwas gesagt. Sie hat die Geschichte geschrieben. Sie verteidigt den Schauspieler. Sie sagt: Er spielt Snape sehr gut. Seine Hautfarbe ist egal. Diese Kritik ist rassistisch.",
+      "Man darf eine Serie natürlich kritisieren. Vielleicht findet man sie langweilig. Das ist in Ordnung. Aber man darf einen Menschen nicht wegen seiner Hautfarbe ablehnen. Das ist Rassismus.",
+      "Und du? Muss eine Figur im Film genauso aussehen wie im Buch?",
+      "Das war's für heute. Danke fürs Zuhören und bis zum nächsten Mal!"
+    ],
+    fragen: [
+      ["Wann sind die ersten zwei Folgen erschienen?", "Sie sind an Weihnachten erschienen.", "sie / an Weihnachten / erscheinen (Perfekt)", "audio/harry-potter-frage-1.mp3"],
+      ["Wie viele Staffeln soll die Serie bekommen?", "Sie soll sieben Staffeln bekommen.", "sie / sieben Staffeln / bekommen sollen", "audio/harry-potter-frage-2.mp3"],
+      ["Wer spielt Severus Snape in der neuen Serie?", "Paapa Essiedu spielt Severus Snape.", "Paapa Essiedu / Severus Snape / spielen", "audio/harry-potter-frage-3.mp3"],
+      ["Was sagt J. K. Rowling über die Kritik?", "Sie sagt, die Kritik ist rassistisch.", "sie / sagen // die Kritik / rassistisch sein", "audio/harry-potter-frage-4.mp3"]
+    ],
+    frei: ["Kennst du Harry Potter? Was gefällt dir (nicht)?", "Welche Serie schaust du gerade gern?", "Muss eine Figur im Film genauso aussehen wie im Buch? Warum (nicht)?"]
+  }
+},
+{
+  id: "supermond",
+  datum: "2026-12-25",
+  thema: "Der Supermond an Weihnachten",
+  titel: "Der Supermond an Weihnachten",
+  quelle: "nachrichtenleicht.de (Deutschlandfunk), Dezember 2026",
+  einstieg: "Wann hast du über Guatemala zuletzt den Vollmond gesehen? Welche Geschichten über den Mond erzählt man in deiner Familie?",
+  text: [
+    "Hast du in den letzten Nächten zum Himmel geschaut? In der Nacht zum 24. Dezember war dort ein besonders heller **Vollmond** zu sehen, ein sogenannter Supermond.",
+    "Von einem Supermond spricht man, wenn zwei Dinge zusammenkommen: Die Sonne **beleuchtet** die ganze Seite des Mondes, die wir sehen, und gleichzeitig ist er der Erde sehr nah. Weil seine **Umlaufbahn** kein perfekter Kreis ist, ändert sich die **Entfernung** ständig. Manchmal sind es mehr als 400.000 Kilometer, diesmal waren es nur rund 357.000.",
+    "Ob der Mond wirklich größer ist als sonst, können wir mit bloßem Auge kaum **erkennen**. Auffällig ist vor allem sein helles Licht. Steht er aber tief am **Horizont**, direkt über Häusern oder Bäumen, **wirkt** er plötzlich riesig. Das ist eine optische **Täuschung**, die bei jedem Vollmond funktioniert.",
+    "Auch in Guatemala konnte man den Supermond sehen, wenn keine Wolken am Himmel waren. Hier hat der Blick zum Mond eine lange Geschichte: Schon die Maya beobachteten ihn genau und berechneten, wann er wieder voll sein würde. Dafür brauchten sie weder ein Teleskop noch einen Computer, sondern vor allem viel Geduld."
+  ],
+  wortschatz: [["der Vollmond, -e", "la luna llena"], ["die Täuschung, -en", "la ilusión, el engaño"], ["die Umlaufbahn, -en", "la órbita"], ["beleuchten", "iluminar"], ["die Entfernung, -en", "la distancia"], ["erkennen", "reconocer, distinguir"], ["der Horizont, -e", "el horizonte"], ["wirken", "parecer, verse"]],
+  uebungen: [
+    { titel: "Textverständnis: Ergänze. Zwei Wörter passen nicht.", extra: ["kleiner", "Sterne"], s: [
+      "Bei Vollmond beleuchtet die [Sonne] die ganze Seite, die wir sehen.",
+      "Die Umlaufbahn des Mondes ist kein perfekter [Kreis].",
+      "Ein Supermond ist der Erde besonders [nah].",
+      "Er fällt vor allem durch sein helles [Licht] auf.",
+      "Am Horizont sieht der Mond [größer] aus als hoch am Himmel.",
+      "Schon die Maya haben den Mond genau [beobachtet]."] },
+    { titel: "Wortschatz: Ergänze die neuen Sätze. Zwei Wörter passen nicht.", extra: ["Vollmond", "Umlaufbahn"], s: [
+      "Die [Entfernung] zwischen den zwei Städten beträgt 40 Kilometer.",
+      "An Weihnachten [beleuchten] viele Kerzen den Raum.",
+      "Mit der Maske konnte ich dich nicht [erkennen].",
+      "Abends verschwindet die Sonne hinter dem [Horizont].",
+      "Der Zaubertrick war nur eine geschickte [Täuschung].",
+      "Du [wirkst] heute sehr müde. Hast du schlecht geschlafen?"] }
+  ]
+},
+{
   id: "tesla",
   datum: "2026-12-24",
   thema: "Tesla-Autos fahren fast allein",

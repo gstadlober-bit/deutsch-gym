@@ -86,6 +86,28 @@ tr.ok td{background:var(--okbg)} tr.bad td{background:var(--badbg)}
 .kre div{border:2px dashed var(--line);border-radius:10px;padding:12px 14px}
 .kre b{font-family:Archivo,sans-serif;display:block;margin-bottom:4px}
 textarea{width:100%;font:inherit;min-height:90px;padding:8px 10px;border:2px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);margin-top:8px}
+.tl{list-style:none;padding:0 0 0 14px;margin:8px 0 0;border-left:4px solid var(--red)}
+.tl li{position:relative;margin:10px 0;padding-left:14px}.tl li::before{content:"";position:absolute;left:-23px;top:8px;width:14px;height:14px;border-radius:50%;background:var(--red)}
+.tl b{font-family:Archivo,sans-serif;display:inline-block;min-width:3.2em}
+input.num,input.frei{font:inherit;font-weight:700;width:4.5em;min-height:38px;padding:2px 8px;border:2px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+input.frei{width:12em;font-weight:400;margin:0 4px}
+input.num.ok{background:var(--okbg);border-color:#1f9d55}input.num.bad{background:var(--badbg);border-color:#c8102e}
+.sb{border:1px solid var(--line);border-radius:10px;padding:10px;margin-top:10px}
+.sb.ok{background:var(--okbg)}.sb.bad{background:var(--badbg)}
+.sb-out{min-height:46px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;border-bottom:2px dashed var(--line);padding-bottom:8px;margin-bottom:8px}
+.sb-out .ph{color:var(--mute);font-style:italic}
+.sb-in{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font:600 17px "Source Sans 3",sans-serif;min-height:40px;padding:0 12px;border:1.5px solid var(--line);border-radius:16px;background:var(--bg);color:var(--ink);cursor:pointer}
+.chip.first{font-weight:800;border-color:var(--ink)}
+.chip:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.fill.fix-v{background:#8a8490}
+.bars output{font-weight:700;padding-left:8px}
+.poem{margin:10px 0 0;padding:12px 16px;border-left:6px solid var(--sun);background:var(--soft);border-radius:6px;font-size:19px;line-height:1.7}
+.felder p{margin:10px 0}
+.sk{display:flex;gap:16px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:16px;max-width:560px}
+.sk img{width:130px;height:auto;border-radius:8px}
+.sk ul{margin:6px 0;padding-left:18px}
+.wb img[src$=".svg"]{padding:10px}
 </style>
 </head>
 <body>
@@ -129,18 +151,27 @@ function familie() {
 
 function uebung(u, k) {
   const head = `<h3>${k + 1}. ${esc(u.titel[0])} <span class="es">${esc(u.titel[1])}</span></h3>`;
-  if (u.typ === "rf") return `<section class="q" data-typ="rf">${head}
-    <table class="rf"><thead><tr><th></th><th class="c">richtig</th><th class="c">falsch</th></tr></thead><tbody>${u.items.map(([s, r], i) => `<tr data-a="${r ? "r" : "f"}"><td>${esc(s)}</td>
-      <td class="c"><input type="radio" name="rf${k}-${i}" value="r" aria-label="richtig"></td><td class="c"><input type="radio" name="rf${k}-${i}" value="f" aria-label="falsch"></td></tr>`).join("")}</tbody></table></section>`;
+  if (u.typ === "tabelle") return `<section class="q">${head}
+    <table class="rf"><thead><tr><th></th>${u.spalten.map(c => `<th class="c">${esc(c)}</th>`).join("")}</tr></thead><tbody>${u.items.map(([s, r], i) => `<tr data-a="${r}" data-al="${esc(u.spalten[r])}"><td>${esc(s)}</td>
+      ${u.spalten.map((c, j) => `<td class="c"><input type="radio" name="t${k}-${i}" value="${j}" aria-label="${esc(c)}"></td>`).join("")}</tr>`).join("")}</tbody></table></section>`;
   if (u.typ === "paare") { const opts = shuffle(u.paare.map(p => p[1]));
     return `<section class="q">${head}<ol class="s" type="a">${u.paare.map(([l, r]) => `<li>${esc(l)} ${sel(r, opts)}</li>`).join("")}</ol></section>`; }
+  if (u.typ === "ordnen") { const n = u.items.length, nums = Array.from({ length: n }, (_, i) => String(i + 1));
+    let mix = shuffle(u.items.map((t, i) => [t, i + 1])); if (mix.every((m, i) => m[1] === i + 1)) mix.reverse();
+    return `<section class="q">${head}<ul class="s" style="list-style:none;padding:0">${mix.map(([t, a]) => `<li>${sel(String(a), nums)} ${esc(t)}</li>`).join("")}</ul></section>`; }
+  if (u.typ === "zeitleiste") return `<section class="q">${head}<ul class="tl">${u.items.map(([j, t]) => `<li><b>${esc(j)}</b><span>${t.split(/(\[[^\]]+\])/).map(p => /^\[/.test(p) ? `<input class="num" type="text" inputmode="numeric" data-a="${esc(p.slice(1, -1))}" aria-label="Zahl">` : esc(p)).join("")}</span></li>`).join("")}</ul></section>`;
+  if (u.typ === "saetze") return `<section class="q">${head}${u.saetze.map((s, i) => { const w = s.split(" "); let mix = shuffle(w); if (mix.join(" ") === s) mix = mix.slice(1).concat(mix[0]);
+    return `<div class="sb" data-a="${esc(s)}"><div class="sb-out" aria-live="polite"><span class="ph">${i + 1}. Tippe die Wörter an. · Toca las palabras.</span></div><div class="sb-in">${mix.map(x => `<button type="button" class="chip${x === w[0] ? " first" : ""}">${esc(x)}</button>`).join("")}</div></div>`; }).join("")}</section>`;
   if (u.typ === "luecke") { const words = [...u.text.matchAll(/\[([^\]]+)\]/g)].map(m => m[1]); const opts = shuffle([...new Set(words.concat(u.extra || []))]);
     return `<section class="q">${head}<div class="bank" aria-label="Wörter">${opts.map(w => `<span>${esc(w)}</span>`).join("")}</div>
       <p class="txt">${u.text.split(/(\[[^\]]+\])/).map(p => /^\[/.test(p) ? sel(p.slice(1, -1), opts) : esc(p)).join("")}</p></section>`; }
   if (u.typ === "diagramm") return `<section class="q">${head}<p>${esc(u.text[0])}<br><span class="es">${esc(u.text[1])}</span></p>
-    <div class="bars">${u.zeilen.map((z, i) => `<label for="d${k}-${i}"><b>${esc(z)}</b></label><input id="d${k}-${i}" type="number" min="0" max="${u.max}" inputmode="numeric" data-max="${u.max}" placeholder="0–${u.max}"><div class="track"><div class="fill"></div></div>`).join("")}</div>
-    <p class="src">Ein Kästchen = 1 ${esc(u.einheit.replace(/n$/, ""))}. Was fällt dir auf? · <span class="es">¿Qué notas?</span></p></section>`;
-  if (u.typ === "kreativ") return `<section class="q">${head}<div class="kre">${u.optionen.map(([t, x]) => `<div><b>${esc(t)}</b>${esc(x)}</div>`).join("")}</div></section>`;
+    <div class="bars" style="--n:${u.max}">${u.zeilen.map(([z, v], i) => `<label for="d${k}-${i}"><b>${esc(z)}</b></label>${v == null ? `<input id="d${k}-${i}" type="number" min="0" max="${u.max}" inputmode="numeric" data-max="${u.max}" placeholder="0–${u.max}">` : `<output id="d${k}-${i}">${v}</output>`}<div class="track"><div class="fill${v == null ? "" : " fix-v"}" style="width:${v == null ? 0 : v / u.max * 100}%"></div></div>`).join("")}</div>
+    <p class="src">Ein Kästchen = 1 ${esc(u.einheit)}. Was fällt dir auf? · <span class="es">¿Qué notas?</span></p></section>`;
+  if (u.typ === "kreativ") return `<section class="q">${head}${u.text ? `<p>${esc(u.text[0])}<br><span class="es">${esc(u.text[1])}</span></p>` : ""}
+    ${u.optionen ? `<div class="kre">${u.optionen.map(([t, x]) => `<div><b>${esc(t)}</b>${esc(x)}</div>`).join("")}</div>` : ""}
+    ${u.gedicht ? `<blockquote class="poem">${u.gedicht.map(esc).join("<br>")}</blockquote>` : ""}
+    ${u.felder ? `<div class="felder">${u.felder.map(f => `<p>${f.split("___").map(esc).join(`<input type="text" class="frei" aria-label="Deine Antwort">`)}</p>`).join("")}</div>` : ""}</section>`;
   return "";
 }
 
@@ -156,7 +187,8 @@ function folge(f) {
   <ul class="dlg">${f.dialog.zeilen.map(([n, t]) => `<li class="who-${esc(n.split(" ")[0])}"><b>${esc(n)}:</b><span>${esc(t)}</span></li>`).join("")}</ul>
   ${h2("Wörter", "Palabras")}
   <table><thead><tr><th lang="de">Deutsch</th><th lang="es">Español</th></tr></thead><tbody>${f.woerter.map(([d, e]) => `<tr><td>${esc(d)}</td><td lang="es">${esc(e)}</td></tr>`).join("")}</tbody></table>
-  ${f.wortbild ? `<div class="wb"><img src="${esc(f.wortbild.src)}" alt="${esc(f.wortbild.alt)}" width="900" height="600" loading="lazy">${f.wortbild.labels.map(([t, x, y]) => `<span style="left:${x}%;top:${y}%">${esc(t)}</span>`).join("")}</div>` : ""}
+  ${f.wortbild ? `<div class="wb"><img src="${esc(f.wortbild.src)}" alt="${esc(f.wortbild.alt)}" loading="lazy">${f.wortbild.labels.map(([t, x, y]) => `<span style="left:${x}%;top:${y}%">${esc(t)}</span>`).join("")}</div>` : ""}
+  ${f.steckbrief ? `<div class="sk"><img src="${esc(f.steckbrief.bild)}" alt="${esc(f.steckbrief.alt)}" width="500" height="750" loading="lazy"><div><h3>${esc(f.titel.replace(/^Wer war (.+)\?$/, "$1"))}</h3><ul>${f.steckbrief.zeilen.map(z => `<li>${esc(z)}</li>`).join("")}</ul><p class="src">${esc(f.steckbrief.credit)}</p></div></div>` : ""}
   ${h2("Übungen", "Ejercicios")}
   ${f.uebungen.map(uebung).join("")}
   <div class="bar"><button class="btn" id="check" type="button">Prüfen · Comprobar</button><button class="btn sec" id="sol" type="button">Lösungen zeigen</button><button class="btn sec" id="reset" type="button">Neu starten</button><span class="score" id="result" aria-live="polite"></span></div>
@@ -166,24 +198,35 @@ function folge(f) {
     const max = +inp.dataset.max; let v = Math.max(0, Math.min(max, parseInt(inp.value, 10) || 0));
     inp.nextElementSibling.firstElementChild.style.width = (v / max * 100) + "%";
   }));
-  const sels = [...app.querySelectorAll("select")], rows = [...app.querySelectorAll("tr[data-a]")];
-  const clear = () => { sels.forEach(s => s.classList.remove("ok", "bad")); rows.forEach(r => r.classList.remove("ok", "bad")); app.querySelectorAll(".fix").forEach(x => x.remove()); };
+  app.querySelectorAll(".sb").forEach(sb => {
+    const out = sb.querySelector(".sb-out"), ph = out.querySelector(".ph");
+    sb.addEventListener("click", e => { const c = e.target.closest(".chip"); if (!c) return; sb.classList.remove("ok", "bad"); sb.querySelectorAll(".fix").forEach(x => x.remove());
+      if (c.parentElement === out) sb.querySelector(".sb-in").append(c); else out.append(c); ph.hidden = out.querySelectorAll(".chip").length > 0; });
+  });
+  const sels = [...app.querySelectorAll("select")], rows = [...app.querySelectorAll("tr[data-a]")], nums = [...app.querySelectorAll("input.num")], sbs = [...app.querySelectorAll(".sb")];
+  const sbVal = sb => [...sb.querySelectorAll(".sb-out .chip")].map(c => c.textContent).join(" ");
+  const fixAfter = (el, t) => { const x = document.createElement("span"); x.className = "fix"; x.textContent = "→ " + t; el.after(x); };
+  const clear = () => { [...sels, ...nums].forEach(s => s.classList.remove("ok", "bad")); [...rows, ...sbs].forEach(r => r.classList.remove("ok", "bad")); app.querySelectorAll(".fix").forEach(x => x.remove()); };
   const picked = r => (r.querySelector("input:checked") || {}).value;
-  sels.forEach(s => s.addEventListener("change", () => { s.classList.remove("ok", "bad"); const x = s.nextElementSibling; if (x && x.classList.contains("fix")) x.remove(); }));
+  [...sels, ...nums].forEach(s => s.addEventListener(s.tagName === "SELECT" ? "change" : "input", () => { s.classList.remove("ok", "bad"); const x = s.nextElementSibling; if (x && x.classList.contains("fix")) x.remove(); }));
   rows.forEach(r => r.addEventListener("change", () => { r.classList.remove("ok", "bad"); r.querySelectorAll(".fix").forEach(x => x.remove()); }));
   document.getElementById("check").onclick = () => {
-    clear(); let ok = 0, miss = 0; const total = sels.length + rows.length;
-    sels.forEach(s => { if (!s.value) { miss++; return; } if (s.value === s.dataset.a) { ok++; s.classList.add("ok"); } else s.classList.add("bad"); });
-    rows.forEach(r => { const v = picked(r); if (!v) { miss++; return; } if (v === r.dataset.a) { ok++; r.classList.add("ok"); } else r.classList.add("bad"); });
+    clear(); let ok = 0, miss = 0; const total = sels.length + rows.length + nums.length + sbs.length;
+    [...sels, ...nums].forEach(s => { const v = s.value.trim(); if (!v) { miss++; return; } if (v === s.dataset.a) { ok++; s.classList.add("ok"); } else s.classList.add("bad"); });
+    rows.forEach(r => { const v = picked(r); if (v == null) { miss++; return; } if (v === r.dataset.a) { ok++; r.classList.add("ok"); } else r.classList.add("bad"); });
+    sbs.forEach(sb => { const v = sbVal(sb); if (!v) { miss++; return; } if (v === sb.dataset.a) { ok++; sb.classList.add("ok"); } else sb.classList.add("bad"); });
     document.getElementById("result").textContent = ok + " von " + total + " richtig" + (ok === total ? " – super! · ¡Excelente!" : miss ? " · " + miss + " Aufgaben sind noch leer." : "");
   };
   document.getElementById("sol").onclick = () => {
     clear();
-    sels.forEach(s => { if (s.value !== s.dataset.a) { const x = document.createElement("span"); x.className = "fix"; x.textContent = "→ " + s.dataset.a; s.after(x); } });
-    rows.forEach(r => { if (picked(r) !== r.dataset.a) { const x = document.createElement("span"); x.className = "fix"; x.textContent = "→ " + (r.dataset.a === "r" ? "richtig" : "falsch"); r.cells[0].append(x); } });
+    [...sels, ...nums].forEach(s => { if (s.value.trim() !== s.dataset.a) fixAfter(s, s.dataset.a); });
+    rows.forEach(r => { if (picked(r) !== r.dataset.a) { const x = document.createElement("span"); x.className = "fix"; x.textContent = "→ " + r.dataset.al; r.cells[0].append(x); } });
+    sbs.forEach(sb => { if (sbVal(sb) !== sb.dataset.a) fixAfter(sb.querySelector(".sb-out"), sb.dataset.a); });
   };
   document.getElementById("reset").onclick = () => {
-    clear(); sels.forEach(s => s.value = ""); app.querySelectorAll("input").forEach(x => { x.checked = false; if (x.type === "number") { x.value = ""; x.dispatchEvent(new Event("input")); } });
+    clear(); sels.forEach(s => s.value = "");
+    app.querySelectorAll("input").forEach(x => { if (x.type === "radio") x.checked = false; else { x.value = ""; if (x.type === "number") x.dispatchEvent(new Event("input")); } });
+    sbs.forEach(sb => { const inn = sb.querySelector(".sb-in"); sb.querySelectorAll(".sb-out .chip").forEach(c => inn.append(c)); sb.querySelector(".ph").hidden = false; });
     document.getElementById("result").textContent = "";
   };
 }

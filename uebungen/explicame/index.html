@@ -108,6 +108,8 @@ input.num.ok{background:var(--okbg);border-color:#1f9d55}input.num.bad{backgroun
 .sk img{width:130px;height:auto;border-radius:8px}
 .sk ul{margin:6px 0;padding-left:18px}
 .wb img[src$=".svg"]{padding:10px}
+.rs th,.rs td{text-align:center;vertical-align:middle}
+input.num.wide{width:5.5em}
 </style>
 </head>
 <body>
@@ -160,6 +162,7 @@ function uebung(u, k) {
     let mix = shuffle(u.items.map((t, i) => [t, i + 1])); if (mix.every((m, i) => m[1] === i + 1)) mix.reverse();
     return `<section class="q">${head}<ul class="s" style="list-style:none;padding:0">${mix.map(([t, a]) => `<li>${sel(String(a), nums)} ${esc(t)}</li>`).join("")}</ul></section>`; }
   if (u.typ === "zeitleiste") return `<section class="q">${head}<ul class="tl">${u.items.map(([j, t]) => `<li><b>${esc(j)}</b><span>${t.split(/(\[[^\]]+\])/).map(p => /^\[/.test(p) ? `<input class="num" type="text" inputmode="numeric" data-a="${esc(p.slice(1, -1))}" aria-label="Zahl">` : esc(p)).join("")}</span></li>`).join("")}</ul></section>`;
+  if (u.typ === "raster") return `<section class="q">${head}<table class="rs"><tbody>${u.zeilen.map(z => `<tr>${z.map((c, j) => j === 0 ? `<th>${esc(c)}</th>` : `<td>${c.split(/(\[[^\]]+\])/).map(p => /^\[/.test(p) ? `<input class="num wide" type="text" inputmode="numeric" data-a="${esc(p.slice(1, -1))}" aria-label="Uhrzeit">` : esc(p)).join("")}</td>`).join("")}</tr>`).join("")}</tbody></table></section>`;
   if (u.typ === "saetze") return `<section class="q">${head}${u.saetze.map((s, i) => { const w = s.split(" "); let mix = shuffle(w); if (mix.join(" ") === s) mix = mix.slice(1).concat(mix[0]);
     return `<div class="sb" data-a="${esc(s)}"><div class="sb-out" aria-live="polite"><span class="ph">${i + 1}. Tippe die Wörter an. · Toca las palabras.</span></div><div class="sb-in">${mix.map(x => `<button type="button" class="chip${x === w[0] ? " first" : ""}">${esc(x)}</button>`).join("")}</div></div>`; }).join("")}</section>`;
   if (u.typ === "luecke") { const words = [...u.text.matchAll(/\[([^\]]+)\]/g)].map(m => m[1]); const opts = shuffle([...new Set(words.concat(u.extra || []))]);
@@ -207,19 +210,21 @@ function folge(f) {
   const sbVal = sb => [...sb.querySelectorAll(".sb-out .chip")].map(c => c.textContent).join(" ");
   const fixAfter = (el, t) => { const x = document.createElement("span"); x.className = "fix"; x.textContent = "→ " + t; el.after(x); };
   const clear = () => { [...sels, ...nums].forEach(s => s.classList.remove("ok", "bad")); [...rows, ...sbs].forEach(r => r.classList.remove("ok", "bad")); app.querySelectorAll(".fix").forEach(x => x.remove()); };
+  const norm = v => v.trim().toLowerCase().replace(/\s|uhr/g, "").replace(/[.,]/g, ":").replace(/:00$/, "").replace(/^0(\d)/, "$1");
+  const same = (s, v) => s.tagName === "SELECT" ? v === s.dataset.a : norm(v) === norm(s.dataset.a);
   const picked = r => (r.querySelector("input:checked") || {}).value;
   [...sels, ...nums].forEach(s => s.addEventListener(s.tagName === "SELECT" ? "change" : "input", () => { s.classList.remove("ok", "bad"); const x = s.nextElementSibling; if (x && x.classList.contains("fix")) x.remove(); }));
   rows.forEach(r => r.addEventListener("change", () => { r.classList.remove("ok", "bad"); r.querySelectorAll(".fix").forEach(x => x.remove()); }));
   document.getElementById("check").onclick = () => {
     clear(); let ok = 0, miss = 0; const total = sels.length + rows.length + nums.length + sbs.length;
-    [...sels, ...nums].forEach(s => { const v = s.value.trim(); if (!v) { miss++; return; } if (v === s.dataset.a) { ok++; s.classList.add("ok"); } else s.classList.add("bad"); });
+    [...sels, ...nums].forEach(s => { const v = s.value.trim(); if (!v) { miss++; return; } if (same(s, v)) { ok++; s.classList.add("ok"); } else s.classList.add("bad"); });
     rows.forEach(r => { const v = picked(r); if (v == null) { miss++; return; } if (v === r.dataset.a) { ok++; r.classList.add("ok"); } else r.classList.add("bad"); });
     sbs.forEach(sb => { const v = sbVal(sb); if (!v) { miss++; return; } if (v === sb.dataset.a) { ok++; sb.classList.add("ok"); } else sb.classList.add("bad"); });
     document.getElementById("result").textContent = ok + " von " + total + " richtig" + (ok === total ? " – super! · ¡Excelente!" : miss ? " · " + miss + " Aufgaben sind noch leer." : "");
   };
   document.getElementById("sol").onclick = () => {
     clear();
-    [...sels, ...nums].forEach(s => { if (s.value.trim() !== s.dataset.a) fixAfter(s, s.dataset.a); });
+    [...sels, ...nums].forEach(s => { if (!same(s, s.value.trim())) fixAfter(s, s.dataset.a); });
     rows.forEach(r => { if (picked(r) !== r.dataset.a) { const x = document.createElement("span"); x.className = "fix"; x.textContent = "→ " + r.dataset.al; r.cells[0].append(x); } });
     sbs.forEach(sb => { if (sbVal(sb) !== sb.dataset.a) fixAfter(sb.querySelector(".sb-out"), sb.dataset.a); });
   };

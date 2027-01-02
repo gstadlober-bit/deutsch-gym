@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Explícame el mundo | flip alemán</title>
+<meta name="description" content="Explícame el mundo (A2): Familie Berger erklärt Kinderfragen in kleinen Dialogen, mit Wörtern und Übungen direkt im Browser.">
+<link href="../../fonts/fonts.css" rel="stylesheet">
+<link rel="icon" href="../../img/symbol-flip-aleman.svg" type="image/svg+xml">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141215);--ink:light-dark(#1b1a1d,#f3f0ee);--red:light-dark(#c8102e,#a50d26);--red2:light-dark(#9e0c24,#7d0a1d);--soft:light-dark(#f6f1ee,#1f1c20);--line:light-dark(#e4dcd8,#35303a);--mute:light-dark(#5b5560,#b8b0b6);--sun:#ffd23f;--okbg:light-dark(#e1f3e7,#16341f);--badbg:light-dark(#fbe4e2,#3d1a17)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,sans-serif}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;letter-spacing:-.02em;line-height:1.15;margin:0;text-wrap:balance}
+.nav{background:var(--red);color:#fff;padding:10px max(5vw,16px)}
+.nav .in{max-width:860px;margin:0 auto;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.nav a{color:#fff;font:700 16px Archivo,sans-serif;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.nav a.back{margin-right:auto}
+main{max-width:860px;margin:0 auto;padding:28px max(5vw,16px) 64px}
+h1{font-size:clamp(28px,5vw,40px);font-weight:800}
+h2{font-size:22px;margin:30px 0 8px}
+.lead{color:var(--mute);margin:8px 0 0}
+.es{color:var(--mute);font-weight:400;font-style:italic}
+.tag{display:inline-block;font:700 13px Archivo,sans-serif;padding:3px 9px;border-radius:12px;background:var(--soft);border:1px solid var(--line);margin-right:6px}
+.list{display:grid;gap:14px;margin-top:22px}
+.item{border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.item h3{font-size:20px;margin:6px 0 10px}
+.links{display:flex;flex-wrap:wrap;gap:8px}
+.btn{min-height:46px;padding:0 18px;border-radius:8px;border:2px solid var(--red);background:var(--red);color:#fff;font:700 16px Archivo,sans-serif;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn.sec{background:var(--bg);color:var(--red)}
+.btn.small{min-height:38px;padding:0 12px;font-size:15px}
+.btn:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.impuls{background:light-dark(#fff4c2,#3a3420);border-left:6px solid var(--sun);padding:10px 14px;border-radius:6px;margin:18px 0}
+.text p{margin:0 0 12px}
+.text strong{background:light-dark(#fff4c2,#3a3420);padding:0 2px;border-radius:3px}
+.src{color:var(--mute);font-size:14px;font-style:italic}
+table{border-collapse:collapse;width:100%;font-size:16px;margin-top:6px}
+th,td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+th{background:var(--soft);font-family:Archivo,sans-serif}
+.q{border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:14px}
+.q h3{font-size:18px;margin-bottom:8px}
+.bank{display:flex;flex-wrap:wrap;gap:6px;padding:10px;background:var(--soft);border-radius:10px;margin:6px 0 10px}
+.bank span{padding:2px 10px;border:1.5px solid var(--line);border-radius:14px;background:var(--bg);font-weight:600}
+ol.s{margin:0;padding-left:26px}
+ol.s li{margin:8px 0}
+select{font:inherit;font-weight:600;min-height:38px;padding:2px 6px;border:2px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);max-width:100%}
+select.ok{background:var(--okbg);border-color:#1f9d55}
+select.bad{background:var(--badbg);border-color:#c8102e}
+.fix{color:#1f9d55;font-weight:700;margin-left:6px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:22px}
+.score{font-weight:700}
+audio{width:100%;margin:8px 0}
+.steps{margin:6px 0 0;padding-left:22px}
+details{border:1px solid var(--line);border-radius:10px;padding:8px 14px;margin-top:12px}
+summary{cursor:pointer;font:700 16px Archivo,sans-serif;min-height:36px;display:flex;align-items:center}
+details .text{margin-top:8px}
+.fr{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-top:10px}
+.fr b{font-family:Archivo,sans-serif}
+.fr audio{height:40px}
+.ans{margin:8px 0 0;padding:8px 12px;background:var(--okbg);border-radius:8px}
+.parts{margin:6px 0 0;color:var(--mute);font-style:italic}
+.free li{margin:8px 0}
+.pager{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px;padding-top:18px;border-top:1px solid var(--line)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.hero{width:100%;height:auto;border-radius:12px;margin:16px 0 4px;display:block}
+.fam{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px;margin-top:20px}
+.fam figure{margin:0;border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center;background:var(--bg)}
+.fam img{width:120px;height:160px;object-fit:cover;border-radius:10px;background:#fff}
+.fam figcaption b{display:block;font-family:Archivo,sans-serif;font-size:18px;margin-top:6px}
+.dlg{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:8px}
+.dlg li{display:grid;grid-template-columns:7.5em 1fr;gap:10px;align-items:start;padding:8px 12px;border-radius:10px;background:var(--soft)}
+.dlg b{font-family:Archivo,sans-serif}
+.who-Mia b{color:#0f8a8a}.who-Mateo b{color:#1d4fa8}.who-Mama b{color:#5a3fa0}.who-Papa b{color:#b4441c}.who-Ben b{color:#5b5560}.who-Oma b{color:#a0285a}.who-Opa b{color:#3c6e2f}
+.wb{position:relative;max-width:560px;margin:14px auto 0}
+.wb img{width:100%;height:auto;display:block;border-radius:10px;background:#fff}
+.wb span{position:absolute;transform:translate(-50%,-50%);background:var(--sun);color:#1b1a1d;font:700 15px Archivo,sans-serif;padding:2px 9px;border-radius:12px;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.rf{width:100%}.rf td{vertical-align:middle}.rf td.c{text-align:center;width:6.5em}
+.rf input{width:22px;height:22px;accent-color:var(--red)}
+tr.ok td{background:var(--okbg)} tr.bad td{background:var(--badbg)}
+.txt{line-height:2.4}
+.bars{display:grid;grid-template-columns:auto 5em 1fr;gap:10px 12px;align-items:center;margin-top:12px}
+.bars input{font:inherit;font-weight:700;width:5em;min-height:40px;padding:2px 8px;border:2px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.track{height:30px;border:2px solid var(--ink);border-radius:4px;background:repeating-linear-gradient(90deg,transparent 0 calc(5% - 1px),var(--line) calc(5% - 1px) 5%)}
+.fill{height:100%;width:0;background:var(--red);transition:width .3s}
+.kre{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-top:8px}
+.kre div{border:2px dashed var(--line);border-radius:10px;padding:12px 14px}
+.kre b{font-family:Archivo,sans-serif;display:block;margin-bottom:4px}
+textarea{width:100%;font:inherit;min-height:90px;padding:8px 10px;border:2px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);margin-top:8px}
+</style>
+</head>
+<body>
+<header class="nav"><div class="in">
+  <a class="back" href="../../#materialien">← flip alemán</a>
+  <a href="./">Alle Folgen</a>
+</div></header>
+<main id="app"></main>
+<script src="folgen.js"></script>
+<script>
+{
+const app = document.getElementById("app");
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const SERIE = "Explícame el mundo";
+const h2 = (de, es) => `<h2>${esc(de)} <span class="es">· ${esc(es)}</span></h2>`;
+const sel = (a, opts) => `<select data-a="${esc(a)}" aria-label="Lücke"><option value="">…</option>${opts.map(w => `<option>${esc(w)}</option>`).join("")}</select>`;
+
+function overview() {
+  document.title = SERIE + " | flip alemán";
+  app.innerHTML = `<span class="tag">A2</span><span class="tag">Lesen · Lectura</span>
+  <h1 style="margin-top:12px">${SERIE}</h1>
+  <p class="lead"><b>Erklär mir die Welt!</b> Familie Berger aus Graz beantwortet Kinderfragen: Warum ist das so? Wer war das? Kleine Dialoge, neue Wörter und Übungen mit Auswertung.<br><span class="es">La familia Berger responde preguntas de niños en pequeños diálogos, con palabras nuevas y ejercicios.</span></p>
+  <div class="list">
+    <article class="item"><span class="tag">Start</span><h3>${esc(FAMILIE.titel)}</h3><p style="margin:0 0 10px">Lerne zuerst die Familie kennen. · <span class="es">Primero conoce a la familia.</span></p><div class="links"><a class="btn" href="#familie">👪 Familie Berger</a></div></article>
+    ${FOLGEN.map(f => `<article class="item"><span class="tag">Folge ${f.nr}</span><h3>${esc(f.titel)}</h3><div class="links"><a class="btn" href="#${f.id}">📖 Lesen und üben</a></div></article>`).join("")}
+  </div>`;
+}
+
+function familie() {
+  document.title = FAMILIE.titel + " – " + SERIE + " | flip alemán";
+  app.innerHTML = `<span class="tag">A2</span><span class="tag">${SERIE}</span>
+  <h1 style="margin-top:12px">${esc(FAMILIE.titel)}</h1>
+  <p class="lead" style="color:var(--ink)">${esc(FAMILIE.intro)}<br><span class="es">${esc(FAMILIE.introEs)}</span></p>
+  <div class="fam">${FAMILIE.personen.map(([n, a, t, b]) => `<figure><img src="img/figur-${b}.jpg" alt="${esc(n)}" width="120" height="160" loading="lazy"><figcaption><b>${esc(n)}, ${a}</b>${esc(t)}</figcaption></figure>`).join("")}</div>
+  ${h2(FAMILIE.frage[0], FAMILIE.frage[1])}
+  <label for="meinung" class="lead">${esc(FAMILIE.satz)}</label>
+  <textarea id="meinung" placeholder="${esc(FAMILIE.satz)}"></textarea>
+  <div class="pager"><a class="btn" href="#${FOLGEN[0].id}">Weiter: Folge 1 →</a><a class="btn sec" href="./">Alle Folgen</a></div>`;
+}
+
+function uebung(u, k) {
+  const head = `<h3>${k + 1}. ${esc(u.titel[0])} <span class="es">${esc(u.titel[1])}</span></h3>`;
+  if (u.typ === "rf") return `<section class="q" data-typ="rf">${head}
+    <table class="rf"><thead><tr><th></th><th class="c">richtig</th><th class="c">falsch</th></tr></thead><tbody>${u.items.map(([s, r], i) => `<tr data-a="${r ? "r" : "f"}"><td>${esc(s)}</td>
+      <td class="c"><input type="radio" name="rf${k}-${i}" value="r" aria-label="richtig"></td><td class="c"><input type="radio" name="rf${k}-${i}" value="f" aria-label="falsch"></td></tr>`).join("")}</tbody></table></section>`;
+  if (u.typ === "paare") { const opts = shuffle(u.paare.map(p => p[1]));
+    return `<section class="q">${head}<ol class="s" type="a">${u.paare.map(([l, r]) => `<li>${esc(l)} ${sel(r, opts)}</li>`).join("")}</ol></section>`; }
+  if (u.typ === "luecke") { const words = [...u.text.matchAll(/\[([^\]]+)\]/g)].map(m => m[1]); const opts = shuffle([...new Set(words.concat(u.extra || []))]);
+    return `<section class="q">${head}<div class="bank" aria-label="Wörter">${opts.map(w => `<span>${esc(w)}</span>`).join("")}</div>
+      <p class="txt">${u.text.split(/(\[[^\]]+\])/).map(p => /^\[/.test(p) ? sel(p.slice(1, -1), opts) : esc(p)).join("")}</p></section>`; }
+  if (u.typ === "diagramm") return `<section class="q">${head}<p>${esc(u.text[0])}<br><span class="es">${esc(u.text[1])}</span></p>
+    <div class="bars">${u.zeilen.map((z, i) => `<label for="d${k}-${i}"><b>${esc(z)}</b></label><input id="d${k}-${i}" type="number" min="0" max="${u.max}" inputmode="numeric" data-max="${u.max}" placeholder="0–${u.max}"><div class="track"><div class="fill"></div></div>`).join("")}</div>
+    <p class="src">Ein Kästchen = 1 ${esc(u.einheit.replace(/n$/, ""))}. Was fällt dir auf? · <span class="es">¿Qué notas?</span></p></section>`;
+  if (u.typ === "kreativ") return `<section class="q">${head}<div class="kre">${u.optionen.map(([t, x]) => `<div><b>${esc(t)}</b>${esc(x)}</div>`).join("")}</div></section>`;
+  return "";
+}
+
+function folge(f) {
+  document.title = f.titel + " – " + SERIE + " | flip alemán";
+  const i = FOLGEN.indexOf(f), prev = FOLGEN[i - 1], next = FOLGEN[i + 1];
+  app.innerHTML = `<span class="tag">A2</span><span class="tag">${SERIE}</span><span class="tag">Folge ${f.nr}</span>
+  <h1 style="margin-top:12px">${esc(f.titel)}</h1>
+  <img class="hero" src="${esc(f.bild)}" alt="${esc(f.bildAlt)}" width="1200" height="800">
+  <div class="impuls"><strong>Vor dem Lesen · Antes de leer:</strong> ${esc(f.vorDemLesen[0])} <span class="es">${esc(f.vorDemLesen[1])}</span></div>
+  ${h2("Dialog", "Diálogo")}
+  <p style="margin:0">${esc(f.dialog.auftrag[0])} <span class="es">${esc(f.dialog.auftrag[1])}</span></p>
+  <ul class="dlg">${f.dialog.zeilen.map(([n, t]) => `<li class="who-${esc(n.split(" ")[0])}"><b>${esc(n)}:</b><span>${esc(t)}</span></li>`).join("")}</ul>
+  ${h2("Wörter", "Palabras")}
+  <table><thead><tr><th lang="de">Deutsch</th><th lang="es">Español</th></tr></thead><tbody>${f.woerter.map(([d, e]) => `<tr><td>${esc(d)}</td><td lang="es">${esc(e)}</td></tr>`).join("")}</tbody></table>
+  ${f.wortbild ? `<div class="wb"><img src="${esc(f.wortbild.src)}" alt="${esc(f.wortbild.alt)}" width="900" height="600" loading="lazy">${f.wortbild.labels.map(([t, x, y]) => `<span style="left:${x}%;top:${y}%">${esc(t)}</span>`).join("")}</div>` : ""}
+  ${h2("Übungen", "Ejercicios")}
+  ${f.uebungen.map(uebung).join("")}
+  <div class="bar"><button class="btn" id="check" type="button">Prüfen · Comprobar</button><button class="btn sec" id="sol" type="button">Lösungen zeigen</button><button class="btn sec" id="reset" type="button">Neu starten</button><span class="score" id="result" aria-live="polite"></span></div>
+  <div class="pager">${prev ? `<a class="btn sec" href="#${prev.id}">← Folge ${prev.nr}</a>` : `<a class="btn sec" href="#familie">← Familie Berger</a>`}${next ? `<a class="btn" href="#${next.id}">Folge ${next.nr} →</a>` : ""}<a class="btn sec" href="./">Alle Folgen</a></div>`;
+
+  app.querySelectorAll(".bars input").forEach(inp => inp.addEventListener("input", () => {
+    const max = +inp.dataset.max; let v = Math.max(0, Math.min(max, parseInt(inp.value, 10) || 0));
+    inp.nextElementSibling.firstElementChild.style.width = (v / max * 100) + "%";
+  }));
+  const sels = [...app.querySelectorAll("select")], rows = [...app.querySelectorAll("tr[data-a]")];
+  const clear = () => { sels.forEach(s => s.classList.remove("ok", "bad")); rows.forEach(r => r.classList.remove("ok", "bad")); app.querySelectorAll(".fix").forEach(x => x.remove()); };
+  const picked = r => (r.querySelector("input:checked") || {}).value;
+  sels.forEach(s => s.addEventListener("change", () => { s.classList.remove("ok", "bad"); const x = s.nextElementSibling; if (x && x.classList.contains("fix")) x.remove(); }));
+  rows.forEach(r => r.addEventListener("change", () => { r.classList.remove("ok", "bad"); r.querySelectorAll(".fix").forEach(x => x.remove()); }));
+  document.getElementById("check").onclick = () => {
+    clear(); let ok = 0, miss = 0; const total = sels.length + rows.length;
+    sels.forEach(s => { if (!s.value) { miss++; return; } if (s.value === s.dataset.a) { ok++; s.classList.add("ok"); } else s.classList.add("bad"); });
+    rows.forEach(r => { const v = picked(r); if (!v) { miss++; return; } if (v === r.dataset.a) { ok++; r.classList.add("ok"); } else r.classList.add("bad"); });
+    document.getElementById("result").textContent = ok + " von " + total + " richtig" + (ok === total ? " – super! · ¡Excelente!" : miss ? " · " + miss + " Aufgaben sind noch leer." : "");
+  };
+  document.getElementById("sol").onclick = () => {
+    clear();
+    sels.forEach(s => { if (s.value !== s.dataset.a) { const x = document.createElement("span"); x.className = "fix"; x.textContent = "→ " + s.dataset.a; s.after(x); } });
+    rows.forEach(r => { if (picked(r) !== r.dataset.a) { const x = document.createElement("span"); x.className = "fix"; x.textContent = "→ " + (r.dataset.a === "r" ? "richtig" : "falsch"); r.cells[0].append(x); } });
+  };
+  document.getElementById("reset").onclick = () => {
+    clear(); sels.forEach(s => s.value = ""); app.querySelectorAll("input").forEach(x => { x.checked = false; if (x.type === "number") { x.value = ""; x.dispatchEvent(new Event("input")); } });
+    document.getElementById("result").textContent = "";
+  };
+}
+
+function route() {
+  const id = location.hash.slice(1), f = FOLGEN.find(x => x.id === id);
+  if (f) folge(f); else if (id === "familie") familie(); else overview();
+  window.scrollTo(0, 0);
+}
+window.addEventListener("hashchange", route);
+route();
+}
+</script>
+<script data-goatcounter="https://gstadlober.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

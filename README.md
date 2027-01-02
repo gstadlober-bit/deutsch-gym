@@ -9,6 +9,7 @@ Landing Page mit Lernmaterialien und Apps für Schülerinnen und Schüler, die D
 - `perfekt/`: Perfekt-Trainer, unregelmäßige Verben im Perfekt und Präteritum mit Merkwörtern und Abzeichen
 - `uebungen/`: Online-Übungen (Übungspakete A1 bis C1, Kleidung und Accessoires, Persönliches, Lied der Woche)
 - `uebungen/news/`: Nachrichten zum Lesen (B1/B2, Lückenübungen mit Auswertung) und Hören (A2/B1, Hörtext und Sprechübungen). Neue Nachrichten oben in `news.js` einfügen, Audios in `audio/`
+- `uebungen/explicame/`: Serie „Explícame el mundo“ (A2, 5./6. Primaria): Familie Berger und Folgen mit Dialog, Wörtern und Übungen. Neue Folgen unten in `folgen.js` anhängen, Bilder in `img/`.
 - `fonts/`: lokal gehostete Schriften (keine Verbindung zu Google Fonts)
 
 Veröffentlicht über GitHub Pages.

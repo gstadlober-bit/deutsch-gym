@@ -14,6 +14,7 @@
        "tabelle"   Ankreuzen: spalten [a, b], items [[Satz, Index der richtigen Spalte]]
        "ordnen"    Reihenfolge: items in richtiger Reihenfolge (werden gemischt)
        "zeitleiste" items [[Jahr, Text mit [Zahl]]]
+       "raster"    Tabelle zum Ausfüllen: zeilen [[Kopf, Zelle, ...]], Zellen mit [Lösung] werden Eingabefelder
        "saetze"    Sätze bauen: saetze ["Satz in richtiger Reihenfolge."], erstes Wort fett
        "paare"     Was passt zusammen: paare [[links, rechts]]
        "luecke"    Lückentext: text mit [Lösung], extra = Ablenkwörter
@@ -174,6 +175,47 @@ const FOLGEN = [
     { typ: "kreativ", titel: ["Dein Selfie mit dem Stift!", "Pinta tu autorretrato."],
       text: ["Schau in den Spiegel und mal dein Gesicht ins Heft. Mal auch ein Tier und drei Dinge, die du magst. Dann schreib:", "Mírate en el espejo y pinta tu cara en el cuaderno, con un animal y tres cosas que te gustan. Después escribe:"],
       felder: ["Mein Bild heißt: ___", "Meine Haare sind ___.", "Mein Tier ist ___.", "Ich mag ___ und ___."] }
+  ]
+},
+{
+  id: "neujahr-daenemark",
+  nr: 4,
+  titel: "Wie feiert man Neujahr in Dänemark?",
+  bild: "img/folge-4-neujahr-daenemark.jpg",
+  bildAlt: "Mateo springt vom Stuhl. Ben schaut skeptisch, Mama lacht. Auf dem Tisch liegt ein kaputter Teller.",
+  vorDemLesen: ["Was machst du in der Nacht vom 31. Dezember? Was isst du?", "¿Qué haces la noche del 31 de diciembre? ¿Qué comes?"],
+  dialog: {
+    auftrag: ["Lest den Dialog zu dritt.", "Lean el diálogo en grupos de tres."],
+    zeilen: [
+      ["Mama", "Mateo! Warum springst du vom Stuhl?"],
+      ["Mateo", "Ich springe ins neue Jahr! Das machen viele Leute in Dänemark um Mitternacht."],
+      ["Ben", "Echt? Und warum machen sie das?"],
+      ["Mateo", "Das bringt Glück! Ich habe ein Video gesehen."],
+      ["Mama", "Es gibt noch einen alten Brauch. Manche werfen Geschirr vor die Tür von Freunden."],
+      ["Ben", "Das ist doch gemein!"],
+      ["Mama", "Nein! Viele Scherben vor der Tür bedeuten: Du hast viele Freunde."],
+      ["Mateo", "Mama, dein Teller ist kaputt. Jetzt hast du einen Freund mehr!"]
+    ]
+  },
+  woerter: [["springen", "saltar"], ["das Geschirr", "la vajilla"], ["werfen", "tirar"], ["die Scherbe", "el pedazo roto"], ["kaputt", "roto"], ["der Brauch", "la costumbre"], ["gemein", "malo, mala"], ["das Glück", "la suerte"]],
+  wortbild: { src: "img/folge-4-uhren.svg", alt: "Zwei Uhren: Dänemark 24:00 Uhr, Guatemala 17:00 Uhr, 7 Stunden Unterschied.", labels: [] },
+  uebungen: [
+    { typ: "tabelle", titel: ["Dänemark oder Guatemala? Kreuze an.", "Marca con una cruz."], spalten: ["Dänemark", "Guatemala", "beide"], items: [
+      ["Leute springen vom Stuhl.", 0],
+      ["Manche Familien verbrennen eine Puppe.", 1],
+      ["Um Mitternacht gibt es Feuerwerk.", 2],
+      ["Scherben vor der Tür bringen Glück.", 0],
+      ["Hier ist Mitternacht sieben Stunden später.", 1]
+    ]},
+    { typ: "raster", titel: ["Wie spät ist es in Guatemala? Rechne minus sieben Stunden.", "Resta siete horas."], zeilen: [
+      ["Dänemark", "24:00 Uhr", "20:00 Uhr", "15:00 Uhr", "12:00 Uhr"],
+      ["Guatemala", "17:00 Uhr", "[13:00] Uhr", "[8:00] Uhr", "[5:00] Uhr"]
+    ]},
+    { typ: "luecke", titel: ["Setz die Wörter ein. Zwei Wörter passen nicht.", "Dos palabras sobran."], extra: ["Socke", "schlafen"],
+      text: "Um Mitternacht [springen] viele Dänen vom [Stuhl]. Das bringt [Glück]. Ein alter Brauch: Manche werfen [Geschirr] vor die Tür von Freunden. Die Teller sind dann [kaputt]. Viele Scherben bedeuten: Du hast viele [Freunde]." },
+    { typ: "kreativ", titel: ["Erfinde einen verrückten Brauch für Neujahr!", "Inventa una costumbre loca."],
+      text: ["Mal ein Bild ins Heft und schreib die Sätze fertig. Spiel den Brauch dann in der Klasse vor.", "Haz un dibujo en el cuaderno y completa las frases. Después presenta la costumbre en clase."],
+      felder: ["Mein Brauch heißt: ___", "Um Mitternacht ___.", "Das bringt ___."] }
   ]
 }
 ];
